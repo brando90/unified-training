@@ -1,0 +1,35 @@
+%% title: Pythia From-Scratch Joint Learning Across 14m, 70m, and 160m (10-22-2026)
+%% result-date: 10-22-2026
+%% result-time: 23:13
+%% experiment: 05_pythia_scratch_joint_learning
+%% headline: 27/27 V100 cells complete; joint beats sequential on WikiText-103 NLL 3/3 seeds at 14m (-14.15), 70m (-17.35), and 160m (-12.55) because sequential collapses during post-training.
+
+\subsection*{Bottom line}
+Across 27 Sherlock V100 fp16 cells (Pythia 14m, 70m, and 160m from random initialization $\times$ 3 methods $\times$ 3 seeds at $W = 2.9\times 10^8$ tokens, 48.7 GPU-h), \texttt{fixed\_joint} ($4.079\text{--}4.835$) and \texttt{smooth\_joint} ($4.178\text{--}4.855$) beat \texttt{sequential} ($16.632\text{--}21.587$) on WikiText-103 NLL in 3/3 seeds at every model size (18/18 paired differences negative). The gap is driven by \texttt{sequential} collapsing during SFT/DPO/RL relative to its own 50\%-work PT-only checkpoint ($3.690\text{--}4.589$); GSM8K remains at floor ($0\text{--}3\%$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Size / Method & WikiText NLL mean (SD) & ARC-E acc & GSM8K acc & Pref acc & PT tokens (M) \\ \midrule
+14m sequential & 18.985 (5.193) & 0.257 & 0.0119 & 0.434 & 53.2 \\
+14m fixed\_joint & 4.835 (0.026) & 0.265 & 0.0230 & 0.434 & 78.1 \\
+14m smooth\_joint & 4.855 (0.007) & 0.267 & 0.0248 & 0.435 & 71.5 \\
+70m sequential & 21.587 (3.370) & 0.262 & 0.0101 & 0.435 & 53.2 \\
+70m fixed\_joint & 4.236 (0.015) & 0.266 & 0.0207 & 0.437 & 78.0 \\
+70m smooth\_joint & 4.305 (0.007) & 0.262 & 0.0227 & 0.438 & 71.4 \\
+160m sequential & 16.632 (2.544) & 0.264 & 0.0114 & 0.432 & 53.2 \\
+160m fixed\_joint & 4.079 (0.008) & 0.266 & 0.0243 & 0.434 & 78.0 \\
+160m smooth\_joint & 4.178 (0.082) & 0.266 & 0.0255 & 0.439 & 71.4 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item 14m collapse diagnosis shows SFT alone breaks PT ($4.54 \to 10.76$ NLL, $13.37$ at full-budget SFT); $0.1\times$ LR halves damage ($6.50$ after SFT, $11.85$ end), and switching DPO reference from random init to post-SFT stops the DPO jump in \texttt{lowlr} ($6.5 \to 6.5$, 3/3 seeds).
+  \item Descriptive 3-seed study (min two-sided sign-flip $p=0.25$); GSM8K, ARC-E, and LAMBADA are at floor.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Models: random-init Pythia 14m/70m/160m; \texttt{jr1.train} / \texttt{p05} harness on Sherlock V100 (fp16); report \path{experiments/05_pythia_scratch_joint_learning/results.md}.
+\end{itemize}

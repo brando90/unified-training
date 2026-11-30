@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
 
 EXP07 = Path(__file__).resolve().parent
-EXP03_EXPT = EXP07.parent / "03_qwen_joint_reasoning_retention/expt_v1"
+EXP03_EXPT = Path(os.environ["JR1_EXPT"]) if os.environ.get("JR1_EXPT") else (EXP07.parent / "03_qwen_joint_reasoning_retention/expt_v1")
 sys.path.insert(0, str(EXP07))
 import build_schedules as B
 

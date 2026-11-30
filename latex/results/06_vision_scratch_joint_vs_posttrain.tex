@@ -1,0 +1,31 @@
+%% title: Vision ViT-Tiny/Small Joint From Scratch vs Pretrain-Then-Finetune (10-25-2026)
+%% result-date: 10-25-2026
+%% result-time: 14:08
+%% experiment: 06_vision_scratch_joint_vs_posttrain
+%% headline: 30/30 frozen + 20 exploratory V100 cells complete; H2 retention supported (+30.10 pp Tiny-ImageNet) and H1 CIFAR-100 inconclusive at n=3 (+1.40 [-2.36, +5.16]), marginal joint-better at exploratory n=5 (+1.46 [0.14, 2.78]).
+
+\subsection*{Bottom line}
+On 32px Tiny-ImageNet-200 (source) $\to$ CIFAR-100 (target) over $60{,}000$ matched optimizer steps ($B=192$, $5.76\text{M}$ source images across all source-using arms) on Sherlock V100 fp16, \texttt{smooth\_joint} retains far more Tiny-ImageNet accuracy than \texttt{sequential} at both ViT-Tiny ($+30.10\text{ pp}$ $[28.55, 31.66]$ at $n=3$; $+29.92$ $[29.07, 30.77]$ at $n=5$) and ViT-Small ($+21.23$ $[16.52, 25.95]$ at $n=3$). Target CIFAR-100 H1 is inconclusive at pre-registered $n=3$ ($+1.40$ $[-2.36, +5.16]$ Tiny; $+3.72$ $[-3.03, +10.46]$ Small) and reaches \texttt{joint better} in the post-hoc exploratory $n=5$ extension ($+1.46\text{ pp}$ $[0.14, 2.78]$ Tiny; $+3.61$ $[0.97, 6.26]$ Small).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Model / Arm ($n=5$ exploratory) & CIFAR-100 test top-1 (\%) & Tiny-ImageNet val top-1 (\%) & Images/s & Train h \\ \midrule
+ViT-Tiny target\_only & 56.36 [55.85, 56.86] & 0.47 [0.31, 0.64] & 5102 & 0.70 \\
+ViT-Tiny sequential & 57.54 [56.88, 58.21] & 8.02 [7.12, 8.92] & 5388 & 0.62 \\
+ViT-Tiny sequential\_replay & 56.34 [55.66, 57.03] & 36.85 [36.40, 37.30] & 4017 & 0.90 \\
+ViT-Tiny fixed\_joint & 58.54 [57.95, 59.12] & 38.28 [37.72, 38.84] & 3966 & 0.91 \\
+ViT-Tiny smooth\_joint & 59.01 [58.42, 59.59] & 37.94 [37.27, 38.61] & 3881 & 0.95 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item $n=5$ extensions (seeds 4--5) were added after seeing $n=3$ results (optional stopping) and remain labeled exploratory; \texttt{sequential\_replay} nearly closes the retention gap ($36.85\%$ vs $37.94\%$).
+  \item Exploratory A2 ($n=1$ pair, A4000 bf16, \texttt{lr=5e-4}): \texttt{smooth\_joint} $61.06/38.54$ vs \texttt{sequential} $59.46/5.95$ with 0 skipped steps.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Custom 32px ViT-Tiny (5.4M) and ViT-Small (21.4M) in \texttt{expt\_v1/train.py}; report \path{experiments/06_vision_scratch_joint_vs_posttrain/results.md}.
+\end{itemize}

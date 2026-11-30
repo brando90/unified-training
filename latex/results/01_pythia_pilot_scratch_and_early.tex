@@ -1,0 +1,34 @@
+%% title: Initial Pythia Joint-Training Pilot (10-04-2026)
+%% result-date: 10-04-2026
+%% result-time: 23:18
+%% experiment: 01_scratch_joint_objectives / 02_early_checkpoint_joint_objectives
+%% headline: 48/48 cells done; proposed controller beats Sequential (-1.80 NLL, +5.84 pp ARC-E) but ties Aioli (+0.02 NLL, +0.06 pp) and drops below untouched early ckpt (37.25\%).
+
+\subsection*{Bottom line}
+Across 48 training cells (8 schedules $\times$ 3 seeds $\times$ 2 setups) and 4 untouched initial evaluations at $19{,}900{,}000$ forward-equivalent tokens per cell (10.68582 conservative device-hours), the proposed validation-progress controller improves on Sequential (scratch WikiText NLL $6.7329$ vs $8.5329$; early-checkpoint ARC-Easy $34.2593\%$ vs $28.4231\%$), but does not establish superiority over Aioli ($+0.0199$ $[-0.0108, +0.0507]$ NLL; $+0.0561$ $[-1.8210, +1.9332]$ pp ARC-Easy). Every trained early-checkpoint cell scores below the untouched Pythia-160m step-10000 checkpoint ($37.2475\%$ $[35.3256\%, 39.2106\%]$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Method & Scratch NLL [95\% CI] & SD & Early ARC-Easy \% [95\% CI] & SD (pp) \\ \midrule
+Sequential & 8.5329 [7.8374, 9.2284] & 0.2800 & 28.4231 [23.9771, 32.8691] & 1.7898 \\
+Parallel joint & 6.2345 [6.1965, 6.2725] & 0.0153 & 34.7643 [34.1822, 35.3464] & 0.2343 \\
+Fixed joint & 6.0281 [5.9815, 6.0748] & 0.0188 & 34.9186 [32.1341, 37.7032] & 1.1209 \\
+Smooth joint & 6.2080 [6.1864, 6.2297] & 0.0087 & 34.9046 [32.9477, 36.8615] & 0.7878 \\
+Aioli adaptation & 6.7130 [6.5395, 6.8866] & 0.0699 & 34.2031 [31.1562, 37.2501] & 1.2266 \\
+Proposed validation progress & 6.7329 [6.5893, 6.8766] & 0.0578 & 34.2593 [30.5290, 37.9896] & 1.5016 \\
+CHORD adaptation & 6.3994 [6.3294, 6.4695] & 0.0282 & 33.0247 [31.7175, 34.3319] & 0.5262 \\
+RPT-inspired adaptation & 6.0029 [5.9419, 6.0638] & 0.0245 & 34.4697 [30.2215, 38.7179] & 1.7101 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Small untuned pilot with 3 seeds ($\text{df}=2$, $\text{p-val}=\text{n/a}$), sparse unassisted GSM8K math reward, and WikiText NLL only ($564$ blocks / $288{,}158$ tokens, $2{,}376$ ARC-Easy items).
+  \item Original two Claude Opus reviews retain FAIL verdicts with implementer-FIXED disposition and 63/63 deterministic tests (\texttt{94881e8}).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Models: random-init Pythia-70m (Exp 01) and Pythia-160m step 10000 (\texttt{bb9bd957...}, Exp 02); custom \texttt{00\_program} harness; report \path{experiments/00_program/FINAL_REPORT.md}.
+\end{itemize}
