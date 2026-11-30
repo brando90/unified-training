@@ -1,0 +1,33 @@
+%% title: Stage-Sorted Mechanism and RL-Tail PT Replay on Qwen2.5-1.5B (11-30-2026)
+%% result-date: 11-30-2026
+%% result-time: 11:35
+%% experiment: 07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026
+%% headline: 12/12 H100 cells complete; H7-1 PASS (joint prefix + RL tail GSM8K 72.48\% [71.24, 73.71], +9.38 pp vs interleaved) but ARC-Easy 61.83\%; H7-2 FAIL; H7-3 FAIL on ARC; H7-4 supported (constant 5e-6 drops GSM8K 24.29 pp).
+
+\subsection*{Bottom line}
+All $12/12$ Sherlock \texttt{H100\_SXM5} cells finished (\texttt{22.55} GPU-h, seeds \texttt{1101--1103}, descriptive $95\%$ t intervals, $\text{df}=2$, $\text{p-val}=\text{n/a}$). \texttt{joint\_prefix\_rl\_tail} keeps GSM8K at \texttt{72.48\%} $[71.24, 73.71]$, \texttt{+9.38 pp} $[+7.49, +11.26]$ vs Exp 04 \texttt{interleaved} and within \texttt{2 pp} of published Exp 04 \texttt{stage\_sorted} \texttt{73.44\%} (H7-1 PASS), but ARC-Easy falls to \texttt{61.83\%} $[60.65, 63.00]$ (\texttt{-5.13 pp} vs \texttt{stage\_sorted}). Light PT replay in the RL tail does not cure ARC-Easy forgetting (H7-2 FAIL, $0/3$ seeds $\geq +2.0$ pp). Running RL first then a joint suffix drops GSM8K by \texttt{-14.25 pp} $[ -17.83, -10.67]$ in $3/3$ seeds, but ARC recovery holds on only $2/3$ (H7-3 FAIL). Replacing the cosine clock with constant \texttt{5e-6} drops GSM8K by \texttt{-24.29 pp} $[ -40.36, -8.21]$ in $3/3$ seeds (H7-4 supported).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Arm ($n=3$ seeds) & GSM8K \% [95\% CI] & MATH-500 \% & MMLU \% & ARC-Easy \% & WikiText NLL & Pref \% \\ \midrule
+Untouched base & 60.58 & 45.20 & 60.77 & 71.59 & 2.2167 & 47.56 \\
+Exp 04 interleaved & 63.10 [61.22, 64.99] & 36.07 & 60.97 & 69.19 & 2.1036 & 48.31 \\
+Exp 04 stage\_sorted & 73.44 [69.14, 77.74] & 43.60 & 60.87 & 66.96 & 2.1080 & 47.89 \\
+joint\_prefix\_rl\_tail & \textbf{72.48} [71.24, 73.71] & 41.33 & 60.64 & 61.83 & 2.1027 & 48.56 \\
+stage\_sorted\_rl\_pt\_replay & 72.83 [65.17, 80.49] & 44.20 & 60.75 & 66.34 & 2.1022 & 48.19 \\
+rl\_first\_then\_joint\_suffix & 59.19 [57.61, 60.77] & 34.60 & 60.89 & 68.62 & 2.1063 & 48.01 \\
+stage\_sorted\_const\_lr & 49.15 [37.11, 61.20] & 37.47 & 60.07 & 57.60 & 2.1328 & 48.90 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Descriptive 3-seed comparison ($\text{df}=2$, min exact sign-flip $p=0.25$, $\text{p-val}=\text{n/a}$). H7-1's ``within 2.0 pp of 73.44\%'' clause is evaluated against the published mean; a stricter paired-seed reading is only $2/3$.
+  \item \texttt{exp07\_constant.json} holds \texttt{5e-6} during SFT and DPO as well as RL. Seed 1103 of \texttt{stage\_sorted\_const\_lr} had $973/1319$ truncated GSM8K generations; seeds 1101 and 1102 still dropped by more than $19$ pp.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Model: \texttt{Qwen/Qwen2.5-1.5B} (\texttt{8faed761...}); \texttt{jr1.train {-}{-}replay-schedule} (\texttt{22e2a426}) on Sherlock \texttt{H100\_SXM5}; report \url{https://github.com/brando90/unified-training/blob/main/experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/results.md}.
+\end{itemize}

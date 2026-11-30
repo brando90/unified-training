@@ -7,6 +7,7 @@
 3 & 10-25-2026 & 6 & 30 frozen V100 + 20 exploratory A1 V100 + 2 exploratory A2 A4000 cells complete (52 total); H2 retention supported (+30.10 pp n=3, +29.92 pp n=5 Tiny-ImageNet) and H1 CIFAR-100 inconclusive at n=3 (+1.40 [-2.36, +5.16]), joint-better at exploratory n=5 (+1.46 [0.14, 2.78] Tiny; +3.61 [0.97, 6.26] Small). \\
 4 & 11-29-2026 & 3 & 37/37 H100 cells complete; jr1 beats sequential on GSM8K (+2.91 pp [+1.34, +4.47], p=0.03125) but fails ARC-Easy retention (-1.05 pp) and trails replay (65.33\%), aioli (64.72\%), smooth\_joint (64.59\%), and fixed\_joint (63.81\%). \\
 5 & 11-29-2026 & 4 & 6/6 H100 cells complete; stage\_sorted beats interleaved by +10.34 pp [+6.34, +14.33] GSM8K (73.44\% vs 63.10\%) and +7.53 pp MATH-500 (43.60\% vs 36.07\%) in 3/3 seeds, with -2.23 pp ARC-Easy. \\
+6 & 11-30-2026 & 7 & 12/12 H100 cells complete; H7-1 PASS (joint prefix + RL tail GSM8K 72.48\% [71.24, 73.71], +9.38 pp vs interleaved) but ARC-Easy 61.83\%; H7-2 FAIL; H7-3 FAIL on ARC; H7-4 supported (constant 5e-6 drops GSM8K 24.29 pp). \\
 \bottomrule
 \end{longtable}
 
@@ -34,3 +35,8 @@
 \section{Matched-Exposure Schedule Ordering: Stage-Sorted vs Interleaved (11-29-2026)}
 \ResultMeta{5}{4}{11-29-2026 18:35}{04_qwen_matched_exposure_schedules}
 \input{results/04_qwen_matched_exposure_schedules}
+
+\clearpage
+\section{Stage-Sorted Mechanism and RL-Tail PT Replay on Qwen2.5-1.5B (11-30-2026)}
+\ResultMeta{6}{7}{11-30-2026 11:35}{07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026}
+\input{results/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026}

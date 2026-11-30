@@ -1,0 +1,1252 @@
+{
+  "cells": [
+    {
+      "arm": "joint_prefix_rl_tail",
+      "seed": 1101,
+      "full": {
+        "gsm8k": 0.730098559514784,
+        "math500": 0.428,
+        "mmlu": 0.6084603332858567,
+        "arc_easy": 0.6212121212121212,
+        "wikitext_nll": 2.102491438756535,
+        "pref": 0.4851385390428212,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 963,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 2
+      },
+      "work_total": 26737280,
+      "wall_s_train": 2380.300192,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=cosine",
+      "cell_done": "2026-11-29T22:07:20-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1476,
+          "acc": 0.6212121212121212,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 963,
+          "acc": 0.730098559514784,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 2
+        },
+        "math500": {
+          "n": 500,
+          "correct": 214,
+          "acc": 0.428,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 24
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8544,
+          "acc": 0.6084603332858567,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 963,
+          "acc": 0.4851385390428212,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.102491438756535,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.5859375,
+          "lc_mmlu": 0.591796875,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.58984375,
+          "lc_mmlu": 0.595703125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.671875,
+          "lc_mmlu": 0.580078125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.76171875,
+          "lc_mmlu": 0.58984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "stage_sorted_rl_pt_replay",
+      "seed": 1101,
+      "full": {
+        "gsm8k": 0.7573919636087946,
+        "math500": 0.422,
+        "mmlu": 0.6082466885059108,
+        "arc_easy": 0.6498316498316499,
+        "wikitext_nll": 2.1021202128511116,
+        "pref": 0.4821158690176323,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 999,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 1
+      },
+      "work_total": 28228096,
+      "wall_s_train": 3142.633593,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=cosine",
+      "cell_done": "2026-11-29T22:23:30-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1544,
+          "acc": 0.6498316498316499,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 999,
+          "acc": 0.7573919636087946,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 1
+        },
+        "math500": {
+          "n": 500,
+          "correct": 211,
+          "acc": 0.422,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 28
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8541,
+          "acc": 0.6082466885059108,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 957,
+          "acc": 0.4821158690176323,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.1021202128511116,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.6015625,
+          "lc_mmlu": 0.59375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.59375,
+          "lc_mmlu": 0.58984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.72265625,
+          "lc_mmlu": 0.58984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.765625,
+          "lc_mmlu": 0.591796875,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "rl_first_then_joint_suffix",
+      "seed": 1101,
+      "full": {
+        "gsm8k": 0.5951478392721758,
+        "math500": 0.302,
+        "mmlu": 0.608033043725965,
+        "arc_easy": 0.7276936026936027,
+        "wikitext_nll": 2.1062351788115072,
+        "pref": 0.4795969773299748,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 785,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 11
+      },
+      "work_total": 43146800,
+      "wall_s_train": 6932.440728,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=cosine",
+      "cell_done": "2026-11-29T23:35:29-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1729,
+          "acc": 0.7276936026936027,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 785,
+          "acc": 0.5951478392721758,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 11
+        },
+        "math500": {
+          "n": 500,
+          "correct": 151,
+          "acc": 0.302,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 36
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8538,
+          "acc": 0.608033043725965,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 952,
+          "acc": 0.4795969773299748,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.1062351788115072,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.66796875,
+          "lc_mmlu": 0.587890625,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.546875,
+          "lc_mmlu": 0.583984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.62890625,
+          "lc_mmlu": 0.58984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.609375,
+          "lc_mmlu": 0.5859375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "stage_sorted_const_lr",
+      "seed": 1101,
+      "full": {
+        "gsm8k": 0.5344958301743745,
+        "math500": 0.364,
+        "mmlu": 0.6039737929069933,
+        "arc_easy": 0.5656565656565656,
+        "wikitext_nll": 2.1383077599237246,
+        "pref": 0.4876574307304786,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 705,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 36
+      },
+      "work_total": 33954096,
+      "wall_s_train": 4571.261246,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=constant",
+      "cell_done": "2026-11-29T23:05:37-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1344,
+          "acc": 0.5656565656565656,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 705,
+          "acc": 0.5344958301743745,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 36
+        },
+        "math500": {
+          "n": 500,
+          "correct": 182,
+          "acc": 0.364,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 29
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8481,
+          "acc": 0.6039737929069933,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 968,
+          "acc": 0.4876574307304786,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.1383077599237246,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.484375,
+          "lc_mmlu": 0.587890625,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.51171875,
+          "lc_mmlu": 0.60546875,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.60546875,
+          "lc_mmlu": 0.59375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.51953125,
+          "lc_mmlu": 0.599609375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "joint_prefix_rl_tail",
+      "seed": 1102,
+      "full": {
+        "gsm8k": 0.7202426080363912,
+        "math500": 0.396,
+        "mmlu": 0.6047571571001282,
+        "arc_easy": 0.6207912457912458,
+        "wikitext_nll": 2.1025099667733214,
+        "pref": 0.4861460957178841,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 950,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 2
+      },
+      "work_total": 26870800,
+      "wall_s_train": 2598.079128,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=cosine",
+      "cell_done": "2026-11-29T23:22:33-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1475,
+          "acc": 0.6207912457912458,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 950,
+          "acc": 0.7202426080363912,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 2
+        },
+        "math500": {
+          "n": 500,
+          "correct": 198,
+          "acc": 0.396,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 22
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8492,
+          "acc": 0.6047571571001282,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 965,
+          "acc": 0.4861460957178841,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.1025099667733214,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.57421875,
+          "lc_mmlu": 0.58984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.59375,
+          "lc_mmlu": 0.591796875,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.69140625,
+          "lc_mmlu": 0.587890625,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.71484375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "stage_sorted_rl_pt_replay",
+      "seed": 1102,
+      "full": {
+        "gsm8k": 0.6959818043972706,
+        "math500": 0.514,
+        "mmlu": 0.6073208944594787,
+        "arc_easy": 0.6788720538720538,
+        "wikitext_nll": 2.1020725007533163,
+        "pref": 0.4821158690176323,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 918,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 11
+      },
+      "work_total": 30198976,
+      "wall_s_train": 3684.993239,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=cosine",
+      "cell_done": "2026-11-30T00:33:02-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1613,
+          "acc": 0.6788720538720538,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 918,
+          "acc": 0.6959818043972706,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 11
+        },
+        "math500": {
+          "n": 500,
+          "correct": 257,
+          "acc": 0.514,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 25
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8528,
+          "acc": 0.6073208944594787,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 957,
+          "acc": 0.4821158690176323,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.1020725007533163,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.6015625,
+          "lc_mmlu": 0.6015625,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.59375,
+          "lc_mmlu": 0.59375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.7578125,
+          "lc_mmlu": 0.587890625,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.70703125,
+          "lc_mmlu": 0.587890625,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "rl_first_then_joint_suffix",
+      "seed": 1102,
+      "full": {
+        "gsm8k": 0.5959059893858984,
+        "math500": 0.36,
+        "mmlu": 0.6110240706452073,
+        "arc_easy": 0.6452020202020202,
+        "wikitext_nll": 2.1062826969729556,
+        "pref": 0.4801007556675063,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 786,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 13
+      },
+      "work_total": 41571096,
+      "wall_s_train": 6527.64255,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=cosine",
+      "cell_done": "2026-11-30T01:35:26-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1533,
+          "acc": 0.6452020202020202,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 786,
+          "acc": 0.5959059893858984,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 13
+        },
+        "math500": {
+          "n": 500,
+          "correct": 180,
+          "acc": 0.36,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 33
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8580,
+          "acc": 0.6110240706452073,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 953,
+          "acc": 0.4801007556675063,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.1062826969729556,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.5703125,
+          "lc_mmlu": 0.583984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.56640625,
+          "lc_mmlu": 0.59375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.58984375,
+          "lc_mmlu": 0.599609375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.6171875,
+          "lc_mmlu": 0.6015625,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "stage_sorted_const_lr",
+      "seed": 1102,
+      "full": {
+        "gsm8k": 0.4389689158453374,
+        "math500": 0.358,
+        "mmlu": 0.5989175331149409,
+        "arc_easy": 0.5509259259259259,
+        "wikitext_nll": 2.129099592000608,
+        "pref": 0.4871536523929471,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 579,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 20
+      },
+      "work_total": 38222720,
+      "wall_s_train": 5583.597919,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=constant",
+      "cell_done": "2026-11-30T03:25:33-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1309,
+          "acc": 0.5509259259259259,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 579,
+          "acc": 0.4389689158453374,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 20
+        },
+        "math500": {
+          "n": 500,
+          "correct": 179,
+          "acc": 0.358,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 13
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8410,
+          "acc": 0.5989175331149409,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 967,
+          "acc": 0.4871536523929471,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.129099592000608,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.484375,
+          "lc_mmlu": 0.583984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.55078125,
+          "lc_mmlu": 0.59765625,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.5625,
+          "lc_mmlu": 0.591796875,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.453125,
+          "lc_mmlu": 0.5859375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "joint_prefix_rl_tail",
+      "seed": 1103,
+      "full": {
+        "gsm8k": 0.7240333586050038,
+        "math500": 0.416,
+        "mmlu": 0.606110240706452,
+        "arc_easy": 0.6127946127946128,
+        "wikitext_nll": 2.103054070147392,
+        "pref": 0.4856423173803526,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 955,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 3
+      },
+      "work_total": 26848944,
+      "wall_s_train": 2647.414929,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=cosine",
+      "cell_done": "2026-11-30T05:03:38-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1456,
+          "acc": 0.6127946127946128,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 955,
+          "acc": 0.7240333586050038,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 3
+        },
+        "math500": {
+          "n": 500,
+          "correct": 208,
+          "acc": 0.416,
+          "nll_per_token": null,
+          "parse_fail": 1,
+          "truncated": 28
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8511,
+          "acc": 0.606110240706452,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 964,
+          "acc": 0.4856423173803526,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.103054070147392,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.55859375,
+          "lc_mmlu": 0.587890625,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.6171875,
+          "lc_mmlu": 0.591796875,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.6796875,
+          "lc_mmlu": 0.591796875,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.76171875,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "stage_sorted_rl_pt_replay",
+      "seed": 1103,
+      "full": {
+        "gsm8k": 0.731614859742229,
+        "math500": 0.39,
+        "mmlu": 0.6068223899729384,
+        "arc_easy": 0.6616161616161617,
+        "wikitext_nll": 2.102328168343165,
+        "pref": 0.4816120906801007,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 965,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 7
+      },
+      "work_total": 28033896,
+      "wall_s_train": 2915.408681,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=cosine",
+      "cell_done": "2026-11-30T05:27:41-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1572,
+          "acc": 0.6616161616161617,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 965,
+          "acc": 0.731614859742229,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 7
+        },
+        "math500": {
+          "n": 500,
+          "correct": 195,
+          "acc": 0.39,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 30
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8521,
+          "acc": 0.6068223899729384,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 956,
+          "acc": 0.4816120906801007,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.102328168343165,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.58984375,
+          "lc_mmlu": 0.595703125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.58984375,
+          "lc_mmlu": 0.59375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.71484375,
+          "lc_mmlu": 0.591796875,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.7578125,
+          "lc_mmlu": 0.583984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "rl_first_then_joint_suffix",
+      "seed": 1103,
+      "full": {
+        "gsm8k": 0.5845337376800607,
+        "math500": 0.376,
+        "mmlu": 0.6075345392394246,
+        "arc_easy": 0.6856060606060606,
+        "wikitext_nll": 2.1064633602411797,
+        "pref": 0.4806045340050378,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 771,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 7
+      },
+      "work_total": 44544768,
+      "wall_s_train": 7275.34596,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=cosine",
+      "cell_done": "2026-11-30T06:48:51-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1629,
+          "acc": 0.6856060606060606,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 771,
+          "acc": 0.5845337376800607,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 7
+        },
+        "math500": {
+          "n": 500,
+          "correct": 188,
+          "acc": 0.376,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 32
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8531,
+          "acc": 0.6075345392394246,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 954,
+          "acc": 0.4806045340050378,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.1064633602411797,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.6171875,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.59375,
+          "lc_mmlu": 0.583984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.63671875,
+          "lc_mmlu": 0.58984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.625,
+          "lc_mmlu": 0.5859375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    },
+    {
+      "arm": "stage_sorted_const_lr",
+      "seed": 1103,
+      "full": {
+        "gsm8k": 0.5011372251705838,
+        "math500": 0.402,
+        "mmlu": 0.5992736077481841,
+        "arc_easy": 0.6115319865319865,
+        "wikitext_nll": 2.1310541308728586,
+        "pref": 0.492191435768262,
+        "gsm8k_n": 1319,
+        "gsm8k_correct": 661,
+        "gsm8k_parse_fail": 0,
+        "gsm8k_truncated": 973
+      },
+      "work_total": 39742656,
+      "wall_s_train": 5978.260266,
+      "actions": 1279,
+      "device": "NVIDIA H100 80GB HBM3",
+      "protocol": "exp07-protocol-v1-FROZEN 2026-11-29T18:50:00-08:00 schedule=constant",
+      "cell_done": "2026-11-30T06:43:21-0800",
+      "benches": {
+        "arc_easy": {
+          "n": 2376,
+          "correct": 1453,
+          "acc": 0.6115319865319865,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "gsm8k": {
+          "n": 1319,
+          "correct": 661,
+          "acc": 0.5011372251705838,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 973
+        },
+        "math500": {
+          "n": 500,
+          "correct": 201,
+          "acc": 0.402,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 73
+        },
+        "mmlu": {
+          "n": 14042,
+          "correct": 8415,
+          "acc": 0.5992736077481841,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 0
+        },
+        "pref": {
+          "n": 1985,
+          "correct": 977,
+          "acc": 0.492191435768262,
+          "nll_per_token": null,
+          "parse_fail": 0,
+          "truncated": 102
+        },
+        "wikitext": {
+          "n": 62,
+          "correct": null,
+          "acc": null,
+          "nll_per_token": 2.1310541308728586,
+          "parse_fail": 0,
+          "truncated": 0
+        }
+      },
+      "lc": {
+        "000": {
+          "lc_gsm8k": 0.62109375,
+          "lc_mmlu": 0.58203125,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "025": {
+          "lc_gsm8k": 0.5,
+          "lc_mmlu": 0.58984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "050": {
+          "lc_gsm8k": 0.53125,
+          "lc_mmlu": 0.599609375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "075": {
+          "lc_gsm8k": 0.5859375,
+          "lc_mmlu": 0.58984375,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        },
+        "100": {
+          "lc_gsm8k": 0.51953125,
+          "lc_mmlu": 0.603515625,
+          "n_gsm": 256,
+          "n_mmlu": 512
+        }
+      }
+    }
+  ]
+}

@@ -4,8 +4,8 @@
 
 **Question:** Why did Exp 04 `stage_sorted` (`PT -> SFT -> DPO -> RL`) beat `interleaved` by `+10.34 pp` GSM8K (`73.44%` vs `63.10%`) and `+7.53 pp` MATH-500 (`43.60%` vs `36.07%`) at identical microbatches, and can adding light PT replay during the RL tail cure `stage_sorted`'s `-4.63 pp` ARC-Easy forgetting while keeping `~73%` GSM8K?
 
-**Status:** RUNNING — `12/12` cells submitted and queued on Sherlock `H100_SXM5` (`54133409_[0-11]`, launched `11-29-2026 18:56 PST`).
-**Last updated:** 11-29-2026
+**Status:** COMPLETE — `12/12` Sherlock `H100_SXM5` cells finished (`54133409_[0-11]`, `22.55` GPU-h). See [results.md](results.md).
+**Last updated:** 11-30-2026
 
 ## Arms (`4` arms × `3` paired seeds `1101–1103` = `12` H100 cells)
 
