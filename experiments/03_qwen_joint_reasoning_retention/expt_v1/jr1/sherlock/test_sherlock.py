@@ -46,9 +46,9 @@ def test_dev_grid_is_equal_and_valid(monkeypatch):
 
 def test_dev_config_refuses_unset_target():
     grid = json.loads(tools.DEV_GRID.read_text())
-    assert grid["work_target"] is None   # filled once by AT-571 calibration
+    grid_unset = {**grid, "work_target": None}
     with pytest.raises(SystemExit):
-        tools.dev_config(0, grid)
+        tools.dev_config(0, grid_unset)
 
 
 def _write(path: Path, value) -> None:

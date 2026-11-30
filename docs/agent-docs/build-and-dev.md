@@ -22,6 +22,7 @@ cd experiments/03_qwen_joint_reasoning_retention/expt_v1
 python -m unittest jr1.test_train jr1.test_data -v
 python -m unittest test_jr1_campaign -v
 python -m pytest -q jr1/test_evaluate.py jr1/test_head_logps.py jr1/sherlock/test_sherlock.py
+python -m pytest -q test_analyze_jr1_final.py ../../07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/test_exp07.py
 ```
 
 `jr1/test_train.py` builds a tiny random Qwen2 on CPU. It does not need the Sherlock environment or `JR1_STATE_ROOT` on shared storage. `jr1/test_evaluate.py` skips cases that need `math_verify` when that package is absent.

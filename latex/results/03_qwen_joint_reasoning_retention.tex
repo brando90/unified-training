@@ -23,11 +23,11 @@ jr1 (\texttt{lr=5e-6}) & 63.19 [62.10, 64.28] & 35.97 & 60.89 & 70.54 & 2.1042 &
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item Dev selection chose \texttt{lr=1e-6} for \texttt{sequential}/\texttt{fixed\_joint}/\texttt{aioli} vs \texttt{5e-6} for \texttt{replay}/\texttt{smooth\_joint}/\texttt{jr1}; \texttt{sequential} also ran only $138$ RL updates under the $3.2\times 10^7$ work cap.
-  \item \texttt{jr1}'s validation NLL improved ($2.233 \to 2.039$), so its retention floor never triggered while \texttt{prior\_end} pushed RL to \texttt{393} updates at \texttt{5e-6}.
+  \item Dev selection chose \texttt{lr=1e-6} for \texttt{sequential}, \texttt{fixed\_joint}, and \texttt{aioli} vs \texttt{5e-6} for \texttt{replay}, \texttt{smooth\_joint}, and \texttt{jr1}; \texttt{sequential} also ran only $138$ RL updates under the $3.2\times 10^7$ work cap, and DPO uses frozen \texttt{ckpt\_000}.
+  \item \texttt{jr1}'s validation NLL improved ($2.233 \to 2.040$), so its retention floor never triggered while \texttt{prior\_end} pushed RL to \texttt{393} updates at \texttt{5e-6}. Probe+val overhead was $28.4\%$ (\texttt{jr1}) and $28.5\%$ (\texttt{aioli}).
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Model: \texttt{Qwen/Qwen2.5-1.5B} (\texttt{8faed761...}); custom \texttt{jr1} trainer + HF evaluator on Sherlock \texttt{H100\_SXM5}; full denominators ($1{,}319$ GSM8K, $500$ MATH-500, $14{,}042$ MMLU, $2{,}376$ ARC-Easy, $62$ WikiText, $1{,}985$ Pref); report \path{experiments/03_qwen_joint_reasoning_retention/results.md}.
+  \item Model: \texttt{Qwen/Qwen2.5-1.5B} (\texttt{8faed761...}); \texttt{jr1} trainer (\texttt{22e2a426}) + HF eval on Sherlock \texttt{H100\_SXM5}; denoms $1{,}319$ GSM8K, $500$ MATH-500, $14{,}042$ MMLU, $2{,}376$ ARC-Easy, $62$ WikiText, $1{,}985$ Pref; report \url{https://github.com/brando90/unified-training/blob/main/experiments/03_qwen_joint_reasoning_retention/results.md} (\texttt{d1e8a0b}).
 \end{itemize}

@@ -15,5 +15,5 @@ Shared rules and machine notes live in `~/agents-config/INDEX_RULES.md`. If that
 
 - Strongly prefer numbered `experiments/<NN>_<slug>_start_<DDMonYYYY>/` folders straight on `main` over Git branches or pull requests. Keep each run's scripts, configs, `results.md`, plots, and logs inside its folder and push verified work straight to `origin/main`.
 - Do not rename `experiments/00_program/` through `experiments/06_vision_scratch_joint_vs_posttrain/`.
-- Do not replace a `results.md` or `CKPT_*.md` on `main` with an older copy from a branch. Exp 03 and Exp 04 `results.md` were updated 11-25-2026.
+- Do not replace a `results.md` or `CKPT_*.md` on `main` with an older copy from a branch. Exp 03 and Exp 04 `results.md` were finalized 11-29-2026 (`37/37` and `6/6` H100 cells complete).
 - Authoritative policy lives in [`AGENTS.md`](../../AGENTS.md), [`CLAUDE.md`](../../CLAUDE.md), [`GEMINI.md`](../../GEMINI.md), [`.cursor/rules/experiments-over-branches.mdc`](../../.cursor/rules/experiments-over-branches.mdc), and `~/agents-config/INDEX_RULES.md`.

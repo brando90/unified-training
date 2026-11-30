@@ -18,7 +18,7 @@ On `Qwen/Qwen2.5-1.5B` (36 H100 cells, 6 methods × 6 paired seeds `1101–1106`
 | Initialization / readiness / calibration | DONE | `expt_v1/jr1/sherlock/CALIBRATION.md` (`H100_SXM5`, `W = 3.2e7`) |
 | Protocol and input freeze | DONE | [PROTOCOL.md](expt_v1/PROTOCOL.md) v1, configs frozen `2026-10-31T18:41:16Z`, commit `7b391ce` |
 | Training / full evaluation | DONE | 37/37 `CELL_DONE`, Sherlock array `50782976` (`collect/jr1_results_20261129_184459.tgz`, sha256 `9c09d4ca4e15a005570e27e7ac4f8a7b42528c37e336828bfb8c965ce085b60b`) |
-| Final verification / analysis | DONE | `expt_v1/analyze_jr1_final.py`, `4/4` `pytest` OK, `analysis/analysis_final.json` |
+| Final verification / analysis | DONE | `expt_v1/analyze_jr1_final.py`, `6/6` `pytest` OK, `analysis/analysis_final.json` |
 
 ## Per-method summary (6 paired seeds, mean [95% Student's t CI, df=5])
 
@@ -38,12 +38,12 @@ Untouched `Qwen/Qwen2.5-1.5B` base (`full_000`, 95% Wilson CI, `p-val=n/a`): **G
 | Contrast (subtraction order) | GSM8K diff (pp) [95% CI] | Exact sign-flip `p` | MATH-500 diff (pp) [95% CI] | MMLU diff (pp) [95% CI] | ARC-Easy diff (pp) [95% CI] | WikiText NLL diff |
 |---|---|---|---|---|---|---|
 | **`jr1 - sequential` (primary)** | **+2.91 [+1.34, +4.47]** | **0.03125** (`6/6`) | -1.77 [-3.35, -0.19] | +0.05 [-0.08, +0.18] | -2.31 [-4.45, -0.17] | -0.0054 [-0.0060, -0.0048] |
-| `replay - sequential` (descriptive) | +5.04 [+3.20, +6.89] | `0.03125` (`p-val=n/a`*) | +0.57 [-2.12, +3.25] | +0.04 [-0.14, +0.22] | -0.08 [-1.42, +1.26] | -0.0206 |
-| `aioli - sequential` (descriptive) | +4.44 [+3.38, +5.49] | `0.03125` (`p-val=n/a`*) | +1.20 [-0.57, +2.97] | +0.07 [-0.04, +0.17] | +1.88 [+1.25, +2.52] | +0.0191 |
-| `smooth_joint - sequential` (descriptive) | +4.31 [+3.37, +5.24] | `0.03125` (`p-val=n/a`*) | +0.30 [-2.29, +2.89] | +0.07 [-0.15, +0.30] | +0.31 [-1.59, +2.21] | -0.0133 |
-| `fixed_joint - sequential` (descriptive) | +3.53 [+2.38, +4.67] | `0.03125` (`p-val=n/a`*) | +0.80 [-0.79, +2.39] | +0.00 [-0.09, +0.10] | +1.37 [+0.75, +2.00] | +0.0035 |
+| `replay - sequential` (descriptive) | +5.04 [+3.20, +6.89] | `0.03125` (`p-val=n/a`*) | +0.57 [-2.56, +3.69] | +0.04 [-0.14, +0.22] | -0.08 [-1.32, +1.17] | -0.0207 |
+| `aioli - sequential` (descriptive) | +4.44 [+3.38, +5.49] | `0.03125` (`p-val=n/a`*) | +1.20 [-1.03, +3.43] | +0.07 [-0.01, +0.14] | +1.89 [+1.08, +2.69] | +0.0191 |
+| `smooth_joint - sequential` (descriptive) | +4.31 [+3.37, +5.24] | `0.03125` (`p-val=n/a`*) | +0.30 [-2.89, +3.49] | +0.07 [-0.12, +0.26] | +0.31 [-1.79, +2.41] | -0.0134 |
+| `fixed_joint - sequential` (descriptive) | +3.53 [+2.38, +4.67] | `0.03125` (`p-val=n/a`*) | +0.80 [-1.46, +3.06] | +0.00 [-0.12, +0.12] | +1.37 [+0.52, +2.23] | +0.0035 |
 | `jr1 - replay` (descriptive) | -2.14 [-3.43, -0.84] | `0.03125` (`p-val=n/a`*) | -2.33 [-4.98, +0.31] | +0.01 [-0.21, +0.23] | -2.23 [-3.96, -0.50] | +0.0153 |
-| `jr1 - aioli` (descriptive) | -1.53 [-2.77, -0.29] | `0.03125` (`p-val=n/a`*) | -2.97 [-4.19, -1.75] | -0.02 [-0.19, +0.16] | -4.19 [-5.73, -2.66] | -0.0245 |
+| `jr1 - aioli` (descriptive) | -1.53 [-3.25, +0.19] | `0.09375` (`p-val=n/a`*) | -2.97 [-4.55, -1.39] | -0.02 [-0.14, +0.11] | -4.19 [-5.73, -2.66] | -0.0245 |
 | `jr1 - smooth_joint` (descriptive) | -1.40 [-2.71, -0.09] | `0.03125` (`p-val=n/a`*) | -2.07 [-4.25, +0.12] | -0.02 [-0.20, +0.15] | -2.62 [-5.16, -0.07] | +0.0080 |
 | `jr1 - fixed_joint` (descriptive) | -0.62 [-1.62, +0.39] | `0.21875` (`p-val=n/a`*) | -2.57 [-3.62, -1.51] | +0.05 [-0.14, +0.23] | -3.68 [-5.35, -2.02] | -0.0089 |
 
@@ -55,16 +55,16 @@ Criteria require: (1) GSM8K gain `>= +2.0 pp` with 95% CI > 0; (2) MMLU candidat
 
 | Method | GSM8K vs Base (`>= +2 pp`) | MMLU vs Base (`ci_lo >= -1.0 pp`) | ARC-Easy vs Base (`ci_lo >= -1.0 pp`) | WikiText NLL % vs Base (`<= +2%`) | Overall |
 |---|---|---|---|---|---|
-| `sequential` | FAIL (`-0.29 [-0.97, +0.40]`) | PASS (`+0.07 [-0.03, +0.16]`) | PASS (`+1.26 [+0.63, +1.88]`) | PASS (`-4.83%`) | **FAIL** |
-| `replay` | PASS (`+4.75 [+3.06, +6.45]`) | PASS (`+0.11 [-0.05, +0.27]`) | PASS (`+1.18 [+0.01, +2.34]`) | PASS (`-5.76%`) | **PASS** |
-| `fixed_joint` | PASS (`+3.24 [+2.41, +4.06]`) | PASS (`+0.07 [+0.02, +0.12]`) | PASS (`+2.63 [+2.10, +3.16]`) | PASS (`-4.67%`) | **PASS** |
+| `sequential` | FAIL (`-0.29 [-0.97, +0.39]`) | PASS (`+0.07 [-0.03, +0.16]`) | PASS (`+1.26 [+0.63, +1.88]`) | PASS (`-4.83%`) | **FAIL** |
+| `replay` | PASS (`+4.75 [+3.06, +6.44]`) | PASS (`+0.11 [-0.05, +0.27]`) | PASS (`+1.18 [+0.01, +2.34]`) | PASS (`-5.76%`) | **PASS** |
+| `fixed_joint` | PASS (`+3.23 [+2.41, +4.06]`) | PASS (`+0.07 [+0.02, +0.12]`) | PASS (`+2.63 [+2.10, +3.16]`) | PASS (`-4.67%`) | **PASS** |
 | `smooth_joint` | PASS (`+4.02 [+3.15, +4.88]`) | PASS (`+0.14 [-0.08, +0.36]`) | PASS (`+1.56 [-0.09, +3.22]`) | PASS (`-5.43%`) | **PASS** |
-| `aioli` | PASS (`+4.15 [+3.37, +4.92]`) | PASS (`+0.14 [+0.04, +0.23]`) | PASS (`+3.14 [+2.57, +3.71]`) | PASS (`-3.97%`) | **PASS** |
-| `jr1` | PASS (`+2.62 [+1.52, +3.71]`) | PASS (`+0.12 [-0.05, +0.29]`) | **FAIL (`-1.05 [-3.10, +0.99]`)** | PASS (`-5.07%`) | **FAIL** |
+| `aioli` | PASS (`+4.14 [+3.36, +4.93]`) | PASS (`+0.14 [+0.04, +0.23]`) | PASS (`+3.14 [+2.57, +3.71]`) | PASS (`-3.97%`) | **PASS** |
+| `jr1` | PASS (`+2.62 [+1.53, +3.71]`) | PASS (`+0.12 [-0.05, +0.29]`) | **FAIL (`-1.05 [-3.10, +0.99]`)** | PASS (`-5.07%`) | **FAIL** |
 
 ## Realized objective exposure & resource breakdown (mean over 6 seeds)
 
-Every cell ran to `W = 3.2e7` forward-equivalent tokens (max overshoot `70,480` on `jr1_s1106`, all `overshoot_bounded: true`). Because RL rollouts dominate work cost (`~49–55k` charged tokens per 4-prompt × 8-rollout update vs `~8k` for PT/SFT/DPO), methods that allocate more updates to RL incur fewer total updates, and adaptive controllers (`aioli`, `jr1`) spend `~9.9M–10.0M` tokens (`~31%` of `W`) on probes + controller validation.
+Every cell ran to `W = 3.2e7` forward-equivalent tokens (max overshoot `70,480` on `jr1_s1106`, all `overshoot_bounded: true`). Because RL rollouts dominate work cost (`~49–55k` charged tokens per 4-prompt × 8-rollout update vs `~8k` for PT/SFT/DPO), methods that allocate more updates to RL incur fewer total updates, and adaptive controllers (`aioli`, `jr1`) spend `~9.08M–9.11M` tokens (`~28.4%–28.5%` of `W`) on probes + controller validation.
 
 | Method | Mean updates (PT / SFT / DPO / RL) | RL gen tok / rollout | RL informative groups (%) | Train / Probe / Val work (M) | Total GPU-h (6 seeds) |
 |---|---|---|---|---|---|
@@ -72,11 +72,11 @@ Every cell ran to `W = 3.2e7` forward-equivalent tokens (max overshoot `70,480` 
 | `replay` | 904 / 514 / 106 / 129 | 100.1 | 69.5% | 32.01 / 0 / 0 | 5.59 |
 | `fixed_joint` | 746 / 271 / 136 / 203 | 107.3 | 79.4% | 32.01 / 0 / 0 | 6.36 |
 | `smooth_joint` | 571 / 232 / 98 / 420 | 100.6 | 74.1% | 32.02 / 0 / 0 | 7.64 |
-| `aioli` | 288 / 292 / 298 / 300 | 109.4 | 79.2% | 22.09 / 6.95 / 2.97 | 8.01 |
-| `jr1` | 353 / 313 / 193 / 393 | 102.1 | 75.3% | 22.00 / 7.05 / 2.97 | 8.09 |
+| `aioli` | 288 / 292 / 298 / 300 | 109.4 | 79.2% | 22.90 / 6.59 / 2.52 | 8.01 |
+| `jr1` | 353 / 313 / 193 / 393 | 102.1 | 75.3% | 22.94 / 6.42 / 2.66 | 8.09 |
 
 **Key diagnostic observations:**
-1. **`jr1` vs `aioli` / `smooth_joint`:** `jr1`'s `prior_end` shifts heavily toward RL (`0.60`), and `pt_val_latest` improved from `2.233` to `2.039`, so its retention floor never triggered; combined with `lr=5e-6` (vs `aioli`/`fixed_joint` `1e-6`), `jr1` pushed harder on late RL (`393` updates at `5e-6`), degrading ARC-Easy (`-1.05 pp` vs base) and MATH-500 (`-9.23 pp` vs base) without matching `replay` or `aioli` on GSM8K.
+1. **`jr1` vs `aioli` / `smooth_joint`:** `jr1`'s `prior_end` shifts heavily toward RL (`0.60`), and `pt_val_latest` improved from `2.233` to `2.040` (6-seed mean, range `2.039–2.042`), so its retention floor never triggered; combined with `lr=5e-6` (vs `aioli`/`fixed_joint` `1e-6`), `jr1` pushed harder on late RL (`393` updates at `5e-6`), degrading ARC-Easy (`-1.05 pp` vs base) and MATH-500 (`-9.23 pp` vs base) without matching `replay` or `aioli` on GSM8K.
 2. **All-method `MATH-500` drop (`45.20%` -> `35.97%–38.93%`):** Training strictly on GSM8K SFT/RL (and WikiText/UltraFeedback) shifts `Qwen2.5-1.5B` toward GSM8K short-chain formatting (`####`) at the expense of MATH-500.
 3. **`sequential` vs `replay` LR selection confound:** Development selection (`3.5e6` work, 11% horizon) picked `lr=1e-6` for `sequential` (`60.29%` GSM8K) and `lr=5e-6` for `replay` (`65.33%` GSM8K). That dev-selected LR difference partly explains why `sequential` only reached `60.29%` (`138` RL updates) while `stage_sorted` in Exp 04 (running `lr=5e-6` with `401` RL updates) reached `73.44%`.
 
@@ -127,7 +127,7 @@ Every cell ran to `W = 3.2e7` forward-equivalent tokens (max overshoot `70,480` 
 | `jr1_s1105` | `53918349` | 0.6293 | 0.3660 | 0.6115 | 0.6987 | 2.1034 | 0.4831 | 0.5967 | 32,008,216 | 1.36 |
 | `jr1_s1106` | `53964909` | 0.6308 | 0.3520 | 0.6088 | 0.7256 | 2.1044 | 0.4846 | 0.6069 | 32,070,480 | 1.36 |
 
-**Sources:** `collect/cell_summaries_final.json` (sha256 `9db0a1fdebddd280f68aa105f660462ff2ce45b8e8929a7fa6fa7d024be2fd86`), `collect/index_20261129_1844.json`, Sherlock full archive `jr1_results_20261129_184459.tgz` (sha256 `9c09d4ca4e15a005570e27e7ac4f8a7b42528c37e336828bfb8c965ce085b60b`), `analysis/analysis_final.json`. Model/harness: `Qwen/Qwen2.5-1.5B` (`8faed761...`), custom `jr1` trainer + HF-backend evaluator, `H100_SXM5` (`bf16` compute / `fp32` master).
+**Sources:** `collect/cell_summaries_final.json` (sha256 `b3d66983ecf3409a18677b9cb36c072c6e90c919d0a029de80b7d7dd81525816`), `collect/index_20261129_1844.json`, Sherlock full archive `jr1_results_20261129_184459.tgz` (sha256 `9c09d4ca4e15a005570e27e7ac4f8a7b42528c37e336828bfb8c965ce085b60b`), `analysis/analysis_final.json`. Model/harness: `Qwen/Qwen2.5-1.5B` (`8faed761...`), custom `jr1` trainer + HF-backend evaluator, `H100_SXM5` (`bf16` compute / `fp32` master).
 
 **TLDR-end:** [unified-training: Exp 03] All 37/37 H100 cells complete (42.09 GPU-h): `jr1` beats tuned `sequential` on GSM8K (`63.19%` vs `60.29%`, `+2.91 pp [+1.34, +4.47]`, `p=0.03125`) but fails ARC-Easy retention (`-1.05 pp`) and trails `replay` (`65.33%`), `aioli` (`64.72%`), `smooth_joint` (`64.59%`), and `fixed_joint` (`63.81%`), which all pass every practical criterion.
 **Snapshot:**

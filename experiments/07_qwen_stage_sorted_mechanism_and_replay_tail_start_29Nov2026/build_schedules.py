@@ -41,54 +41,77 @@ def write_jsonl(path: Path, rows: list[dict]) -> str:
 def _reclock(reordered: list[dict], orig: list[dict]) -> list[dict]:
     if len(reordered) != len(orig):
         raise ValueError(f"length mismatch: {len(reordered)} != {len(orig)}")
-    out = []
-    for pos, row in enumerate(reordered):
-        out.append({
-            "i": int(row["i"]),
-            "ids": list(row["ids"]),
-            "objective": str(row["objective"]),
-            "progress": float(orig[pos]["progress"]),
-        })
-    return out
+    return [
+        {"i": int(row["i"]), "ids": list(row["ids"]), "objective": str(row["objective"]), "progress": float(orig[pos]["progress"])}
+        for pos, row in enumerate(reordered)
+    ]
 
 
 def _multiset_signature(rows: list[dict]) -> Counter[tuple[str, int, tuple]]:
     return Counter((r["objective"], int(r["i"]), tuple(r["ids"])) for r in rows)
 
 
-def build_arm_rows(orig: list[dict], arm: str) -> list[dict]:
-    if arm == "joint_prefix_rl_tail":
-        reordered = [r for r in orig if r["objective"] != "rl"] + [r for r in orig if r["objective"] == "rl"]
-    elif arm == "rl_first_then_joint_suffix":
-        reordered = [r for r in orig if r["objective"] == "rl"] + [r for r in orig if r["objective"] != "rl"]
-    elif arm == "stage_sorted_const_lr":
-        reordered = sorted(orig, key=lambda r: (STAGE_ORDER[r["objective"]], int(r["i"])))
-    elif arm == "stage_sorted_rl_pt_replay":
-        pt_rows = sorted((r for r in orig if r["objective"] == "pt"), key=lambda r: int(r["i"]))
-        sft_rows = sorted((r for r in orig if r["objective"] == "sft"), key=lambda r: int(r["i"]))
-        dpo_rows = sorted((r for r in orig if r["objective"] == "dpo"), key=lambda r: int(r["i"]))
-        rl_rows = sorted((r for r in orig if r["objective"] == "rl"), key=lambda r: int(r["i"]))
-        n_pt_prefix = (3 * len(pt_rows)) // 4  # 264 of 352 PT rows in initial PT stage
-        rem_pt = pt_rows[n_pt_prefix:]         # 88 PT rows replayed uniformly during RL tail
-        tail_total = len(rem_pt) + len(rl_rows)
-        tail: list[dict] = []
-        pt_idx = 0
-        rl_idx = 0
-        for k in range(tail_total):
-            prev_pt = (k * len(rem_pt)) // tail_total
-            next_pt = ((k + 1) * len(rem_pt)) // tail_total
-            if next_pt > prev_pt:
-                tail.append(rem_pt[pt_idx])
-                pt_idx += 1
-            else:
-                tail.append(rl_rows[rl_idx])
-                rl_idx += 1
-        assert pt_idx == len(rem_pt) and rl_idx == len(rl_rows)
-        reordered = pt_rows[:n_pt_prefix] + sft_rows + dpo_rows + tail
-    else:
-        raise ValueError(f"unknown arm {arm!r}")
+def _split_non_rl(orig: list[dict]) -> tuple[list[dict], list[dict]]:
+    non_rl = [r for r in orig if r["objective"] != "rl"]
+    rl = [r for r in orig if r["objective"] == "rl"]
+    return non_rl, rl
 
-    out = _reclock(reordered, orig)
+
+def _joint_prefix_rl_tail(orig: list[dict]) -> list[dict]:
+    non_rl, rl = _split_non_rl(orig)
+    return non_rl + rl
+
+
+def _rl_first_then_joint_suffix(orig: list[dict]) -> list[dict]:
+    non_rl, rl = _split_non_rl(orig)
+    return rl + non_rl
+
+
+def _stage_sorted(orig: list[dict]) -> list[dict]:
+    return sorted(orig, key=lambda r: (STAGE_ORDER[r["objective"]], int(r["i"])))
+
+
+def _sorted_by_objective(orig: list[dict], obj: str) -> list[dict]:
+    rows = [r for r in orig if r["objective"] == obj]
+    rows.sort(key=lambda r: int(r["i"]))
+    return rows
+
+
+def _interleave_pt_rl_tail(orig: list[dict]) -> list[dict]:
+    pt = _sorted_by_objective(orig, "pt")
+    sft = _sorted_by_objective(orig, "sft")
+    dpo = _sorted_by_objective(orig, "dpo")
+    rl = _sorted_by_objective(orig, "rl")
+    n_pt_prefix = (3 * len(pt)) // 4
+    rem_pt = pt[n_pt_prefix:]
+    tail_total = len(rem_pt) + len(rl)
+    tail: list[dict] = []
+    pt_idx = rl_idx = 0
+    for k in range(tail_total):
+        if ((k + 1) * len(rem_pt)) // tail_total > (k * len(rem_pt)) // tail_total:
+            tail.append(rem_pt[pt_idx])
+            pt_idx += 1
+        else:
+            tail.append(rl[rl_idx])
+            rl_idx += 1
+    assert pt_idx == len(rem_pt) and rl_idx == len(rl)
+    return pt[:n_pt_prefix] + sft + dpo + tail
+
+
+ARM_BUILDERS = {
+    "joint_prefix_rl_tail": _joint_prefix_rl_tail,
+    "rl_first_then_joint_suffix": _rl_first_then_joint_suffix,
+    "stage_sorted_const_lr": _stage_sorted,
+    "stage_sorted_rl_pt_replay": _interleave_pt_rl_tail,
+}
+
+
+def build_arm_rows(orig: list[dict], arm: str) -> list[dict]:
+    """Reorder `orig` actions for `arm` while preserving exact microbatch multiset and progress clock."""
+    builder = ARM_BUILDERS.get(arm)
+    if builder is None:
+        raise ValueError(f"unknown arm {arm!r}")
+    out = _reclock(builder(orig), orig)
     if _multiset_signature(out) != _multiset_signature(orig):
         raise RuntimeError(f"multiset invariant failed for arm {arm}")
     if [r["progress"] for r in out] != [float(r["progress"]) for r in orig]:
@@ -113,24 +136,19 @@ def build_all(source: Path, out_dir: Path, expected_sha256: str | None = EXPECTE
         rows = build_arm_rows(orig, arm)
         p = out_dir / f"schedule_{arm}.jsonl"
         digest = write_jsonl(p, rows)
-        manifest["arms"][arm] = {
-            "path": p.name,
-            "sha256": digest,
-            "actions": len(rows),
-            "counts": dict(Counter(r["objective"] for r in rows)),
-        }
-    (out_dir / "schedules_manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+        manifest["arms"][arm] = {"path": p.name, "sha256": digest, "actions": len(rows), "counts": dict(Counter(r["objective"] for r in rows))}
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     return manifest
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--source", type=Path, required=True, help="Path to Exp 04 schedule_jr1_9001.jsonl")
-    ap.add_argument("--out-dir", type=Path, required=True, help="Output directory for Exp 07 schedules")
-    ap.add_argument("--allow-any-sha", action="store_true", help="Tests only: skip pinned source sha256 check")
-    args = ap.parse_args()
-    manifest = build_all(args.source, args.out_dir, expected_sha256=None if args.allow_any_sha else EXPECTED_SOURCE_SHA256)
-    print(json.dumps(manifest, indent=2, sort_keys=True))
+    ap = argparse.ArgumentParser(description="Generate Exp 07 frozen replay schedules")
+    ap.add_argument("--source", type=Path, required=True)
+    ap.add_argument("--out-dir", type=Path, required=True)
+    ap.add_argument("--allow-unpinned-source", action="store_true")
+    a = ap.parse_args()
+    manifest = build_all(a.source, a.out_dir, expected_sha256=None if a.allow_unpinned_source else EXPECTED_SOURCE_SHA256)
+    print(json.dumps(manifest, indent=2))
     return 0
 
 

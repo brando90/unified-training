@@ -9,7 +9,7 @@
 | Phase | Status | Evidence |
 |---|---|---|
 | Design & pre-registration | DONE | [PROTOCOL.md](PROTOCOL.md) (frozen at commit `f32cce8`) |
-| Schedule build & CPU tests | DONE | `build_schedules.py`, `test_exp07.py` (`2/2` PASS locally & on Sherlock) |
+| Schedule build & CPU tests | DONE | `build_schedules.py`, `test_exp07.py` (`2/2` PASS at launch `f32cce8`, expanded to `5/5` PASS) |
 | Training / full evaluation | RUNNING | Slurm array **`54133409_[0-11]`** on Sherlock `H100_SXM5` (`/scratch/users/brando9/ut_jr1/exp07/jobs.txt`), code `22e2a426a4bd40fa83e825f0b0d498af9a300ba0` |
 | Final verification / analysis | PENDING | Results unavailable until cells finish |
 

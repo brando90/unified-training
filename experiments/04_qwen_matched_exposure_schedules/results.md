@@ -30,9 +30,9 @@ Note: With `n = 3` paired seeds, the minimum possible two-sided exact paired sig
 | MATH-500 acc % (`n=500`) | 45.20 | 36.07 [35.03, 37.10] | **43.60** [39.18, 48.02] | **+7.53 [+3.05, +12.01]** | -7.53 [-12.01, -3.05] | **3/3** |
 | MMLU acc % (`n=14,042`) | 60.77 | **60.97** [60.64, 61.31] | 60.87 [60.58, 61.16] | -0.10 [-0.15, -0.06] | +0.10 [+0.06, +0.15] | 0/3 |
 | ARC-Easy acc % (`n=2,376`) | 71.59 | **69.19** [66.72, 71.66] | 66.96 [63.87, 70.05] | -2.23 [-2.92, -1.55] | +2.23 [+1.55, +2.92] | 0/3 |
-| WikiText NLL/tok (`n=62`, lower better) | 2.2167 | **2.1036** [2.1032, 2.1039] | 2.1080 [2.1077, 2.1083] | +0.0044 [+0.0039, +0.0049] | -0.0044 [-0.0049, -0.0039] | 0/3 |
-| Pref acc % (`n=1,985`) | 47.56 | **48.31** [48.19, 48.43] | 47.89 [47.82, 47.97] | -0.42 [-0.61, -0.23] | +0.42 [+0.23, +0.61] | 0/3 |
-| GSM8K LC AUC % (`n=256`, 0–100%) | - | 61.04 [59.89, 62.18] | **62.50** [58.31, 66.70] | +1.46 [-1.24, +4.17] | -1.46 [-4.17, +1.24] | 3/3 |
+| WikiText NLL/tok (`n=62`, lower better) | 2.2167 | **2.1036** [2.1032, 2.1040] | 2.1080 [2.1078, 2.1082] | +0.0044 [+0.0039, +0.0049] | -0.0044 [-0.0049, -0.0039] | 0/3 |
+| Pref acc % (`n=1,985`) | 47.56 | **48.31** [48.19, 48.44] | 47.89 [47.82, 47.96] | -0.42 [-0.61, -0.23] | +0.42 [+0.23, +0.61] | 0/3 |
+| GSM8K action-indexed LC AUC % (`n=256`, 0–100% actions) | - | 61.04 [60.24, 61.83] | **62.50** [60.08, 64.92] | +1.46 [-1.24, +4.17] | -1.46 [-4.17, +1.24] | 3/3 |
 
 ## Diagnostic exposure & learning-curve signature
 
@@ -57,7 +57,7 @@ Note: With `n = 3` paired seeds, the minimum possible two-sided exact paired sig
 | `stage_sorted_s1102` | `53781431` | 0.7544 | 0.4300 | 0.6099 | 0.6595 | 2.1081 | 0.4791 | 0.6201 | 133.8 | 43.9% | 26,272,888 | 1.28 |
 | `stage_sorted_s1103` | `50782977` | 0.7233 | 0.4220 | 0.6086 | 0.6835 | 2.1081 | 0.4786 | 0.6187 | 137.6 | 46.6% | 27,170,816 | 1.29 |
 
-**Sources:** `../03_qwen_joint_reasoning_retention/collect/cell_summaries_final.json` (sha256 `9db0a1fdebddd280f68aa105f660462ff2ce45b8e8929a7fa6fa7d024be2fd86`), `analysis/analysis_final.json`. Model/harness: `Qwen/Qwen2.5-1.5B` (`8faed761...`), custom `jr1` trainer + HF-backend evaluator, `H100_SXM5`.
+**Sources:** `../03_qwen_joint_reasoning_retention/collect/cell_summaries_final.json` (sha256 `b3d66983ecf3409a18677b9cb36c072c6e90c919d0a029de80b7d7dd81525816`), `analysis/analysis_final.json`. Model/harness: `Qwen/Qwen2.5-1.5B` (`8faed761...`), custom `jr1` trainer + HF-backend evaluator, `H100_SXM5`.
 
 **TLDR-end:** [unified-training: Exp 04] All 6/6 H100 cells complete (7.79 GPU-h): at matched microbatches and `lr=5e-6`, `stage_sorted` (`PT->SFT->DPO->RL`) beats `interleaved` by `+10.34 pp [+6.34, +14.33]` GSM8K (`73.44%` vs `63.10%`) and `+7.53 pp` MATH-500 (`43.60%` vs `36.07%`) across `3/3` seeds, at the cost of `-2.23 pp` ARC-Easy (`-4.63 pp` vs base).
 **Snapshot:**

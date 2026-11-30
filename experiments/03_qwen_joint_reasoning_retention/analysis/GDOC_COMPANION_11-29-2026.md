@@ -24,14 +24,19 @@
 
 ## Exp 04 summary table (`n = 3` seeds, 95% Student's t CI, `df = 2`, `p-val = n/a`)
 
-| Order | GSM8K % [95% CI] | MATH-500 % [95% CI] | MMLU % [95% CI] | ARC-Easy % [95% CI] | WikiText NLL | RL tok/rollout |
-|---|---|---|---|---|---|---|
-| `interleaved` | 63.10 [61.22, 64.99] | 36.07 [35.03, 37.10] | 60.97 [60.64, 61.31] | 69.19 [66.72, 71.66] | 2.1036 | 98.6 |
-| `stage_sorted` | **73.44** [69.14, 77.74] | **43.60** [39.18, 48.02] | 60.87 [60.58, 61.16] | 66.96 [63.87, 70.05] | 2.1080 | 138.6 |
-| `stage_sorted - interleaved` | **+10.34 [+6.34, +14.33]** | **+7.53 [+3.05, +12.01]** | -0.10 [-0.15, -0.06] | -2.23 [-2.92, -1.55] | +0.0044 | +40.0 |
+| Order | GSM8K % [95% CI] | MATH-500 % [95% CI] | MMLU % [95% CI] | ARC-Easy % [95% CI] | WikiText NLL [95% CI] | Pref % [95% CI] | Action LC AUC % [95% CI] | RL tok/rollout |
+|---|---|---|---|---|---|---|---|---|
+| `interleaved` | 63.10 [61.22, 64.99] | 36.07 [35.03, 37.10] | 60.97 [60.64, 61.31] | 69.19 [66.72, 71.66] | 2.1036 [2.1032, 2.1040] | 48.31 [48.19, 48.44] | 61.04 [60.24, 61.83] | 98.6 |
+| `stage_sorted` | **73.44** [69.14, 77.74] | **43.60** [39.18, 48.02] | 60.87 [60.58, 61.16] | 66.96 [63.87, 70.05] | 2.1080 [2.1078, 2.1082] | 47.89 [47.82, 47.96] | 62.50 [60.08, 64.92] | 138.6 |
+| `stage_sorted - interleaved` | **+10.34 [+6.34, +14.33]** | **+7.53 [+3.05, +12.01]** | -0.10 [-0.15, -0.06] | -2.23 [-2.92, -1.55] | +0.0044 [+0.0039, +0.0049] | -0.42 [-0.61, -0.23] | +1.46 [-1.24, +4.17] | +40.0 |
+
+## Critical hypothesis audit (`docs/HYPOTHESIS_AUDIT_11-29-2026.md`)
+
+- **Core thesis ("We Don't Need Post-Training: joint > sequential"):** **FALSE** on LLM reasoning (Exp 04 `stage_sorted` beats matched `interleaved` by `+10.34 pp` GSM8K and `+7.53 pp` MATH-500; Exp 03 `jr1` trails staged `replay` `65.33%` and `aioli` `64.72%`, fails ARC-Easy retention `-1.05 pp`, and Exp 01/02 proposed controller trails `Fixed joint` and ties `Aioli`). Only the **anti-forgetting** sub-claim holds reliably across Exps 03–06, and simple `20% PT` `replay` already achieves retention in Exp 03.
 
 ## Canonical files
 
+- Hypothesis audit: <https://github.com/brando90/unified-training/blob/main/docs/HYPOTHESIS_AUDIT_11-29-2026.md>
 - Exp 03 results: <https://github.com/brando90/unified-training/blob/main/experiments/03_qwen_joint_reasoning_retention/results.md>
 - Exp 04 results: <https://github.com/brando90/unified-training/blob/main/experiments/04_qwen_matched_exposure_schedules/results.md>
 - Exp 07 live tracker: <https://github.com/brando90/unified-training/blob/main/experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/results.md>

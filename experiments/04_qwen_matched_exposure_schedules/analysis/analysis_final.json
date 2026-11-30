@@ -3,6 +3,7 @@
     "all_verified": true,
     "base_safetensors_sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
     "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+    "collect_sha256": "b3d66983ecf3409a18677b9cb36c072c6e90c919d0a029de80b7d7dd81525816",
     "exp03_cells": 37,
     "exp04_cells": 6,
     "gpu_sku": "H100_SXM5",

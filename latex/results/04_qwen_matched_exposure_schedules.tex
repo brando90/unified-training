@@ -8,24 +8,24 @@
 Replaying the exact same $1{,}279$ microbatches (\texttt{352 PT, 326 SFT, 200 DPO, 401 RL}) from the frozen schedule (\texttt{schedule\_jr1\_9001.jsonl}) at \texttt{lr=5e-6} across $n=3$ paired seeds (\texttt{1101--1103}, \texttt{7.79} total H100 GPU-h), \texttt{stage\_sorted} (\texttt{PT -> SFT -> DPO -> RL}) beats \texttt{interleaved} by \texttt{+10.34 pp} $[+6.34, +14.33]$ on GSM8K (\texttt{73.44\%} vs \texttt{63.10\%}) and \texttt{+7.53 pp} $[+3.05, +12.01]$ on MATH-500 (\texttt{43.60\%} vs \texttt{36.07\%}) in 3/3 seeds ($\text{p-val}=\text{n/a}$), using fewer charged tokens (\texttt{27.17M} vs \texttt{29.21M}), while dropping ARC-Easy by \texttt{-2.23 pp} $[-2.92, -1.55]$ (\texttt{66.96\%} vs \texttt{69.19\%}, \texttt{-4.63 pp} vs base \texttt{71.59\%}).
 
 \subsection*{Results}
-\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\FitWidth{\begin{tabular}{@{}l r r r r r r r@{}}
 \toprule
-Order ($n=3$ seeds) & GSM8K \% [95\% CI] & MATH-500 \% & MMLU \% & ARC-Easy \% & WikiText NLL & RL tok/rollout \\ \midrule
-Untouched base & 60.58 & 45.20 & 60.77 & 71.59 & 2.2167 & - \\
-interleaved & 63.10 [61.22, 64.99] & 36.07 & 60.97 & 69.19 & 2.1036 & 98.6 \\
-stage\_sorted & \textbf{73.44} [69.14, 77.74] & \textbf{43.60} & 60.87 & 66.96 & 2.1080 & 138.6 \\
+Order ($n=3$ seeds) & GSM8K \% [95\% CI] & MATH-500 \% & MMLU \% & ARC-Easy \% & WikiText NLL & Pref \% & Action LC AUC \% \\ \midrule
+Untouched base & 60.58 & 45.20 & 60.77 & 71.59 & 2.2167 & 47.56 & - \\
+interleaved & 63.10 [61.22, 64.99] & 36.07 & 60.97 & 69.19 & 2.1036 & 48.31 & 61.04 \\
+stage\_sorted & \textbf{73.44} [69.14, 77.74] & \textbf{43.60} & 60.87 & 66.96 & 2.1080 & 47.89 & 62.50 \\
 \midrule
-\texttt{stage\_sorted - interleaved} & +10.34 [+6.34, +14.33] & +7.53 [+3.05, +12.01] & -0.10 [-0.15, -0.06] & -2.23 [-2.92, -1.55] & +0.0044 & +40.0 \\
+\texttt{stage\_sorted - interleaved} & +10.34 [+6.34, +14.33] & +7.53 [+3.05, +12.01] & -0.10 [-0.15, -0.06] & -2.23 [-2.92, -1.55] & +0.0044 & -0.42 & +1.46 \\
 \bottomrule
 \end{tabular}}
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item Descriptive 3-seed comparison ($\text{df}=2$, min exact sign-flip $p=0.25$, $\text{p-val}=\text{n/a}$); \texttt{stage\_sorted} incurs \texttt{-4.63 pp} ARC-Easy drop vs untouched base.
-  \item Motivates active Exp 07 dissecting RL-last recency, cosine LR decay, and RL-tail PT replay.
+  \item Descriptive 3-seed comparison ($\text{df}=2$, min exact sign-flip $p=0.25$, $\text{p-val}=\text{n/a}$); \texttt{stage\_sorted} incurs \texttt{-4.63 pp} ARC-Easy drop vs base, and \texttt{Action LC AUC} indexes actions ($1{,}279$) rather than charged tokens.
+  \item Motivates active Exp 07 dissecting SFT warm-up, RL-last recency, cosine LR decay, and RL-tail PT replay (\texttt{54133409}).
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Model: \texttt{Qwen/Qwen2.5-1.5B} (\texttt{8faed761...}); \texttt{jr1.train {-}{-}replay-schedule} on Sherlock \texttt{H100\_SXM5}; report \path{experiments/04_qwen_matched_exposure_schedules/results.md}.
+  \item Model: \texttt{Qwen/Qwen2.5-1.5B} (\texttt{8faed761...}); \texttt{jr1.train {-}{-}replay-schedule} (\texttt{22e2a426}) on Sherlock \texttt{H100\_SXM5}; report \url{https://github.com/brando90/unified-training/blob/main/experiments/04_qwen_matched_exposure_schedules/results.md} (\texttt{d1e8a0b}).
 \end{itemize}

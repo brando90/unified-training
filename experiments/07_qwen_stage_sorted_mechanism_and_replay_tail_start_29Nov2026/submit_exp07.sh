@@ -18,5 +18,6 @@ if [ "${JR1_TEST_ONLY:-0}" = 1 ]; then
   exit 0
 fi
 id=$(sbatch --parsable "${args[@]}" "$@" "$SBATCH_FILE")
-echo "$(date -Iseconds) exp07 $id GPU_SKU=$GPU_SKU array=$array code=$JR1_CODE_COMMIT args=$*" | tee -a "$EXP07_ROOT/jobs.txt"
+EXP07_COMMIT=${EXP07_COMMIT:-$(git -C "$EXP07_ROOT/code" rev-parse HEAD 2>/dev/null || echo unknown)}
+echo "$(date -Iseconds) exp07 $id GPU_SKU=$GPU_SKU array=$array code=$JR1_CODE_COMMIT exp07_commit=$EXP07_COMMIT args=$*" | tee -a "$EXP07_ROOT/jobs.txt"
 echo "$id"

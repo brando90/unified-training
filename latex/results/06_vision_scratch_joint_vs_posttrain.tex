@@ -2,30 +2,35 @@
 %% result-date: 10-25-2026
 %% result-time: 14:08
 %% experiment: 06_vision_scratch_joint_vs_posttrain
-%% headline: 30/30 frozen + 20 exploratory V100 cells complete; H2 retention supported (+30.10 pp Tiny-ImageNet) and H1 CIFAR-100 inconclusive at n=3 (+1.40 [-2.36, +5.16]), marginal joint-better at exploratory n=5 (+1.46 [0.14, 2.78]).
+%% headline: 30 frozen V100 + 20 exploratory A1 V100 + 2 exploratory A2 A4000 cells complete (52 total); H2 retention supported (+30.10 pp n=3, +29.92 pp n=5 Tiny-ImageNet) and H1 CIFAR-100 inconclusive at n=3 (+1.40 [-2.36, +5.16]), joint-better at exploratory n=5 (+1.46 [0.14, 2.78] Tiny; +3.61 [0.97, 6.26] Small).
 
 \subsection*{Bottom line}
-On 32px Tiny-ImageNet-200 (source) $\to$ CIFAR-100 (target) over $60{,}000$ matched optimizer steps ($B=192$, $5.76\text{M}$ source images across all source-using arms) on Sherlock V100 fp16, \texttt{smooth\_joint} retains far more Tiny-ImageNet accuracy than \texttt{sequential} at both ViT-Tiny ($+30.10\text{ pp}$ $[28.55, 31.66]$ at $n=3$; $+29.92$ $[29.07, 30.77]$ at $n=5$) and ViT-Small ($+21.23$ $[16.52, 25.95]$ at $n=3$). Target CIFAR-100 H1 is inconclusive at pre-registered $n=3$ ($+1.40$ $[-2.36, +5.16]$ Tiny; $+3.72$ $[-3.03, +10.46]$ Small) and reaches \texttt{joint better} in the post-hoc exploratory $n=5$ extension ($+1.46\text{ pp}$ $[0.14, 2.78]$ Tiny; $+3.61$ $[0.97, 6.26]$ Small).
+On 32px Tiny-ImageNet-200 (source) $\to$ CIFAR-100 (target) over $60{,}000$ matched optimizer steps ($B=192$, $5.76\text{M}$ source images across source arms) on Sherlock V100 fp16, \texttt{smooth\_joint} retains far more Tiny-ImageNet accuracy than \texttt{sequential} at both ViT-Tiny ($+30.10\text{ pp}$ $[28.55, 31.66]$ at $n=3$; $+29.92$ $[29.07, 30.77]$ at $n=5$) and ViT-Small ($+21.23$ $[16.52, 25.95]$ at $n=3$; $+20.84$ $[18.73, 22.95]$ at $n=5$). Target CIFAR-100 H1 is inconclusive at pre-registered $n=3$ ($+1.40$ $[-2.36, +5.16]$ Tiny; $+3.72$ $[-3.03, +10.46]$ Small) and reaches \texttt{joint better} only in the post-hoc exploratory $n=5$ extension ($+1.46\text{ pp}$ $[0.14, 2.78]$ Tiny; $+3.61$ $[0.97, 6.26]$ Small).
 
 \subsection*{Results}
-\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
 \toprule
-Model / Arm ($n=5$ exploratory) & CIFAR-100 test top-1 (\%) & Tiny-ImageNet val top-1 (\%) & Images/s & Train h \\ \midrule
-ViT-Tiny target\_only & 56.36 [55.85, 56.86] & 0.47 [0.31, 0.64] & 5102 & 0.70 \\
-ViT-Tiny sequential & 57.54 [56.88, 58.21] & 8.02 [7.12, 8.92] & 5388 & 0.62 \\
-ViT-Tiny sequential\_replay & 56.34 [55.66, 57.03] & 36.85 [36.40, 37.30] & 4017 & 0.90 \\
-ViT-Tiny fixed\_joint & 58.54 [57.95, 59.12] & 38.28 [37.72, 38.84] & 3966 & 0.91 \\
-ViT-Tiny smooth\_joint & 59.01 [58.42, 59.59] & 37.94 [37.27, 38.61] & 3881 & 0.95 \\
+Model / Arm & CIFAR-100 $n=3$ [95\% CI] & Tiny-ImageNet $n=3$ [95\% CI] & CIFAR-100 expl. $n=5$ & Tiny-ImageNet expl. $n=5$ & Train h ($n=5$) \\ \midrule
+ViT-Tiny target\_only & 56.41 [55.78, 57.05] & 0.39 [0.26, 0.53] & 56.36 [55.85, 56.86] & 0.47 [0.31, 0.64] & 0.70 \\
+ViT-Tiny sequential & 57.56 [55.70, 59.43] & 7.77 [5.71, 9.83] & 57.54 [56.88, 58.21] & 8.02 [7.12, 8.92] & 0.62 \\
+ViT-Tiny sequential\_replay & 56.29 [54.61, 57.96] & 36.87 [35.96, 37.78] & 56.34 [55.66, 57.03] & 36.85 [36.40, 37.30] & 0.90 \\
+ViT-Tiny fixed\_joint & 58.64 [57.10, 60.19] & 38.46 [37.16, 39.77] & 58.54 [57.95, 59.12] & 38.28 [37.72, 38.84] & 0.91 \\
+ViT-Tiny smooth\_joint & 58.96 [57.90, 60.02] & 37.87 [36.15, 39.59] & 59.01 [58.42, 59.59] & 37.94 [37.27, 38.61] & 0.95 \\ \midrule
+ViT-Small target\_only & 41.98 [40.16, 43.80] & 0.52 [0.28, 0.76] & 41.83 [40.94, 42.72] & 0.49 [0.38, 0.59] & 1.18 \\
+ViT-Small sequential & 42.64 [41.01, 44.27] & 6.48 [5.33, 7.63] & 42.56 [41.93, 43.19] & 6.49 [6.06, 6.92] & 1.12 \\
+ViT-Small sequential\_replay & 43.04 [42.31, 43.77] & 25.79 [25.26, 26.32] & 42.87 [42.47, 43.27] & 25.79 [25.17, 26.40] & 1.10 \\
+ViT-Small fixed\_joint & 43.22 [43.02, 43.43] & 25.72 [24.22, 27.23] & 43.28 [43.09, 43.46] & 25.64 [24.88, 26.40] & 1.22 \\
+ViT-Small smooth\_joint & 46.35 [40.12, 52.59] & 27.71 [22.81, 32.62] & 46.17 [43.48, 48.86] & 27.33 [25.09, 29.56] & 1.17 \\
 \bottomrule
 \end{tabular}}
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item $n=5$ extensions (seeds 4--5) were added after seeing $n=3$ results (optional stopping) and remain labeled exploratory; \texttt{sequential\_replay} nearly closes the retention gap ($36.85\%$ vs $37.94\%$).
+  \item $n=5$ extensions (seeds 4--5) were added after seeing $n=3$ results (optional stopping) and remain exploratory; ViT-Small trails ViT-Tiny across every arm with $21\text{--}24$ fp16 skipped steps. \texttt{fixed\_joint} fails H1 on Small ($+0.72$ $[-0.13, 1.56]$).
   \item Exploratory A2 ($n=1$ pair, A4000 bf16, \texttt{lr=5e-4}): \texttt{smooth\_joint} $61.06/38.54$ vs \texttt{sequential} $59.46/5.95$ with 0 skipped steps.
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Custom 32px ViT-Tiny (5.4M) and ViT-Small (21.4M) in \texttt{expt\_v1/train.py}; report \path{experiments/06_vision_scratch_joint_vs_posttrain/results.md}.
+  \item Custom 32px ViT-Tiny (5.4M) and ViT-Small (21.4M) in \texttt{expt\_v1/train.py}; report \url{https://github.com/brando90/unified-training/blob/main/experiments/06_vision_scratch_joint_vs_posttrain/results.md}.
 \end{itemize}
