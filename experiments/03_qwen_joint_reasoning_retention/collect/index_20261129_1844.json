@@ -1,0 +1,1480 @@
+{
+  "cells": [
+    {
+      "cell": "sequential_s1101",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 0,
+      "method": "sequential",
+      "seed": 1101,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "0",
+            "slurm_job_id": "51000694",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-04T15:09:01-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1572.857403719332,
+      "work_total": 32011928
+    },
+    {
+      "cell": "replay_s1101",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 1,
+      "method": "replay",
+      "seed": 1101,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "1",
+            "slurm_job_id": "51556666",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-10T11:39:00-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1341.5643736738712,
+      "work_total": 32004424
+    },
+    {
+      "cell": "fixed_joint_s1101",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 2,
+      "method": "fixed_joint",
+      "seed": 1101,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "2",
+            "slurm_job_id": "52516556",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-24T13:25:09-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2064.4302192650503,
+      "work_total": 32016440
+    },
+    {
+      "cell": "smooth_joint_s1101",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 3,
+      "method": "smooth_joint",
+      "seed": 1101,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "3",
+            "slurm_job_id": "53776483",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-26T16:47:19-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2521.917030018987,
+      "work_total": 32019584
+    },
+    {
+      "cell": "aioli_s1101",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 4,
+      "method": "aioli",
+      "seed": 1101,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "4",
+            "slurm_job_id": "53820377",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-26T19:52:26-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 3045.073445600923,
+      "work_total": 32013640
+    },
+    {
+      "cell": "jr1_s1101",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 5,
+      "method": "jr1",
+      "seed": 1101,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "5",
+            "slurm_job_id": "53833477",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-26T23:32:05-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2873.8595959609374,
+      "work_total": 32020792
+    },
+    {
+      "cell": "sequential_s1102",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 6,
+      "method": "sequential",
+      "seed": 1102,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "6",
+            "slurm_job_id": "53849867",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T00:35:23-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1524.4682513020234,
+      "work_total": 32033872
+    },
+    {
+      "cell": "replay_s1102",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 7,
+      "method": "replay",
+      "seed": 1102,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "7",
+            "slurm_job_id": "53851214",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T01:07:35-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1319.6148943090811,
+      "work_total": 32001608
+    },
+    {
+      "cell": "fixed_joint_s1102",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 8,
+      "method": "fixed_joint",
+      "seed": 1102,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "8",
+            "slurm_job_id": "53854635",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T01:11:47-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1942.9748339699581,
+      "work_total": 32024344
+    },
+    {
+      "cell": "smooth_joint_s1102",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 9,
+      "method": "smooth_joint",
+      "seed": 1102,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "9",
+            "slurm_job_id": "53857152",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T01:36:31-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2766.0316057489254,
+      "work_total": 32011168
+    },
+    {
+      "cell": "aioli_s1102",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 10,
+      "method": "aioli",
+      "seed": 1102,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "10",
+            "slurm_job_id": "53857649",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T02:07:06-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2958.634513195604,
+      "work_total": 32010296
+    },
+    {
+      "cell": "jr1_s1102",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 11,
+      "method": "jr1",
+      "seed": 1102,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "11",
+            "slurm_job_id": "53860357",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T02:16:44-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 3020.228546124068,
+      "work_total": 32014600
+    },
+    {
+      "cell": "sequential_s1103",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 12,
+      "method": "sequential",
+      "seed": 1103,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "12",
+            "slurm_job_id": "53862847",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T03:00:29-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1515.738217797014,
+      "work_total": 32009512
+    },
+    {
+      "cell": "replay_s1103",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 13,
+      "method": "replay",
+      "seed": 1103,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "13",
+            "slurm_job_id": "53863664",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T03:29:56-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1337.9201094442979,
+      "work_total": 32003696
+    },
+    {
+      "cell": "fixed_joint_s1103",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 14,
+      "method": "fixed_joint",
+      "seed": 1103,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "14",
+            "slurm_job_id": "53867753",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T03:41:17-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2038.5196472120006,
+      "work_total": 32002512
+    },
+    {
+      "cell": "smooth_joint_s1103",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 15,
+      "method": "smooth_joint",
+      "seed": 1103,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "15",
+            "slurm_job_id": "53869998",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T04:01:58-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2608.5534697780386,
+      "work_total": 32021872
+    },
+    {
+      "cell": "aioli_s1103",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 16,
+      "method": "aioli",
+      "seed": 1103,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "16",
+            "slurm_job_id": "53870698",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T04:27:47-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2891.1733120158315,
+      "work_total": 32014920
+    },
+    {
+      "cell": "jr1_s1103",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 17,
+      "method": "jr1",
+      "seed": 1103,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "17",
+            "slurm_job_id": "53872317",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T04:49:04-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 3109.749863201985,
+      "work_total": 32001744
+    },
+    {
+      "cell": "sequential_s1104",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 18,
+      "method": "sequential",
+      "seed": 1104,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "18",
+            "slurm_job_id": "53874001",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T06:32:54-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1563.0812111960258,
+      "work_total": 32011776
+    },
+    {
+      "cell": "replay_s1104",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 19,
+      "method": "replay",
+      "seed": 1104,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "19",
+            "slurm_job_id": "53875340",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T05:39:03-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1368.133507878054,
+      "work_total": 32019536
+    },
+    {
+      "cell": "fixed_joint_s1104",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 20,
+      "method": "fixed_joint",
+      "seed": 1104,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "20",
+            "slurm_job_id": "53879362",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T07:03:09-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1938.461283158511,
+      "work_total": 32009424
+    },
+    {
+      "cell": "smooth_joint_s1104",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 21,
+      "method": "smooth_joint",
+      "seed": 1104,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "21",
+            "slurm_job_id": "53882488",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T06:41:05-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2548.2529838200426,
+      "work_total": 32020208
+    },
+    {
+      "cell": "aioli_s1104",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 22,
+      "method": "aioli",
+      "seed": 1104,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "22",
+            "slurm_job_id": "53882990",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T10:46:29-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2958.2482499569887,
+      "work_total": 32004776
+    },
+    {
+      "cell": "jr1_s1104",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 23,
+      "method": "jr1",
+      "seed": 1104,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "23",
+            "slurm_job_id": "53884322",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T13:16:34-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2890.570370286703,
+      "work_total": 32009480
+    },
+    {
+      "cell": "sequential_s1105",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 24,
+      "method": "sequential",
+      "seed": 1105,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "24",
+            "slurm_job_id": "53899924",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T13:21:08-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1519.8669115999946,
+      "work_total": 32005816
+    },
+    {
+      "cell": "replay_s1105",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 25,
+      "method": "replay",
+      "seed": 1105,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "25",
+            "slurm_job_id": "53910607",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T14:03:39-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1323.452396987006,
+      "work_total": 32002128
+    },
+    {
+      "cell": "fixed_joint_s1105",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 26,
+      "method": "fixed_joint",
+      "seed": 1105,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "26",
+            "slurm_job_id": "53910941",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T14:32:24-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2003.8051818031818,
+      "work_total": 32008568
+    },
+    {
+      "cell": "smooth_joint_s1105",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 27,
+      "method": "smooth_joint",
+      "seed": 1105,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "27",
+            "slurm_job_id": "53915339",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T14:42:18-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2559.276390654035,
+      "work_total": 32017272
+    },
+    {
+      "cell": "aioli_s1105",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 28,
+      "method": "aioli",
+      "seed": 1105,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "28",
+            "slurm_job_id": "53917791",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T14:46:13-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 3038.4628164940514,
+      "work_total": 32000248
+    },
+    {
+      "cell": "jr1_s1105",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 29,
+      "method": "jr1",
+      "seed": 1105,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "29",
+            "slurm_job_id": "53918349",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T22:31:47-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2921.6597310090438,
+      "work_total": 32008216
+    },
+    {
+      "cell": "sequential_s1106",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 30,
+      "method": "sequential",
+      "seed": 1106,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "30",
+            "slurm_job_id": "53918616",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T22:34:59-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1480.844341003336,
+      "work_total": 32029664
+    },
+    {
+      "cell": "replay_s1106",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 31,
+      "method": "replay",
+      "seed": 1106,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "31",
+            "slurm_job_id": "53953548",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T23:35:05-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1300.0898311017081,
+      "work_total": 32008016
+    },
+    {
+      "cell": "fixed_joint_s1106",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 32,
+      "method": "fixed_joint",
+      "seed": 1106,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "32",
+            "slurm_job_id": "53953874",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-27T23:58:19-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 1867.3097448097542,
+      "work_total": 32023376
+    },
+    {
+      "cell": "smooth_joint_s1106",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 33,
+      "method": "smooth_joint",
+      "seed": 1106,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "33",
+            "slurm_job_id": "53960632",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-28T00:36:09-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2624.746623505838,
+      "work_total": 32022736
+    },
+    {
+      "cell": "aioli_s1106",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 34,
+      "method": "aioli",
+      "seed": 1106,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "34",
+            "slurm_job_id": "53962233",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-28T01:06:06-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2858.719195039943,
+      "work_total": 32022376
+    },
+    {
+      "cell": "jr1_s1106",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "03",
+      "index": 35,
+      "method": "jr1",
+      "seed": 1106,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "35",
+            "slurm_job_id": "53964909",
+            "slurm_job_nodelist": "sh04-01n05",
+            "slurm_restart_count": null,
+            "time": "2026-11-28T01:22:56-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2947.84614556795,
+      "work_total": 32070480
+    },
+    {
+      "cell": "base",
+      "evals": {
+        "full_000": "complete",
+        "lc_000": "complete"
+      },
+      "exp": "03",
+      "index": 36,
+      "method": "base",
+      "seed": null,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782976",
+            "slurm_array_task_id": "36",
+            "slurm_job_id": "50782976",
+            "slurm_job_nodelist": "sh04-01n05",
+            "slurm_restart_count": null,
+            "time": "2026-11-28T01:22:56-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": null,
+      "wall_s": null,
+      "work_total": null
+    },
+    {
+      "cell": "interleaved_s1101",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "04",
+      "index": 0,
+      "method": "replay_interleaved",
+      "order": "interleaved",
+      "seed": 1101,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782977",
+            "slurm_array_task_id": "0",
+            "slurm_job_id": "51023930",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-04T17:36:26-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2765.9545194902457,
+      "work_total": 29855392
+    },
+    {
+      "cell": "stage_sorted_s1101",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "04",
+      "index": 1,
+      "method": "replay_stage_sorted",
+      "order": "stage_sorted",
+      "seed": 1101,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782977",
+            "slurm_array_task_id": "1",
+            "slurm_job_id": "51724544",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-16T04:32:05-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 3139.245979951229,
+      "work_total": 28061192
+    },
+    {
+      "cell": "interleaved_s1102",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "04",
+      "index": 2,
+      "method": "replay_interleaved",
+      "order": "interleaved",
+      "seed": 1102,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782977",
+            "slurm_array_task_id": "2",
+            "slurm_job_id": "53583201",
+            "slurm_job_nodelist": "sh04-01n07",
+            "slurm_restart_count": null,
+            "time": "2026-11-26T06:29:55-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2414.2898822911084,
+      "work_total": 29133728
+    },
+    {
+      "cell": "stage_sorted_s1102",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "04",
+      "index": 3,
+      "method": "replay_stage_sorted",
+      "order": "stage_sorted",
+      "seed": 1102,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782977",
+            "slurm_array_task_id": "3",
+            "slurm_job_id": "53781431",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-26T18:08:18-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2638.7426063739695,
+      "work_total": 26272888
+    },
+    {
+      "cell": "interleaved_s1103",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "04",
+      "index": 4,
+      "method": "replay_interleaved",
+      "order": "interleaved",
+      "seed": 1103,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782977",
+            "slurm_array_task_id": "4",
+            "slurm_job_id": "53826947",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-26T21:20:24-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2426.906261323951,
+      "work_total": 28628392
+    },
+    {
+      "cell": "stage_sorted_s1103",
+      "evals": {
+        "full_100": "complete",
+        "lc_000": "complete",
+        "lc_025": "complete",
+        "lc_050": "complete",
+        "lc_075": "complete",
+        "lc_100": "complete"
+      },
+      "exp": "04",
+      "index": 5,
+      "method": "replay_stage_sorted",
+      "order": "stage_sorted",
+      "seed": 1103,
+      "slurm": {
+        "starts": [
+          {
+            "gpu_sku": "H100_SXM5",
+            "jr1_code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+            "jr1_eval_backend": "hf",
+            "slurm_array_job_id": "50782977",
+            "slurm_array_task_id": "5",
+            "slurm_job_id": "50782977",
+            "slurm_job_nodelist": "sh04-01n01",
+            "slurm_restart_count": null,
+            "time": "2026-11-26T23:50:25-08:00"
+          }
+        ]
+      },
+      "status": "complete",
+      "train_status": "complete",
+      "wall_s": 2734.7801844119094,
+      "work_total": 27170816
+    }
+  ],
+  "counts": {
+    "03": {
+      "complete": 37,
+      "planned": 37
+    },
+    "04": {
+      "complete": 6,
+      "planned": 6
+    }
+  },
+  "root": ".",
+  "timestamp": "2026-11-30T02:44:58.643460+00:00"
+}

@@ -1,49 +1,70 @@
-# Matched exposure and objective ordering: live results
+# Matched exposure and objective ordering: final results
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/04_qwen_matched_exposure_schedules/results.md>
-**Status:** RUNNING: 2 of 6 cells done (interleaved and stage_sorted, seed 1101); 4 array tasks of job 50782977 (indexes 2-5) are still PENDING (Priority) as of 11-25-2026 12:47 PST (no new Exp 04 cell since 11-16). Schedule sha256 db3c4c6e448d673851dcd1aef0ec6b34d5480b34edb7b6e9be27210d05357192, frozen protocol v1, H100_SXM5.
-**Last updated:** 11-25-2026 13:00 PST
+**Status:** COMPLETE — 6 of 6 prospective cells verified (`0` failed, `0` interrupted, `0` unstarted). Schedule sha256 `db3c4c6e448d673851dcd1aef0ec6b34d5480b34edb7b6e9be27210d05357192`, frozen protocol v1, `H100_SXM5`, code commit `22e2a426a4bd40fa83e825f0b0d498af9a300ba0`.
+**Last updated:** 11-29-2026
 
-`experiments/04_qwen_matched_exposure_schedules` has 6 prospective training cells (2 orders x 3 seeds). Completed: 2; failed: 0; interrupted: 0; running: 0; unstarted (queued): 4 (of 6). The denominator 6 stays visible whatever happens to a cell.
+## Bottom line
+
+With **identical objective microbatches** (`schedule_jr1_9001.jsonl`: `1,279` actions = `352 PT, 326 SFT, 200 DPO, 401 RL`), identical `lr = 5e-6` cosine clock, and `Qwen/Qwen2.5-1.5B` on Sherlock `H100_SXM5` (`n = 3` paired seeds `1101–1103`, descriptive, `p-val = n/a`), **`stage_sorted` (`PT -> SFT -> DPO -> RL`) dramatically outperforms `interleaved` on both reasoning benchmarks in `3/3` seeds: `+10.34 pp [+6.34, +14.33]` on GSM8K (`73.44%` vs `63.10%`) and `+7.53 pp [+3.05, +12.01]` on MATH-500 (`43.60%` vs `36.07%`)**, using *fewer* total charged tokens (`27.17M` vs `29.21M`). However, `stage_sorted` suffers **stronger ARC-Easy forgetting** (`66.96%` vs `69.19%`, `-2.23 pp [-2.92, -1.55]`; `-4.63 pp` below untouched base `71.59%`). This directly falsifies the hypothesis that interleaving beats staging once objective exposure is matched at `lr=5e-6`, and motivates [Exp 07](../07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/README.md) to isolate why `stage_sorted` wins (`RL-last` recency vs pure stage sorting vs cosine-LR decay) and whether light PT replay during the RL tail cures the ARC-Easy drop while keeping `~73%` GSM8K.
+
+## Complete denominator & phase status
+
+`experiments/04_qwen_matched_exposure_schedules` has 6 prospective training cells (`2` orders × `3` paired seeds): `6/6` complete, `0` failed, `0` interrupted, `0` unstarted. Total H100 wall time: **7.79 GPU-hours** (`4.48` h training + `3.31` h evaluation, within the 10 h Exp 04 allocation).
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Campaign plan](../03_qwen_joint_reasoning_retention/PLAN.md) |
-| Initialization/readiness/calibration | DONE | Schedule recorded by job 50524408 (COMPLETED, 00:59:09), 1279 rows |
-| Protocol and input freeze | DONE | [PROTOCOL.md](expt_v1/PROTOCOL.md) v1, commit 7b391ce |
-| Training/full evaluation | RUNNING | 2/6 cells done (job 50782977, submitted 11-02-2026 06:53 PST) |
-| Final verification/publication | PENDING | Results unavailable |
+| Initialization / readiness / calibration | DONE | Source schedule `50524408` (`0.99` h), `1,279` rows, sha256 `db3c4c6e...` |
+| Protocol and input freeze | DONE | [PROTOCOL.md](expt_v1/PROTOCOL.md) v1, commit `7b391ce` |
+| Training / full evaluation | DONE | `6/6` `CELL_DONE`, Sherlock array `50782977`, `collect/jr1_results_20261129_184459.tgz` |
+| Final verification / analysis | DONE | `../03_qwen_joint_reasoning_retention/expt_v1/analyze_jr1_final.py`, `analysis/analysis_final.json` |
 
-Submit command: `JR1_SCHEDULE04_SHA256=db3c4c6e... GPU_SKU=H100_SXM5 bash jr1/sherlock/submit.sh cells04` (the schedule job had already finished, so no dependency). Index map: seed 1101 + i // 2, order (interleaved, stage_sorted)[i % 2]. Expected finish: about 10 H100 hours in total, so about 11-03-2026 00:00 PST if started at the 18:39 PST estimate, later if the queue releases tasks in pieces.
+## Per-order summary & paired contrasts (`n=3` paired seeds, 95% Student's t CI, `df=2`, `p-val=n/a`)
 
-## Cells
+Note: With `n = 3` paired seeds, the minimum possible two-sided exact paired sign-flip p-value is `2/8 = 0.25`; per `PROTOCOL.md`, Exp 04 intervals are descriptive (`p-val = n/a`). Both orders are subtracted explicitly below (`stage_sorted - interleaved` and `interleaved - stage_sorted`).
 
-| Array task | Seed | Order | Slurm job id | State |
-|---|---|---|---|---|
-| 0 | 1101 | interleaved | 50782977_0 (Slurm 51023930, 11-04-2026 17:36 to 18:57 PST) | COMPLETED (verified from artifacts: train and 6 evals complete) |
-| 1 | 1101 | stage_sorted | 50782977_1 (Slurm 51724544, 11-16-2026 04:32 to 05:59 PST) | COMPLETED (verified from artifacts: train and 6 evals complete) |
-| 2 | 1102 | interleaved | 50782977_2 | PENDING |
-| 3 | 1102 | stage_sorted | 50782977_3 | PENDING |
-| 4 | 1103 | interleaved | 50782977_4 | PENDING |
-| 5 | 1103 | stage_sorted | 50782977_5 | PENDING |
+| Metric (split / denominator) | Untouched Base | `interleaved` mean [95% CI] | `stage_sorted` mean [95% CI] | `stage_sorted - interleaved` [95% CI] | `interleaved - stage_sorted` [95% CI] | Seeds favoring `stage_sorted` |
+|---|---|---|---|---|---|---|
+| GSM8K acc % (`n=1,319`) | 60.58 | 63.10 [61.22, 64.99] | **73.44** [69.14, 77.74] | **+10.34 [+6.34, +14.33]** | -10.34 [-14.33, -6.34] | **3/3** |
+| MATH-500 acc % (`n=500`) | 45.20 | 36.07 [35.03, 37.10] | **43.60** [39.18, 48.02] | **+7.53 [+3.05, +12.01]** | -7.53 [-12.01, -3.05] | **3/3** |
+| MMLU acc % (`n=14,042`) | 60.77 | **60.97** [60.64, 61.31] | 60.87 [60.58, 61.16] | -0.10 [-0.15, -0.06] | +0.10 [+0.06, +0.15] | 0/3 |
+| ARC-Easy acc % (`n=2,376`) | 71.59 | **69.19** [66.72, 71.66] | 66.96 [63.87, 70.05] | -2.23 [-2.92, -1.55] | +2.23 [+1.55, +2.92] | 0/3 |
+| WikiText NLL/tok (`n=62`, lower better) | 2.2167 | **2.1036** [2.1032, 2.1039] | 2.1080 [2.1077, 2.1083] | +0.0044 [+0.0039, +0.0049] | -0.0044 [-0.0049, -0.0039] | 0/3 |
+| Pref acc % (`n=1,985`) | 47.56 | **48.31** [48.19, 48.43] | 47.89 [47.82, 47.97] | -0.42 [-0.61, -0.23] | +0.42 [+0.23, +0.61] | 0/3 |
+| GSM8K LC AUC % (`n=256`, 0–100%) | - | 61.04 [59.89, 62.18] | **62.50** [58.31, 66.70] | +1.46 [-1.24, +4.17] | -1.46 [-4.17, +1.24] | 3/3 |
 
-## Results so far (2 of 6 cells, seed 1101 only)
+## Diagnostic exposure & learning-curve signature
 
-| Cell | GSM8K acc (n=1319) | MATH500 acc (n=500) | MMLU acc (n=14042) | ARC-E acc (n=2376) | WikiText NLL/token | WikiText bits/byte | Pref acc (n=1985) | GSM8K learning-curve AUC (trapezoid, 5 milestones, 256-item subset) |
-|---|---|---|---|---|---|---|---|---|
-| interleaved s1101 | 0.6368 | 0.3620 | 0.6084 | 0.6877 | 2.1036 | 0.7046 | 0.4831 | 0.6099 |
-| stage_sorted s1101 | 0.7255 | 0.4560 | 0.6075 | 0.6658 | 2.1079 | 0.7060 | 0.4791 | 0.6362 |
+1. **GSM8K learning-curve trajectory (`lc_gsm8k`, `n=256` at 0 / 25 / 50 / 75 / 100% actions):**
+   - `interleaved`: `62.11% -> 57.94% -> 60.68% -> 62.37% -> 64.19%` (gradual modest gain).
+   - `stage_sorted`: `62.11% -> 50.26%` (during PT, `25%`) `-> 57.94%` (during SFT, `50%`) `-> 72.27%` (early RL, `75%`) `-> 76.95%` (end of RL, `100%`).
+2. **RL rollout mechanism:** `stage_sorted` enters its pure RL phase (`401` consecutive RL updates starting at action `878/1279 = 68.6%`) already having completed all `PT + SFT + DPO` updates. It generates substantially longer reasoning chains (`138.6` vs `98.6` tokens/rollout) with fewer zero-reward failures and higher accuracy, so more RL prompt groups reach 100% pass rate (lowering mixed/informative-group variance from `74.9%` to `46.7%` and reducing total charged work from `29.21M` to `27.17M` despite identical scheduled RL prompts).
+3. **Why did `Exp 03 sequential` score `60.29%` while `Exp 04 stage_sorted` scored `73.44%`?** Two protocol differences explain the `+13.15 pp` gap: (a) dev selection picked `lr = 1e-6` for `Exp 03 sequential` vs `lr = 5e-6` for `jr1` (used in Exp 04); and (b) because `sequential` ran `717 PT + 1018 SFT + 133 DPO` updates before RL under the `W = 3.2e7` token cap, it only had budget for **`138` RL updates**, whereas `Exp 04 stage_sorted` ran **`401` RL updates** at `lr = 5e-6`.
 
-Source: Sherlock collect archive `jr1_results_20261117_100304.tgz` (sha256 19848ffee5ed3f28700447ee5f97a4f046b81c8f21d7f1e4414deb468017c2f3, fetched 11-17-2026 10:04 PST, local sha256 equals the remote one); per-cell `eval/full_100/summary.json` and `eval/lc_*/summary.json`. Interleaved row unchanged from archive `jr1_results_20261111_084827.tgz`. Single seed (1101) per order so far: the stage_sorted minus interleaved gaps (GSM8K +0.0887, MATH500 +0.094, MMLU -0.0009, ARC-E -0.0219, AUC +0.0263) are one-seed differences, not paired-seed estimates: no interval or p-value is possible until seeds 1102 and 1103 finish. Model/harness: Qwen2.5-1.5B, custom jr1 trainer and HF-backend evaluator, H100_SXM5, frozen protocol v1, code 22e2a426a4bd.
+## Plot
 
-**TLDR-end:** [unified-training: Exp 04] 2/6 cells done (interleaved and stage_sorted, seed 1101), 4 queued.
+- ![Exp 04 Interleaved vs Stage-Sorted](analysis/exp04_interleaved_vs_stage_sorted.png)
+
+## All 6 cells (verified `H100_SXM5`, full denominators)
+
+| Cell | Slurm Job ID | GSM8K | MATH-500 | MMLU | ARC-Easy | WikiText NLL | Pref | GSM8K AUC | RL tok/rollout | RL inf rate | Charged Work | Wall (h) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `interleaved_s1101` | `51023930` | 0.6368 | 0.3620 | 0.6084 | 0.6877 | 2.1036 | 0.4831 | 0.6099 | 100.7 | 74.0% | 29,855,392 | 1.33 |
+| `interleaved_s1102` | `53583201` | 0.6338 | 0.3560 | 0.6111 | 0.6848 | 2.1037 | 0.4826 | 0.6074 | 98.0 | 76.0% | 29,133,728 | 1.20 |
+| `interleaved_s1103` | `53826947` | 0.6224 | 0.3640 | 0.6097 | 0.7033 | 2.1034 | 0.4836 | 0.6138 | 97.2 | 74.7% | 28,628,392 | 1.26 |
+| `stage_sorted_s1101` | `51724544` | 0.7255 | 0.4560 | 0.6075 | 0.6658 | 2.1079 | 0.4791 | 0.6362 | 144.5 | 49.8% | 28,061,192 | 1.44 |
+| `stage_sorted_s1102` | `53781431` | 0.7544 | 0.4300 | 0.6099 | 0.6595 | 2.1081 | 0.4791 | 0.6201 | 133.8 | 43.9% | 26,272,888 | 1.28 |
+| `stage_sorted_s1103` | `50782977` | 0.7233 | 0.4220 | 0.6086 | 0.6835 | 2.1081 | 0.4786 | 0.6187 | 137.6 | 46.6% | 27,170,816 | 1.29 |
+
+**Sources:** `../03_qwen_joint_reasoning_retention/collect/cell_summaries_final.json` (sha256 `9db0a1fdebddd280f68aa105f660462ff2ce45b8e8929a7fa6fa7d024be2fd86`), `analysis/analysis_final.json`. Model/harness: `Qwen/Qwen2.5-1.5B` (`8faed761...`), custom `jr1` trainer + HF-backend evaluator, `H100_SXM5`.
+
+**TLDR-end:** [unified-training: Exp 04] All 6/6 H100 cells complete (7.79 GPU-h): at matched microbatches and `lr=5e-6`, `stage_sorted` (`PT->SFT->DPO->RL`) beats `interleaved` by `+10.34 pp [+6.34, +14.33]` GSM8K (`73.44%` vs `63.10%`) and `+7.53 pp` MATH-500 (`43.60%` vs `36.07%`) across `3/3` seeds, at the cost of `-2.23 pp` ARC-Easy (`-4.63 pp` vs base).
 **Snapshot:**
 ```text
-Prospective cells: 6
-Submitted: 6 (job 50782977, H100_SXM5)
-Running: 0
-Completed: 2
-Failed: 0
-Interrupted: 0
-Unstarted/queued: 4
+Prospective cells: 6/6 COMPLETE (0 failed/interrupted/unstarted)
+stage_sorted - interleaved GSM8K: +10.34 pp [+6.34, +14.33] (3/3 seeds, p-val=n/a)
+stage_sorted - interleaved MATH-500: +7.53 pp [+3.05, +12.01] (3/3 seeds)
+stage_sorted - interleaved ARC-Easy: -2.23 pp [-2.92, -1.55] (-4.63 pp vs base)
+Total H100 wall: 7.79 GPU-h
 ```

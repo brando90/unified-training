@@ -2,40 +2,27 @@
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/04_qwen_matched_exposure_schedules/README.md>
 
-**Summary:** Sequential and interleaved schedules, three paired seeds, identical development-frozen objective microbatches. The full prospective [campaign plan](../03_qwen_joint_reasoning_retention/PLAN.md) specifies hypotheses, admission, budgets, endpoints and success criteria. Results remain pending.
+**Summary:** `interleaved` vs `stage_sorted` (`PT -> SFT -> DPO -> RL`) replay of `schedule_jr1_9001.jsonl` (`1,279` microbatches, `3` paired seeds `1101–1103`, `6` H100 cells total) on `Qwen/Qwen2.5-1.5B`.
 
-**Status:** PREPARATION — 6 prospective training cells; none launched.
-**Last updated:** 10-05-2026 10:25 PDT
+**Status:** COMPLETE — 6/6 cells verified on Sherlock `H100_SXM5` (`0` failed; `7.79` GPU-h). `stage_sorted` beats `interleaved` by `+10.34 pp [+6.34, +14.33]` on GSM8K (`73.44%` vs `63.10%`) and `+7.53 pp [+3.05, +12.01]` on MATH-500 (`43.60%` vs `36.07%`), while losing `-2.23 pp` on ARC-Easy (`-4.63 pp` vs base). See [results.md](results.md).
+**Last updated:** 11-29-2026
 
 ## Structure
 
 ```text
 04_qwen_matched_exposure_schedules/
-  README.md
-  results.md
-  CKPT_execution.md
+  README.md                 this overview
+  results.md                final 6/6 verified report
+  CKPT_execution.md         execution checkpoint
+  analysis/                 analysis_final.json and PNG figure
   expt_v1/
-    PROTOCOL.md
-    cc.md
+    PROTOCOL.md             frozen protocol v1
 ```
-
-## Method and decision
-
-1. Verify data provenance, immutable revisions and development-only readiness.
-2. Calibrate compute and freeze the full matrix/settings before measurement.
-3. Execute every admitted cell, retain failures, evaluate the full denominators.
-4. Report reasoning, retention, sample efficiency and resource use with uncertainty.
-
-The decision criteria and scope limitations are in the campaign plan. A positive training loss change or a running process is not proof of the hypothesis.
-
-## Dependencies
-
-The completed pilot under `experiments/00_program` provides frozen utilities and historical evidence. New implementations live in the new canonical experiment homes or a shared source package; old frozen files remain unchanged. Public models/data, a reproducible Python environment and SNAP graphics hardware are required. No provider keys or paid inference services are needed.
 
 | Phase | Status |
 |---|---|
-| Prospective design | Written |
-| Readiness and resource calibration | Pending |
-| Frozen measured protocol | Pending |
-| Full execution and evaluation | Pending |
-| Verified report and publication | Pending |
+| Prospective design | Done ([Campaign plan](../03_qwen_joint_reasoning_retention/PLAN.md)) |
+| Readiness and resource calibration | Done (`schedule_jr1_9001.jsonl`, sha256 `db3c4c6e...`) |
+| Frozen measured protocol | Done ([PROTOCOL.md](expt_v1/PROTOCOL.md), `7b391ce`) |
+| Full execution and evaluation | Done (`6/6` cells on Sherlock `H100_SXM5`, `7.79` GPU-h) |
+| Verified report and publication | Done ([results.md](results.md), `analysis/analysis_final.json`) |

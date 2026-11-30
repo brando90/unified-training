@@ -2,27 +2,22 @@
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/README.md>
 
-A new [joint reasoning and capability-retention campaign](experiments/03_qwen_joint_reasoning_retention/PLAN.md) is in preparation, with live status in the [experiment index](experiments/README.md).
+**Last updated:** 11-29-2026 — **Experiments 00–06 are complete** (see [`experiments/README.md`](experiments/README.md) and the chronological [`latex/mega_tech_report.pdf`](latex/mega_tech_report.pdf)); **Exp 07** ([`experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/`](experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/README.md)) is the active follow-up dissecting why `stage_sorted` (`PT->SFT->DPO->RL`) beat `interleaved` by `+10.34 pp` GSM8K in Exp 04.
 
-The 48-cell joint-training pilot and all four untouched initial evaluations are complete. The proposed controller improves on sequential training in these settings but does not establish superiority over Aioli; every trained early-checkpoint cell has lower observed science-question accuracy than the untouched model. See the [final report](experiments/00_program/FINAL_REPORT.md) for full results and uncertainty.
+## Key verified findings so far
 
-Test whether mixing pretraining, supervised fine-tuning, preference learning, and reasoning reinforcement learning throughout training improves reasoning while retaining general language capability. The proposed joint method uses validation progress and compute cost to adapt the mixture. These pilots estimate that comparison under small-model, untuned conditions; they do not establish a general advantage.
+1. **Qwen2.5-1.5B joint vs sequential (`experiments/03_qwen_joint_reasoning_retention`, `37/37` H100 cells complete, `42.09` GPU-h):** At matched `W = 3.2e7` forward-equivalent tokens, `jr1` beats tuned `sequential` on GSM8K (`63.19%` vs `60.29%`; `+2.91 pp [+1.34, +4.47]`, `6/6` seeds, exact sign-flip `p = 0.03125`) while `sequential` stalls near the untouched base (`60.58%`). However, `jr1` fails ARC-Easy retention (`70.54%` vs base `71.59%`, `-1.05 pp`) and trails `replay` (`65.33%`), `aioli` (`64.72%`), `smooth_joint` (`64.59%`), and `fixed_joint` (`63.81%`), which all pass every practical criterion. MATH-500 drops below base (`45.20%`) across all six arms (`35.97%–38.93%`).
+2. **Qwen2.5-1.5B matched-microbatch ordering (`experiments/04_qwen_matched_exposure_schedules`, `6/6` H100 cells complete, `7.79` GPU-h):** Given the **exact same 1,279 microbatches** (`352 PT, 326 SFT, 200 DPO, 401 RL`) and `lr=5e-6`, `stage_sorted` (`PT -> SFT -> DPO -> RL`) beats `interleaved` by **`+10.34 pp [+6.34, +14.33]` on GSM8K (`73.44%` vs `63.10%`)** and **`+7.53 pp [+3.05, +12.01]` on MATH-500 (`43.60%` vs `36.07%`)** in `3/3` seeds (`p-val=n/a`), at the cost of `-2.23 pp` ARC-Easy (`66.96%` vs `69.19%`, `-4.63 pp` vs base).
+3. **Pythia-from-scratch (`experiments/05_pythia_scratch_joint_learning`, `27/27` V100 cells complete):** From random initialization (`14m`, `70m`, `160m`), joint training avoids post-training language-modeling collapse (`4.08–4.86` WikiText NLL vs `13.3–24.5` for `sequential`), though sequential's pre-post-training checkpoint (`3.69–4.59`) remains stronger than any joint endpoint and GSM8K stays at floor (`0–3%`).
+4. **Vision ViT-Tiny/Small (`experiments/06_vision_scratch_joint_vs_posttrain`, `30/30` + `20` exploratory V100 cells complete):** Joint training strongly prevents source forgetting on Tiny-ImageNet (`+29.92 pp` at `n=5`), while target CIFAR-100 gain is inconclusive at `n=3` (`+1.40 pp [-2.36, +5.16]`) and marginal/positive at exploratory `n=5` (`+1.46 pp [0.14, 2.78]` Tiny, `+3.61 [0.97, 6.26]` Small).
+5. **Initial Pythia pilot (`experiments/00_program/FINAL_REPORT.md`, `48/48` cells complete):** Improved over staged training, did not beat Aioli, and declined on early-checkpoint ARC-Easy vs untouched init.
 
-The project has two separate questions: what works from random initialization, and what works when continuing an early pretrained checkpoint. The latter is more affordable and may provide stronger accuracy signals, but cannot establish the former.
+## Links
 
-- [Final report and verification](experiments/00_program/FINAL_REPORT.md)
-- [Frozen research and execution plan](experiments/00_program/PLAN.md)
-- [Related work, refreshed in 2026](experiments/00_program/related_work.md)
 - [Experiment index and live status](experiments/README.md)
-- [Resumable project checkpoint](experiments/00_program/CKPT_unified_training.md)
-- [Original proposal, preserved with limitations](experiments/00_program/original_proposal.md)
-- [Original Google Doc proposal](https://docs.google.com/document/d/1j_qSj77AdW0qhZHgQwYfpgLqeumpksd0E67-uj6VL9E/edit)
+- [Agent guide (`AGENTS.md` / `CLAUDE.md`)](AGENTS.md) and [Agent docs index](docs/agent-docs/INDEX.md)
+- [Mega technical report (`latex/mega_tech_report.pdf`)](latex/mega_tech_report.pdf)
+- [Frozen research and execution plan](experiments/00_program/PLAN.md) and [Pilot final report](experiments/00_program/FINAL_REPORT.md)
+- [Exp 03 final results](experiments/03_qwen_joint_reasoning_retention/results.md) and [Exp 04 final results](experiments/04_qwen_matched_exposure_schedules/results.md)
+- [Original proposal, preserved with limitations](experiments/00_program/original_proposal.md) and [Google Doc proposal](https://docs.google.com/document/d/1j_qSj77AdW0qhZHgQwYfpgLqeumpksd0E67-uj6VL9E/edit)
 - [Related zip-mix project](https://github.com/brando90/zip-mix)
-
-The first pilot compares staged training, independent-optimizer parallel averaging and a fixed joint mixture, a smooth curriculum, an Aioli controller adapted to objectives, the proposed validation-progress controller, and explicitly labeled adaptations of CHORD and Reinforcement Pre-Training. The exact paper meant by “cherry-rl” remains unresolved. Named-method adaptations are not reproductions of their published large-model results.
-
-Korbak et al., *Pretraining Language Models with Human Preferences*, motivates the project by demonstrating benefits of incorporating preference information during pretraining in their studied settings. It does not prove that joint reasoning reinforcement learning from random initialization wins, or that mixing objectives prevents forgetting by construction. See the related-work document for primary sources and caveats.
-
-Experiments run on Stanford Network Analysis Project (SNAP) hardware. Code, protocols, and publishable result summaries live with their experiment folders; large models and dataset caches remain in documented, ignored cluster storage. No external model-provider calls, new paid services, or experiment dashboards are required.
-
-The pilot uses WikiText language-modeling loss as the scratch primary and ARC-Easy normalized accuracy as the early-checkpoint primary. Development checks found sparse unassisted math reward; GSM8K is a secondary diagnostic, not evidence of robust reasoning readiness. Both original FAIL reviews and the explicit current-source dispositions are preserved in [review reconciliation](experiments/00_program/REVIEW_RECONCILIATION.md).
