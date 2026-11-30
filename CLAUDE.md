@@ -3,30 +3,47 @@
 
 # Project: unified-training
 
-Read the home-level agent index for environment context:
+**Doc link:** <https://github.com/brando90/unified-training/blob/main/AGENTS.md>
 
-- `~/agents-config/INDEX_RULES.md`
-- **Remote fallback:** If `~/agents-config/` is not available locally (for example a cloud sandbox or a phone), clone it from `https://github.com/brando90/agents-config.git` or fetch any needed files from `https://raw.githubusercontent.com/brando90/agents-config/main/`.
+**TLDR:** Test joint multi-objective training (pretraining, supervised fine-tuning, preference optimization, and reasoning reinforcement learning) vs sequential post-training. Work in numbered dated `experiments/` folders straight on `origin/main` (no feature branches or PRs), follow shared `agents-config` + `agent-sync` rules, pre-register frozen protocols, keep complete denominators, and report full verified metrics and uncertainty. `CLAUDE.md` is byte-identical to `AGENTS.md`; `GEMINI.md` is the Antigravity entry pointing here.
 
-Read the project-level agent index for project-specific docs:
+## Start here
 
-- `~/unified-training/docs/agent-docs/INDEX.md`
+- Refresh and read `~/agents-config/INDEX_RULES.md` (remote fallback: `https://raw.githubusercontent.com/brando90/agents-config/main/INDEX_RULES.md`).
+- Read `~/agent-sync/PRIORITIES.md`, `~/agent-sync/coding/STATE.md`, and the last 20 lines of `~/agent-sync/coding/log.md` at task start; append one dated log line (and update `coding/STATE.md` if state changed) at task end (Rule 71).
+- Read [`docs/agent-docs/INDEX.md`](docs/agent-docs/INDEX.md) for the repository layout and [`docs/agent-docs/build-and-dev.md`](docs/agent-docs/build-and-dev.md) for deterministic CPU unit checks.
 
-`CLAUDE.md` in this repository is the same text as this file. `GEMINI.md` is the short Antigravity entry and points here.
+## Branch and experiment folder policy (no branches, everything straight to `main`)
 
-## Branch and experiment folder policy (strongly prefer `experiments/` folders over branches)
+- **Merge all branches and PRs to `main` by default; prefer numbered dated `experiments/` folders over branches and issues:** Commit and push verified work directly to `origin/main` (`brando90/unified-training`). Do not create feature, experiment, or literature-review branches or pull requests (`PR`).
+- **Folder naming & lifecycle (Rules 39, 88):** Put every new experiment, analysis, or audit in `experiments/<NN>_<descriptive_setup>_start_<DDMonYYYY>/` (next free two-digit number, local `America/Los_Angeles` date; add `_end_<DDMonYYYY>` only when archiving to `experiments/archive/`). Never reuse or overwrite an existing experiment folder.
+- **Preserve frozen paths:** Existing folders `experiments/00_program/` through `experiments/06_vision_scratch_joint_vs_posttrain/` keep their exact names because frozen harness paths, manifests, and SHA-256 evidence identities depend on them. Do not rename them to add a date suffix.
+- **Colocation & index updates:** Keep each experiment's `README.md`, frozen `PROTOCOL.md`, scripts, configs, `results.md`, checkpoints (`CKPT_*.md`), plots, and logs inside its folder, and update [`experiments/README.md`](experiments/README.md) in the same commit.
+- **Drain stray branches cleanly:** Always `git fetch origin` (and `git pull --rebase origin main` if upstream moved) before editing. If any non-`main` branch or open PR exists locally or on `origin`, inspect its diff against `main` so no unique work is lost (never overwrite newer `results.md` or `CKPT_*.md` on `main` with stale branch text), merge cleanly into `main`, push `origin/main`, and delete the merged branch so only `origin/main` remains.
+- **Synchronized instructions & clean staging:** Keep `AGENTS.md`, `CLAUDE.md`, and [`.cursor/rules/`](.cursor/rules/) ([`merge-to-main.mdc`](.cursor/rules/merge-to-main.mdc), [`experiment-folders-on-main.mdc`](.cursor/rules/experiment-folders-on-main.mdc), [`experiments-over-branches.mdc`](.cursor/rules/experiments-over-branches.mdc)) synchronized, with `AGENTS.md` and `CLAUDE.md` byte-identical (`cmp -s AGENTS.md CLAUDE.md`). Stage with explicit pathspecs (`git add -- <files>`), never `git add -A`. Do not edit root `.gitignore` unless Brando explicitly asks. Never commit model weights, raw per-item dumps, secrets, or credentials.
 
-- **Strongly prefer numbered `experiments/` folders straight on `main` over Git branches or pull requests.** Do not create feature, experiment, or literature-review branches.
-- Put every new experiment, analysis, audit, or literature review in its own numbered folder on `main`. New folders use `experiments/<NN>_<slug>_start_<DDMonYYYY>/` (add `_end_<DDMonYYYY>` only when archiving). Never reuse or overwrite an existing experiment folder.
-- The folders already on `main` keep their current names (`experiments/00_program/` through `experiments/06_vision_scratch_joint_vs_posttrain/`). Frozen harness paths, manifests, and evidence identities depend on those names. Do not rename them to add a date suffix.
-- Keep each experiment's scripts, configs, `results.md`, checkpoints, plots, and logs inside its folder so `main` stays self-contained.
-- Always `git fetch origin` (and `git pull --rebase origin main` if upstream moved) before editing. Run the checks in `docs/agent-docs/build-and-dev.md` for the code you touched, then push verified work directly to `origin/main`.
-- If an external tool or cloud sandbox forces a branch, merge only genuinely new, non-obsolete work into `main`, verify that commit is an ancestor of `origin/main`, and delete the merged branch so only `main` remains on `origin`.
-- When merging an old branch, keep the copies of `results.md`, `CKPT_*.md`, and `CKPT_MASTER_*.md` that are already on `main`. The live Exp 03 and Exp 04 records were updated on 11-25-2026. An October branch status such as "0 cells" or "not launched" is obsolete and must not replace those files.
+## Scientific, reporting, and cluster standards
+
+- **Pre-registration & measurement contract (Rule 76):** Commit a frozen `PROTOCOL.md` with hypotheses, measurement contract (oracle, intended, literal compliance, degenerate, baselines), work/compute target, exact denominators, and decision rules **before** launching measured runs.
+- **Complete denominators & honest uncertainty (Hard Rule 11):** Never drop failed, interrupted, or unstarted cells from denominators. Report exact counts, means, sample standard deviations (SD), 95% paired Student's `t` or cluster bootstrap intervals, exact sign-flip p-values (or `p-val=n/a` when descriptive), realized per-objective exposures, and GPU wall hours. Never mix GPU SKUs or precisions silently.
+- **Plots & documents (Rules 68, 92, 93, 95):** Call `ax.grid(True)` on every Matplotlib data subplot and put metric, split, denominator, and subtraction order in axis labels. Maintain live `results.md` (Rule 37) and `CKPT_<task>.md` (Rule 44); update `latex/mega_tech_report.pdf` (Rule 93); mirror finished results into ONE link-shared dated Google Doc (Rules 68, 92) and Agent Sync Drive folder (Rule 95).
+- **Cluster dispatch & notifications (Rules 14, 26, 70, 78):** On Sherlock, always include `#SBATCH --mail-type=END,FAIL` and `#SBATCH --mail-user=brando.science@gmail.com` (`BEGIN` only for >= 6 h or headline runs). Send `[RUN START]` and `[RUN DONE]` emails to `brando.science@gmail.com` (BCC `brando.science@gmail.com` only) for cluster/long jobs, and ping chat + email when new verified results land.
+- **Deterministic checks & opt-in QA (Hard Rule 3):** Run relevant `pytest` / `unittest` suites, `cmp -s AGENTS.md CLAUDE.md`, and `git diff --check` before pushing. Model-reviewer quality assurance (`light qa`, `mid qa`, `mega qa`) is explicit opt-in only.
+
+## Automatic Claude and Codex jobs (Brando, 11-03-2026)
+
+Applies to every job that calls Claude or Codex without a person typing each turn: cron, launchd, queues, loops, supervisors, watchers, tmux, headless. Full rule: [automation rules](https://github.com/brando90/agents-config/blob/main/rules/automation.md); job list: [manifest](https://github.com/brando90/agents-config/blob/main/automation/manifest.md).
+
+- **Transcript log:** a full transcript goes to a log path chosen before the job starts. No `--no-session-persistence`, `--ephemeral` or equivalent. A job with no log path does not start.
+- **End condition:** a time limit, item count or stop file; nothing loops forever.
+- **Manifest:** the job is listed (what it does, account, schedule, log path, stop command, stop-email) before its first start.
+- **Ceiling:** queue gates stop at 80% of the weekly limit, all-model and Fable meters.
+- **Stop email:** when a job that was looping stops, it emails `brando.science@gmail.com` and `brandojazz@gmail.com`: what it was doing, why it stopped, suggested next steps (even "done, ignore").
+- **No restart** of a stopped job without Brando's yes. Background jobs default to Sonnet 5.5 at medium effort; Opus or Fable at max only with his yes per job.
 
 ## What to read before changing an experiment
 
-- [Experiment index](experiments/README.md) for the folder map. Its status paragraph was last edited 10-26-2026 and still says Exp 03/04 had not launched. The per-experiment `results.md` files are the live record.
-- [Exp 03 results](experiments/03_qwen_joint_reasoning_retention/results.md) and [Exp 04 results](experiments/04_qwen_matched_exposure_schedules/results.md), both updated 11-25-2026.
-- [Exp 05 results](experiments/05_pythia_scratch_joint_learning/results.md) and [Exp 06 README](experiments/06_vision_scratch_joint_vs_posttrain/README.md) for the completed scratch and vision campaigns.
-- [Pilot checkpoint](experiments/00_program/CKPT_unified_training.md) and [final report](experiments/00_program/FINAL_REPORT.md) for the finished 48-cell pilot. Do not restart that queue or reuse its budget.
+- [`experiments/README.md`](experiments/README.md) — master index across all campaigns.
+- [`experiments/00_program/FINAL_REPORT.md`](experiments/00_program/FINAL_REPORT.md) and [`CKPT_unified_training.md`](experiments/00_program/CKPT_unified_training.md) — completed 48-cell pilot (do not restart or reuse its budget).
+- [`experiments/03_qwen_joint_reasoning_retention/results.md`](experiments/03_qwen_joint_reasoning_retention/results.md) and [`experiments/04_qwen_matched_exposure_schedules/results.md`](experiments/04_qwen_matched_exposure_schedules/results.md) — Qwen2.5-1.5B H100 campaign.
+- [`experiments/05_pythia_scratch_joint_learning/results.md`](experiments/05_pythia_scratch_joint_learning/results.md) and [`experiments/06_vision_scratch_joint_vs_posttrain/results.md`](experiments/06_vision_scratch_joint_vs_posttrain/results.md) — completed scratch Pythia and ViT campaigns.

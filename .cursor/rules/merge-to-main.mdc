@@ -1,0 +1,15 @@
+---
+description: Merge all branches and pull requests to main by default and prefer numbered experiment folders over branches and issues; QA is opt-in
+alwaysApply: true
+---
+
+# Merge to main by default, prefer experiment folders over branches and issues (`unified-training`)
+
+**Doc link:** <https://github.com/brando90/unified-training/blob/main/.cursor/rules/merge-to-main.mdc>
+
+**TLDR:** Commit and push finished work directly to `origin/main` using numbered dated experiment folders rather than feature branches, pull requests (`PR`), or GitHub issues; merge and delete any stray non-`main` branch or PR after verification.
+
+- **Merge all branches and PRs with `main` by default:** Finished work commits and pushes directly to `origin/main` (`brando90/unified-training`). Prefer numbered dated experiment folders on `main` over feature branches, pull requests, or GitHub issues. A host unable to push directly to `main` opens a pull request against `main` and says so.
+- **Drain stray branches cleanly:** If any non-`main` branch or open PR exists locally or on `origin`, inspect its diff against `main` so no unique work is lost (never overwrite newer `results.md` or `CKPT_*.md` on `main` with stale branch state), merge it cleanly into `main` (never force-push `main`; delete only after verifying its contents are already landed or patch-equivalent), push `origin/main`, and delete the merged branch so only `origin/main` remains.
+- **Deterministic checks before pushing:** Run the relevant unit tests from `docs/agent-docs/build-and-dev.md`, `cmp -s AGENTS.md CLAUDE.md`, and `git diff --check`.
+- **Opt-in QA:** Model-reviewer quality assurance (`light qa`, `mid qa`, `mega qa`) is explicit opt-in only per `agents-config` Hard Rule 3.

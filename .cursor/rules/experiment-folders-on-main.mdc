@@ -1,0 +1,15 @@
+---
+description: Prefer numbered dated experiment folders on main over branches, pull requests, or issues; keep code and results colocated
+alwaysApply: true
+---
+
+# Experiment folders on main (`unified-training`)
+
+**Doc link:** <https://github.com/brando90/unified-training/blob/main/.cursor/rules/experiment-folders-on-main.mdc>
+
+**TLDR:** Put new work in numbered dated folders under `experiments/` on `main` (`experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`) instead of branches, PRs, or GitHub issues; keep code and results colocated and merge to `main` by default (see [merge-to-main.mdc](merge-to-main.mdc), [AGENTS.md](../../AGENTS.md), and [CLAUDE.md](../../CLAUDE.md)).
+
+- Put new work in a numbered dated folder under `experiments/` on `main`, not on a feature branch, pull request, or GitHub issue (`experiments/NN_<descriptive_setup>_start_<DDMonYYYY>/`, local `America/Los_Angeles` date per `agents-config` Trigger Rule 88 and `skills/experiment-dates`), while keeping existing frozen folders `experiments/00_program/` through `experiments/06_vision_scratch_joint_vs_posttrain/` intact.
+- Keep `README.md`, frozen `PROTOCOL.md`, prompts/runbooks, scripts, configs, logs, manifests, plots (`ax.grid(True)`), and `results.md` colocated in each experiment folder, and update [`experiments/README.md`](../../experiments/README.md) in the same commit.
+- Keep `AGENTS.md` and `CLAUDE.md` byte-identical (`cmp -s AGENTS.md CLAUDE.md`) and synchronized with `.cursor/rules/`.
+- Commit with explicit pathspecs (`git add -- <files>`), never `git add -A`. Do not edit root `.gitignore` unless Brando explicitly asks. Keep model weights, raw per-item dumps, credentials, and secrets out of git.
