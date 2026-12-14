@@ -1,9 +1,25 @@
 # Exp 08: Confirmatory Fresh-Seed Replication of Objective Ordering (Live Results, 12-01-2026)
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/results.md>
-**Status:** PREPARATION - frozen [PROTOCOL.md](PROTOCOL.md), configs, schedule script, SLURM runners, pooled analyzer, and CPU unit tests verified; array 54358695 (0-8) submitted to Sherlock `H100_SXM5` on 12-01-2026 16:21 PT; Slurm estimated first start about 20:31 PT, first cell finishes about 70-78 min after its GPU starts. Training and eval code is the repo's own (`jr1.train`, Qwen2.5-1.5B); the design was written by agy (Gemini 4 Carbon high orchestrator via the CLI on a lab host) and QA'd by agy at medium effort.
+**Status:** COMPLETE — 9/9 fresh cells COMPLETED on Sherlock H100_SXM5 (array 54358695, finished 12-03 08:31 to 12-05 20:59 PT; sacct exit 0:0 for all). Collected 12-13-2026 23:18 PT by `collect_exp08.sh --light` (read-only, via sherlockctl; nothing resubmitted). Pooled analysis: `analysis/` (run 12-13-2026 by Grok Bot with the committed, pre-written `analyze_exp08.py`; no code change).
 **Created:** 12-01-2026
-**As of:** 12-01-2026
+**As of:** 12-13-2026 23:40 PT
+
+## Results (12-13-2026, pooled n=6 = historical 1101–1103 + fresh 1104–1106)
+
+**H8-primary (pre-registered, confirmatory): CONFIRMED.** `stage_sorted − interleaved` GSM8K, pooled n=6: **+10.12 pp [+7.48, +12.76]**, 6/6 seeds, exact sign-flip p = 0.03125. The fresh seeds alone replicate it: +9.91 [+0.92, +18.89] (n=3).
+
+| Pooled contrast (n=6, 95% paired t-CI; only the GSM8K primary is confirmatory) | GSM8K | MATH-500 | MMLU | ARC-Easy |
+|---|---|---|---|---|
+| stage_sorted − interleaved | **+10.12 [+7.48, +12.76]** | +8.37 [+5.50, +11.23] | −0.18 [−0.31, −0.05] | −3.30 [−5.11, −1.49] |
+| joint_prefix_rl_tail − stage_sorted | −1.25 [−3.46, +0.96] | −2.70 [−6.24, +0.84] | −0.16 [−0.40, +0.08] | −4.31 [−6.96, −1.65] |
+| joint_prefix_rl_tail − interleaved | +8.87 [+6.84, +10.91] | +5.67 [+4.09, +7.24] | −0.34 [−0.56, −0.13] | −7.60 [−11.19, −4.01] |
+
+Pooled arm means (n=6): interleaved GSM8K 63.57 / ARC 70.21; stage_sorted 73.69 / 66.91; joint_prefix_rl_tail 72.44 / 62.61 (base 60.58 / 71.59).
+Secondary verdicts from the analyzer: S8_1 `RL_TAIL_DOMINANT_BUT_WIDE`. S8_2: ARC forgetting is confirmed for stage_sorted and joint_prefix_rl_tail vs base; interleaved is a borderline loss. S8_3: MATH-500 forgetting is confirmed for interleaved and joint_prefix_rl_tail; stage_sorted shows a moderate loss.
+Full tables: `analysis/tables.md`; machine-readable: `analysis/analysis_final.json`; plots: `analysis/*.png`. Input `collect/cell_metrics.json` sha256 `5054c80a9b7b446ae93f4ff25c131cb53d4ff1a140432163edd1b4e4924c0e38` (same hash on Sherlock and locally).
+
+**What this changes:** the Exp 04 staging advantage is now confirmatory at n=6 (previously descriptive, n=3). "RL last" (joint prefix + RL tail) keeps most of the GSM8K gain but costs more ARC-Easy than full staging.
 
 ## Denominator and Phase Status
 
@@ -29,3 +45,5 @@
 | 6 | 1106 | `interleaved` | `interleaved` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_6 | PENDING (queued 12-01-2026 16:21) |
 | 7 | 1106 | `stage_sorted` | `stage_sorted` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_7 | PENDING (queued 12-01-2026 16:21) |
 | 8 | 1106 | `joint_prefix_rl_tail` | `interleaved` | `configs/exp07_cosine.json` | `94891c27ccd2dea0` | 54358695_8 | PENDING (queued 12-01-2026 16:21) |
+
+**TLDR-end:** [unified-training Exp 08: CONFIRMED (pooled n=6, 9/9 fresh cells). Staging beats interleaving by +10.12 pp GSM8K [+7.48, +12.76], 6/6 seeds, p=0.03125; +8.37 pp MATH-500; costs −3.30 pp ARC-Easy. RL-tail ≈ staged on GSM8K (−1.25 [−3.46, +0.96]) but forgets more ARC.]
