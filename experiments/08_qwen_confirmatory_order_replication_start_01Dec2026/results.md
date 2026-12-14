@@ -23,7 +23,7 @@ Full tables: `analysis/tables.md`; machine-readable: `analysis/analysis_final.js
 
 ## Denominator and Phase Status
 
-`9` prospective fresh training cells (`3` schedule conditions x `3` fresh paired seeds `1104-1106`), pooled upon completion with `9` sealed historical cells (`1101-1103` from Exp 04 and Exp 07) for `18` cells (`n = 6` paired seeds) per pairwise contrast (`27` cells across all `3` conditions). Fresh cells completed: `0/9`; failed: `0/9`; interrupted: `0/9`; queued: `9/9` (denominator `9` never shrinks).
+`9` prospective fresh training cells (`3` schedule conditions x `3` fresh paired seeds `1104-1106`), pooled upon completion with `9` sealed historical cells (`1101-1103` from Exp 04 and Exp 07) for `18` cells (`n = 6` paired seeds) per pairwise contrast (`27` cells across all `3` conditions). Fresh cells completed: `9/9`; failed: `0/9`; interrupted: `0/9`; queued: `0/9` (denominator `9` never shrinks).
 
 | Phase | Status | Evidence |
 |---|---|---|
