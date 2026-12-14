@@ -1,0 +1,46 @@
+== Exp 03 (Qwen2.5-1.5B, 6 seeds, W=3.2e7) ==
+base {'gsm8k': 60.58, 'math500': 45.2, 'mmlu': 60.77, 'arc_easy': 71.59}
+sequential    gsm8k 60.29 [59.60, 60.97]  math500 37.73 [35.98, 39.49]  mmlu 60.84 [60.74, 60.93]  arc_easy 72.85 [72.22, 73.47]
+replay        gsm8k 65.33 [63.64, 67.02]  math500 38.30 [36.30, 40.30]  mmlu 60.88 [60.72, 61.03]  arc_easy 72.77 [71.60, 73.93]
+fixed_joint   gsm8k 63.81 [62.99, 64.64]  math500 38.53 [37.52, 39.55]  mmlu 60.84 [60.79, 60.89]  arc_easy 74.22 [73.69, 74.76]
+smooth_joint  gsm8k 64.59 [63.73, 65.46]  math500 38.03 [36.01, 40.05]  mmlu 60.91 [60.69, 61.13]  arc_easy 73.16 [71.50, 74.81]
+aioli         gsm8k 64.72 [63.94, 65.50]  math500 38.93 [37.75, 40.12]  mmlu 60.90 [60.80, 61.00]  arc_easy 74.73 [74.16, 75.30]
+jr1           gsm8k 63.19 [62.10, 64.28]  math500 35.97 [35.09, 36.84]  mmlu 60.89 [60.72, 61.05]  arc_easy 70.54 [68.50, 72.58]
+  jr1-sequential: GSM8K +2.91 [+1.34, +4.47] p=0.03125 (6/6)  ARC -2.31 [-4.45, -0.17]
+  replay-sequential: GSM8K +5.04 [+3.20, +6.89] p=0.03125 (6/6)  ARC -0.08 [-1.32, +1.17]
+  aioli-sequential: GSM8K +4.44 [+3.38, +5.49] p=0.03125 (6/6)  ARC +1.89 [+1.08, +2.69]
+  smooth_joint-sequential: GSM8K +4.31 [+3.37, +5.24] p=0.03125 (6/6)  ARC +0.31 [-1.79, +2.41]
+  fixed_joint-sequential: GSM8K +3.53 [+2.38, +4.67] p=0.03125 (6/6)  ARC +1.37 [+0.52, +2.23]
+  jr1-replay: GSM8K -2.14 [-3.43, -0.84] p=0.03125 (0/6)  ARC -2.23 [-3.96, -0.50]
+  jr1-aioli: GSM8K -1.53 [-3.25, +0.19] p=0.09375 (1/6)  ARC -4.19 [-5.73, -2.66]
+  fixed_joint-replay: GSM8K -1.52 [-3.06, +0.03] p=0.12500 (0/6)  ARC +1.45 [+0.36, +2.54]
+  smooth_joint-replay: GSM8K -0.73 [-2.14, +0.67] p=0.28125 (3/6)  ARC +0.39 [-1.87, +2.64]
+  aioli-replay: GSM8K -0.61 [-2.77, +1.56] p=0.62500 (2/6)  ARC +1.96 [+0.94, +2.99]
+  sequential-base: ARC +1.26 [+0.63, +1.88]  MATH500 -7.47 [-9.22, -5.71]
+  replay-base: ARC +1.18 [+0.01, +2.34]  MATH500 -6.90 [-8.90, -4.90]
+  fixed_joint-base: ARC +2.63 [+2.10, +3.16]  MATH500 -6.67 [-7.68, -5.65]
+  smooth_joint-base: ARC +1.56 [-0.09, +3.22]  MATH500 -7.17 [-9.19, -5.15]
+  aioli-base: ARC +3.14 [+2.57, +3.71]  MATH500 -6.27 [-7.45, -5.08]
+  jr1-base: ARC -1.05 [-3.10, +0.99]  MATH500 -9.23 [-10.11, -8.36]
+== Exp 04 (matched microbatches, lr 5e-6, 3 seeds) ==
+  stage_sorted-interleaved gsm8k: +10.34 [+6.34, +14.33] (3/3)
+  stage_sorted-interleaved math500: +7.53 [+3.05, +12.01] (3/3)
+  stage_sorted-interleaved mmlu: -0.10 [-0.15, -0.06] (0/3)
+  stage_sorted-interleaved arc_easy: -2.23 [-2.92, -1.55] (0/3)
+== Exp 04/07 arm means [95% t-CI] and mean - base (base = Exp 03 untouched model) ==
+  exp04 interleaved                        gsm8k 63.10 [61.22, 64.99] (dBase +2.53)  math500 36.07 [35.03, 37.10] (dBase -9.13)  arc_easy 69.19 [66.72, 71.66] (dBase -2.40)
+  exp04 stage_sorted                       gsm8k 73.44 [69.14, 77.74] (dBase +12.86)  math500 43.60 [39.18, 48.02] (dBase -1.60)  arc_easy 66.96 [63.87, 70.05] (dBase -4.63)
+  exp07 joint_prefix_rl_tail               gsm8k 72.48 [71.24, 73.71] (dBase +11.90)  math500 41.33 [37.32, 45.35] (dBase -3.87)  arc_easy 61.83 [60.65, 63.00] (dBase -9.76)
+  exp07 rl_first_then_joint_suffix         gsm8k 59.19 [57.61, 60.77] (dBase -1.39)  math500 34.60 [24.93, 44.27] (dBase -10.60)  arc_easy 68.62 [58.37, 78.86] (dBase -2.97)
+  exp07 stage_sorted_const_lr              gsm8k 49.15 [37.11, 61.20] (dBase -11.42)  math500 37.47 [31.54, 43.39] (dBase -7.73)  arc_easy 57.60 [49.75, 65.46] (dBase -13.99)
+  exp07 stage_sorted_rl_pt_replay          gsm8k 72.83 [65.17, 80.49] (dBase +12.26)  math500 44.20 [28.21, 60.19] (dBase -1.00)  arc_easy 66.34 [62.72, 69.97] (dBase -5.25)
+== Exp 07 paired contrasts vs Exp 04 controls (3 seeds) ==
+  joint_prefix_rl_tail-interleaved: GSM8K +9.38 [+7.49, +11.26]  ARC -7.37 [-11.00, -3.73]
+  joint_prefix_rl_tail-stage_sorted: GSM8K -0.96 [-6.25, +4.33]  ARC -5.13 [-9.36, -0.91]
+  rl_first_then_joint_suffix-interleaved: GSM8K -3.92 [-4.46, -3.37]  ARC -0.58 [-10.78, +9.63]
+  rl_first_then_joint_suffix-stage_sorted: GSM8K -14.25 [-17.83, -10.67]  ARC +1.66 [-8.30, +11.61]
+  stage_sorted_const_lr-interleaved: GSM8K -13.95 [-26.09, -1.81]  ARC -11.59 [-16.98, -6.19]
+  stage_sorted_const_lr-stage_sorted: GSM8K -24.29 [-40.36, -8.21]  ARC -9.36 [-14.12, -4.59]
+  stage_sorted_rl_pt_replay-interleaved: GSM8K +9.73 [+2.04, +17.42]  ARC -2.85 [-7.73, +2.03]
+  stage_sorted_rl_pt_replay-stage_sorted: GSM8K -0.61 [-12.23, +11.02]  ARC -0.62 [-6.16, +4.92]
+OK: hashes matched, all numbers recomputed from raw cells
