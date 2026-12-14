@@ -1,6 +1,6 @@
 """Independently recompute the paper numbers that experiments/09_*/verify_verdict.py does not cover:
 Exp 08 pooled n=6 (historical seeds 1101-1103 from Exp 04/07 + fresh 1104-1106), preference-accuracy ranges, and
-controller DPO-loss diagnostics. Inputs are sha256-pinned; it aborts on mismatch. Usage: python3 paper/verify_paper_numbers.py"""
+controller DPO-loss diagnostics, and Exp 10 arms, anchors and contrasts. Inputs are sha256-pinned; it aborts on mismatch. Usage: python3 paper/verify_paper_numbers.py"""
 import importlib.util, json, os, statistics as st
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 spec = importlib.util.spec_from_file_location("vv", os.path.join(ROOT, "experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/verify_verdict.py"))

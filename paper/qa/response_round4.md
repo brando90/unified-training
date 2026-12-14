@@ -5,3 +5,9 @@
 4. MINOR verify script did not assert the Exp 10 hash and lacked secondary contrasts: **accepted, fixed** (assert + 4 secondary contrasts). 74-cell preference count not extended (not claimed in the paper; the 63-cell statement stays labelled Exps 03/04/07/08).
 5. MINOR "lr-matched" label on Part B, MATH-500 grouping, +10.34 reference: **accepted, fixed.**
 6. NIT \ci ensuremath: **accepted, fixed.** Gridlines, README/Exp 09 sync: deferred (cosmetic / repo index).
+
+# Response to Gemini round 5 (0 BLOCKER, 0 MAJOR, 2 MINOR, 2 NIT; PASS)
+1. MINOR hardware line / "removes" / "code drift": **fixed** (H100 vs shared H200 stated in Setup; "tests"; "environment drift" with commit 7556ea4).
+2. MINOR "lr-matched baseline" for aioli/fixed_joint: **fixed** (explicit about which arms are lr-matched; "These learning-rate controls do not erase...").
+3. NIT footnote lettering: left. "interleaved replay" wording and verifier docstring: fixed. The ~167 RL-update figure for seq5e6 was not independently verified, so it is not added.
+4. NIT TODO placeholders / path scrub / repo-index sync: expected pre-release items, left open.
