@@ -32,3 +32,10 @@ rsync -a skampere2:/lfs/skampere2/0/brando9/ut_exp10/runs/10/ experiments/10_lr_
 python3 experiments/10_lr_matched_controls_snap_start_13Dec2026/analyze_exp10.py
 ```
 Do not copy checkpoints (`ckpt_*`, `state*`, about 10+ GB per cell). Delete them from `/lfs` only after results are committed.
+
+## Status check 12-14-2026 00:10 PT (Grok Bot executor, read-only check)
+- Part A: seq5e6_s1101 (chain_gpu4, PID 1632605) and seq5e6_s1104 (chain_gpu4b, PID 2045269) finished training (ckpt_100 present); final evals started 00:06 PT (lc suite on ckpt_000 first). No CELL_DONE yet.
+- Part B: started early. The any-GPU picker took GPU 4 at 23:56 PT for int1e6 s1101 (run_chain PID 993832, train PID 1021877) and at 00:06 PT for int1e6 s1103 (run_chain PID 2331260, train PID 2359091). s1102 follows s1101 in chain partB1 (PID 265342).
+- GPU 4 now carries 4 of my processes (about 56 GB of 143 GB used). Other users' jobs on GPUs 0-3, 5-7 untouched.
+- Revised ETA: Part B s1101/s1103 around 02:00-04:00 PT, s1102 around 04:00-06:00 PT; Part A (4 cells per chain) around 05:00-08:00 PT, since four processes now share GPU 4.
+- Nothing relaunched; no double launch.
