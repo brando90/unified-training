@@ -1,7 +1,7 @@
 # Exp 09 — Hypothesis verdict (with numbers) and publishability for arXiv + Stanford SDR
 
 **Date:** 12-13-2026 (Sunday)
-**As-of:** 12-13-2026 17:25 PT, against origin/main `f5c7efe` (latest commit 12-02-2026). Exp 03 37/37, Exp 04 6/6, Exp 07 12/12 complete; Exp 08 array `54358695` (9 cells) **not collected** (§6).
+**As-of:** 12-13-2026 17:18 PT, against origin/main `f5c7efe` (latest commit 12-02-2026). Exp 03 37/37, Exp 04 6/6, Exp 07 12/12 complete; Exp 08 array `54358695` (9 cells) **not collected** (§6).
 **Status:** COMPLETE as an analysis/verdict experiment (CPU only, no new training). Builds on — does not replace — `docs/HYPOTHESIS_AUDIT_11-29-2026.md`; adds Exp 07 final numbers, Exp 08 status, an independent hash-pinned recomputation from raw cells, and the arXiv / SDR publishability verdict.
 **Compute:** 0 GPU-h; `verify_verdict.py` runs in ~0.1 s CPU. No Cursor cloud agents/credits. No emails.
 **QA:** Cursor + Gemini (agy) by consensus — round 1 Gemini FAIL (6 MAJOR), all accepted and fixed; round 2 Gemini PASS; Cursor PASS → consensus PASS. See `qa/`.
