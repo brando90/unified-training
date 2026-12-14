@@ -43,3 +43,6 @@ Do not copy checkpoints (`ckpt_*`, `state*`, about 10+ GB per cell). Delete them
 - GPU 4 now carries 4 of my processes (about 56 GB of 143 GB used). Other users' jobs on GPUs 0-3, 5-7 untouched.
 - Revised ETA: Part B s1101/s1103 around 02:00-04:00 PT, s1102 around 04:00-06:00 PT; Part A (4 cells per chain) around 05:00-08:00 PT, since four processes now share GPU 4.
 - Nothing relaunched; no double launch.
+
+## Checkpoint cleanup 12-14-2026 (PT)
+After results.md and the paper were committed and pushed (92199fb, b0d4853, bc8c005, 797a4b0), `ckpt_*` and `state*` were removed from the 11 CELL_DONE cells under `/lfs/skampere2/0/brando9/ut_exp10/runs/10/` (only those paths; eval/, logs, receipts untouched). Freed about 373 GiB: `runs/10` went from 373 GB to 109 MB (each cell about 33.9 GiB of ckpt+state); filesystem free space 9.1 T to 9.4 T.
