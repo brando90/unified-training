@@ -16,7 +16,7 @@ Base: GSM8K 60.58, MATH-500 45.20, MMLU 60.77, ARC-Easy 71.59.
 | frozen sequential (lr 1e-6): 59.89 vs 61.33 | −1.44 | −0.20 | +0.05 | −0.08 |
 | frozen replay (lr 5e-6): 62.40 vs 65.28 | −2.88 | +1.00 | +0.01 | +0.25 |
 
-Rule: any |Δ| > 2.0 pp ⇒ cross-hardware contrasts UNRELIABLE. The replay anchor has |Δ| = 2.88 > 2.0, so **UNRELIABLE**. Per PREREG, the verdict then uses only the direction of H10-A1 with the caveat stated. Both anchors are lower on H200 (n=1 each), so a systematic H200 penalty would, if real, understate the H10-A1 contrasts and overstate the H10-B1 contrast. Drift is not subtracted (PREREG).
+Rule: any |Δ| > 2.0 pp ⇒ cross-hardware contrasts UNRELIABLE. The replay anchor has |Δ| = 2.88 > 2.0, so **UNRELIABLE**. Per PREREG, the verdict then uses only the direction of H10-A1 with the caveat stated. Both anchors are lower on H200 (n=1 each). In both H10-A1 and H10-B1 the H200 arm is the subtrahend, so a systematic H200 penalty would, if real, OVERSTATE both the H10-A1 contrasts and the H10-B1 contrast (corrected after Gemini QA round 4; an earlier draft had the H10-A1 sign backwards). Drift is not subtracted (PREREG).
 
 ## H10-A1 (primary): Exp 03 arm − sequential_lr5e-6, GSM8K, n = 6, paired
 | Contrast | mean [95% t-CI] | exact sign-flip p | seeds positive |

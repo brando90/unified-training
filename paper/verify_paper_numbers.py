@@ -57,7 +57,9 @@ for n, s in PLAN10:
     raw = open(os.path.join(d, "eval/full_100/summary.json"), "rb").read(); h.update(raw)
     j = json.loads(raw); e10[(n, s)] = {b: j[b]["acc"] * 100 for b in B}
 print("== Exp 10: 11/11 cells CELL_DONE; sha256 of the 11 summary.json files concatenated in plan order ==")
-print("  ", h.hexdigest())
+PIN10 = "4291b2d26e30d835b26f230b6231189e802068e652d8e02e0b264b438756d7d8"
+assert h.hexdigest() == PIN10, "Exp 10 summary hash mismatch"
+print("  ", h.hexdigest(), "(matches pin)")
 print("== Exp 10 arm means [95% one-sample t-CI] ==")
 for n, ss in [("seq5e6", range(1101, 1107)), ("int1e6", range(1101, 1104))]:
     print(f"  {n:8s} n={len(ss)}", "  ".join(f"{b} {vv.fmt(*vv.ci([e10[(n, s)][b] for s in ss]))}" for b in B))
@@ -68,8 +70,13 @@ print("== Exp 10 H10-A1: Exp03 arm - sequential_lr5e-6 (GSM8K, n=6) ==")
 for m in ["jr1", "aioli", "smooth_joint", "fixed_joint", "replay", "sequential"]:
     dd = [vv.acc(e3[f"{m}_s{s}"], "gsm8k") - e10[("seq5e6", s)]["gsm8k"] for s in S6]
     print(f"  {m:12s} {vv.fmt(*vv.ci(dd))} p={vv.signflip_p(dd):.5f} ({sum(v > 0 for v in dd)}/6 positive)")
+dd = [vv.acc(e3[f"jr1_s{s}"], "arc_easy") - e10[("seq5e6", s)]["arc_easy"] for s in S6]
+print(f"  secondary jr1-seq5e6 arc_easy {vv.fmt(*vv.ci(dd))} ({sum(v > 0 for v in dd)}/6 positive)")
 print("== Exp 10 H10-B1: Exp04 arm - interleaved_lr1e-6 (GSM8K, n=3) ==")
 for o in ["stage_sorted", "interleaved"]:
     dd = [vv.acc(c04[f"{o}_s{s}"], "gsm8k") - e10[("int1e6", s)]["gsm8k"] for s in range(1101, 1104)]
     print(f"  {o:12s} {vv.fmt(*vv.ci(dd))} ({sum(v > 0 for v in dd)}/3 positive)")
+for b in ["math500", "mmlu", "arc_easy"]:
+    dd = [vv.acc(c04[f"stage_sorted_s{s}"], b) - e10[("int1e6", s)][b] for s in range(1101, 1104)]
+    print(f"  secondary stage_sorted-int1e6 {b}: {vv.fmt(*vv.ci(dd))}")
 print("OK: hashes matched; numbers recomputed from raw cells")
