@@ -1,7 +1,7 @@
 # Exp 09 — Hypothesis verdict (with numbers) and publishability for arXiv + Stanford SDR
 
 **Date:** 12-13-2026 (Sunday)
-**As-of:** 12-13-2026 17:18 PT, against origin/main `f5c7efe` (latest commit 12-02-2026). Exp 03 37/37, Exp 04 6/6, Exp 07 12/12 complete; Exp 08 array `54358695` (9 cells) **not collected** (§6).
+**As-of:** 12-14-2026 00:05 PT (addendum §8; sections 1–7 are unchanged from 12-13-2026 17:18 PT, against origin/main `f5c7efe`). Exp 03 37/37, Exp 04 6/6, Exp 07 12/12, **Exp 08 9/9 COMPLETE (collected 12-13 23:18 PT; see §8)**; Exp 10 running.
 **Status:** COMPLETE as an analysis/verdict experiment (CPU only, no new training). Builds on — does not replace — `docs/HYPOTHESIS_AUDIT_11-29-2026.md`; adds Exp 07 final numbers, Exp 08 status, an independent hash-pinned recomputation from raw cells, and the arXiv / SDR publishability verdict.
 **Compute:** 0 GPU-h; `verify_verdict.py` runs in ~0.1 s CPU. No Cursor cloud agents/credits. No emails.
 **QA:** Cursor + Gemini (agy) by consensus — round 1 Gemini FAIL (6 MAJOR), all accepted and fixed; round 2 Gemini PASS; Cursor PASS → consensus PASS. See `qa/`.
@@ -105,4 +105,11 @@ Array `54358695` (9 cells: seeds 1104–1106 × {interleaved, stage_sorted, join
 ## Reproduce
 `python3 experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/verify_verdict.py` (stdlib only; aborts on an input-hash mismatch).
 
-**TLDR-end:** [unified-training: "no post-training needed" is FALSE for short continual Qwen2.5-1.5B training. RL-last staging beats joint by +10.34 pp GSM8K [+6.34, +14.33] (n=3, Exp 08 pending). J-R1 loses to staged replay by −2.14 pp (0/6). Joint mixing buys only ~2 pp ARC retention. From-scratch/emergence-scale is UNTESTED. arXiv: publishable as a negative/mechanism report after Exp 08 pooling, a real paper rewrite and an independent post-fix PASS. SDR: deposit the same frozen version after arXiv v1.]
+## 8. Addendum 12-14-2026 00:05 PT: Exp 08 collected, paper drafted, Exp 10 running
+
+- **B1 DONE.** Exp 08 array 54358695 was collected read-only via sherlockctl. It is COMPLETE 9/9 (sacct 0:0), and nothing was resubmitted. Pooled n=6 H8-primary is CONFIRMED: stage_sorted − interleaved GSM8K **+10.12 pp [+7.48, +12.76]**, 6/6 seeds, p=0.03125 (fresh seeds alone +9.91 [+0.92, +18.89]). Also MATH-500 +8.37 [+5.50, +11.23] and ARC-Easy −3.30 [−5.11, −1.49]. joint_prefix_rl_tail − stage_sorted GSM8K −1.25 [−3.46, +0.96]. The §1 row "Joint mixing beats staging" is therefore FALSE at n=6 (no longer provisional) at lr 5e-6. Part B of Exp 10 tests interleaved at lr 1e-6. Independently recomputed by `paper/verify_paper_numbers.py`.
+- **B3 IN PROGRESS.** Paper draft v2 is in `paper/` (main.tex/pdf/bbl, 26 arXiv-verified refs via `make_bib.py`, a vector Figure 1, Method details, Limitations). Gemini QA: round 1 FAIL (15 findings, all fixed) → round 2 FAIL (2 MAJOR + 4 minor, all fixed) → round 3 pending. QA trail is in `paper/qa/`.
+- **LR confound (Exp 10).** Running on SNAP skampere2 (H200). Part A (sequential lr 5e-6 ×6 + 2 anchors) has an ETA of 12-14 05:00–07:00 PT. Part B (interleaved lr 1e-6 ×3) is launched and waiting for a GPU with ≥45 GiB free. See `experiments/10_*/RUNS.md`.
+- **Remaining to-dos:** Exp 10 results into the paper under the pre-registered rules H10-A1/A2/B1; a final independent QA PASS (B4); B5 authors and sign-off; SDR scrub (cluster paths in committed JSON) and a release tag; boundary confound (~138 RL updates in Exp 03 sequential) not addressed; from-scratch at scale stays future work.
+
+**TLDR-end:** [unified-training: "no post-training needed" is FALSE for short continual Qwen2.5-1.5B training. RL-last staging beats interleaved joint training by +10.12 pp GSM8K [+7.48, +12.76] (pooled n=6, 6/6, p=0.03125; Exp 08 CONFIRMED 12-13). J-R1 loses to staged replay by −2.14 pp (0/6). Joint mixing buys only ~2 pp ARC retention. From-scratch/emergence scale is UNTESTED. Paper v2 is in paper/, with Gemini QA round 3 pending. Exp 10 LR controls are running on SNAP. arXiv: after Exp 10, an independent PASS and author sign-off.]

@@ -30,20 +30,20 @@ Full tables: `analysis/tables.md`; machine-readable: `analysis/analysis_final.js
 | Pre-registration & input freeze | DONE | [PROTOCOL.md](PROTOCOL.md), `configs/jr1.json`, `configs/exp07_cosine.json` |
 | CPU staging & deterministic tests | DONE | `build_schedules.py`, `analyze_exp08.py`, `test_exp08.py` |
 | Sherlock schedule staging & array launch | DONE 12-01-2026 16:21 | schedules rebuilt on Sherlock, hashes match the pins; `submit_exp08.sh --test-only` ok; array `54358695` (Slurm mail off) |
-| Collection, pooled `n = 6` analysis, and QA | PENDING | `collect_exp08.sh`, `analyze_exp08.py`, [plan/helpers/qa.md](plan/helpers/qa.md) |
+| Collection, pooled `n = 6` analysis, and QA | DONE 12-13-2026 23:18–23:40 PT | `collect_exp08.sh`, `analyze_exp08.py`, [plan/helpers/qa.md](plan/helpers/qa.md) |
 
 ## Prospective Cell Manifest (`9` Fresh Cells on `H100_SXM5`)
 
 | Array task | Fresh seed | Schedule condition (`arm`) | `--order` flag | Frozen config | Schedule SHA-256 prefix | Slurm job ID | State |
 |---:|---:|---|---|---|---|---|---|
-| 0 | 1104 | `interleaved` | `interleaved` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_0 | PENDING (queued 12-01-2026 16:21) |
-| 1 | 1104 | `stage_sorted` | `stage_sorted` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_1 | PENDING (queued 12-01-2026 16:21) |
-| 2 | 1104 | `joint_prefix_rl_tail` | `interleaved` | `configs/exp07_cosine.json` | `94891c27ccd2dea0` | 54358695_2 | PENDING (queued 12-01-2026 16:21) |
-| 3 | 1105 | `interleaved` | `interleaved` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_3 | PENDING (queued 12-01-2026 16:21) |
-| 4 | 1105 | `stage_sorted` | `stage_sorted` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_4 | PENDING (queued 12-01-2026 16:21) |
-| 5 | 1105 | `joint_prefix_rl_tail` | `interleaved` | `configs/exp07_cosine.json` | `94891c27ccd2dea0` | 54358695_5 | PENDING (queued 12-01-2026 16:21) |
-| 6 | 1106 | `interleaved` | `interleaved` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_6 | PENDING (queued 12-01-2026 16:21) |
-| 7 | 1106 | `stage_sorted` | `stage_sorted` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_7 | PENDING (queued 12-01-2026 16:21) |
-| 8 | 1106 | `joint_prefix_rl_tail` | `interleaved` | `configs/exp07_cosine.json` | `94891c27ccd2dea0` | 54358695_8 | PENDING (queued 12-01-2026 16:21) |
+| 0 | 1104 | `interleaved` | `interleaved` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_0 | COMPLETED (exit 0:0; collected 12-13-2026) |
+| 1 | 1104 | `stage_sorted` | `stage_sorted` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_1 | COMPLETED (exit 0:0; collected 12-13-2026) |
+| 2 | 1104 | `joint_prefix_rl_tail` | `interleaved` | `configs/exp07_cosine.json` | `94891c27ccd2dea0` | 54358695_2 | COMPLETED (exit 0:0; collected 12-13-2026) |
+| 3 | 1105 | `interleaved` | `interleaved` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_3 | COMPLETED (exit 0:0; collected 12-13-2026) |
+| 4 | 1105 | `stage_sorted` | `stage_sorted` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_4 | COMPLETED (exit 0:0; collected 12-13-2026) |
+| 5 | 1105 | `joint_prefix_rl_tail` | `interleaved` | `configs/exp07_cosine.json` | `94891c27ccd2dea0` | 54358695_5 | COMPLETED (exit 0:0; collected 12-13-2026) |
+| 6 | 1106 | `interleaved` | `interleaved` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_6 | COMPLETED (exit 0:0; collected 12-13-2026) |
+| 7 | 1106 | `stage_sorted` | `stage_sorted` | `configs/jr1.json` | `db3c4c6e448d6738` | 54358695_7 | COMPLETED (exit 0:0; collected 12-13-2026) |
+| 8 | 1106 | `joint_prefix_rl_tail` | `interleaved` | `configs/exp07_cosine.json` | `94891c27ccd2dea0` | 54358695_8 | COMPLETED (exit 0:0; collected 12-13-2026) |
 
 **TLDR-end:** [unified-training Exp 08: CONFIRMED (pooled n=6, 9/9 fresh cells). Staging beats interleaving by +10.12 pp GSM8K [+7.48, +12.76], 6/6 seeds, p=0.03125; +8.37 pp MATH-500; costs −3.30 pp ARC-Easy. RL-tail ≈ staged on GSM8K (−1.25 [−3.46, +0.96]) but forgets more ARC.]

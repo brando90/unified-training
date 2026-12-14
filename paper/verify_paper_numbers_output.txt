@@ -1,0 +1,29 @@
+== Exp 08 pooled n=6: arm means [95% one-sample t-CI] ==
+  interleaved            gsm8k +63.57 [+61.72, +65.42]  math500 +35.67 [+34.44, +36.90]  mmlu +60.99 [+60.88, +61.10]  arc_easy +70.21 [+68.67, +71.74]
+  stage_sorted           gsm8k +73.69 [+72.31, +75.08]  math500 +44.03 [+42.12, +45.95]  mmlu +60.81 [+60.70, +60.92]  arc_easy +66.91 [+65.90, +67.92]
+  joint_prefix_rl_tail   gsm8k +72.44 [+71.12, +73.76]  math500 +41.33 [+39.11, +43.55]  mmlu +60.65 [+60.51, +60.79]  arc_easy +62.61 [+59.73, +65.48]
+== Exp 08 pooled n=6: paired contrasts [95% t-CI], exact sign-flip p ==
+  stage_sorted-interleaved gsm8k: +10.12 [+7.48, +12.76] p=0.03125 (6/6 positive)
+  stage_sorted-interleaved math500: +8.37 [+5.50, +11.23] p=0.03125 (6/6 positive)
+  stage_sorted-interleaved mmlu: -0.18 [-0.31, -0.05] p=0.03125 (0/6 positive)
+  stage_sorted-interleaved arc_easy: -3.30 [-5.11, -1.49] p=0.03125 (0/6 positive)
+  joint_prefix_rl_tail-stage_sorted gsm8k: -1.25 [-3.46, +0.96] p=0.31250 (3/6 positive)
+  joint_prefix_rl_tail-stage_sorted math500: -2.70 [-6.24, +0.84] p=0.09375 (1/6 positive)
+  joint_prefix_rl_tail-stage_sorted mmlu: -0.16 [-0.40, +0.08] p=0.18750 (2/6 positive)
+  joint_prefix_rl_tail-stage_sorted arc_easy: -4.31 [-6.96, -1.65] p=0.06250 (1/6 positive)
+  joint_prefix_rl_tail-interleaved gsm8k: +8.87 [+6.84, +10.91] p=0.03125 (6/6 positive)
+  joint_prefix_rl_tail-interleaved math500: +5.67 [+4.09, +7.24] p=0.03125 (6/6 positive)
+  joint_prefix_rl_tail-interleaved mmlu: -0.34 [-0.56, -0.13] p=0.06250 (1/6 positive)
+  joint_prefix_rl_tail-interleaved arc_easy: -7.60 [-11.19, -4.01] p=0.03125 (0/6 positive)
+  fresh-only stage_sorted-interleaved gsm8k: +9.91 [+0.92, +18.89]
+== Exp 08 pooled n=6: arm - base [95% t-CI] ==
+  interleaved-base math500 -9.53 [-10.76, -8.30]  arc_easy -1.38 [-2.92, +0.15]
+  stage_sorted-base math500 -1.17 [-3.08, +0.75]  arc_easy -4.68 [-5.69, -3.67]
+  joint_prefix_rl_tail-base math500 -3.87 [-6.09, -1.65]  arc_easy -8.99 [-11.86, -6.11]
+== Preference accuracy (unnormalized), Exp 03 ==
+  base 47.56; arm means 47.67-48.10; cells 47.56-48.46
+  all Exp 03/04/07/08 arms (15 arm groups, 63 cells): arm means 47.67-48.90; cells 47.56-49.22
+== Controller DPO validation loss (last controller update vs initial), Exp 03 ==
+  jr1: initial 0.692; mean last 0.640; lower in 4/6
+  aioli: initial 0.692; mean last 0.646; lower in 6/6
+OK: hashes matched; numbers recomputed from raw cells
