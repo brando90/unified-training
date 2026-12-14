@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,multirow,xcolor,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\pp}{\,pp}
+\newcommand{\ci}[2]{\,[{#1},\,{#2}]}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\title{Staged Post-Training Still Wins: A Pre-Registered, Compute-Matched Negative Result for Joint PT+SFT+DPO+RL Continual Training of a 1.5B Language Model}
+\author{Brando Miranda\\Stanford University\\\texttt{brando9@stanford.edu}\\\small\todo{final author list, affiliations and advisor sign-off (B5)}}
+\date{Draft v0, December 13, 2026}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+A recurring proposal is that the separate post-training stages of modern language models (supervised fine-tuning, preference optimization, reinforcement learning) could be folded into one joint run that mixes every objective at once, ideally under an adaptive data-mixing controller. We test this claim prospectively in a short continual-training regime. We start from Qwen2.5-1.5B, charge every method the same work budget ($3.2\times10^{7}$ forward-equivalent tokens), and compare six methods over six paired seeds: tuned sequential training, sequential training with corpus replay, two fixed joint mixtures, the Aioli mixing controller, and J-R1, an Aioli variant with a geometric prior and a retention guard. J-R1 beats the pre-registered sequential baseline on GSM8K ($+2.91$\pp\ci{+1.34}{+4.47}, 6/6 seeds, exact $p=0.031$). However, it loses to staged replay ($-2.14$\pp\ci{-3.43}{-0.84}, 0/6 seeds) and is the only method whose mean ARC-Easy falls below the base model. When the exact same 1{,}279 microbatches are replayed either interleaved or sorted into stages, staging improves GSM8K by $+10.34$\pp\ci{+6.34}{+14.33} and MATH-500 by $+7.53$\pp\ci{+3.05}{+12.01} (3/3 seeds). The cost is $2.23$\pp\ of ARC-Easy. Mechanism arms point to ``RL last, under a cosine learning-rate schedule'' as the source of the staging advantage: a joint PT/SFT/DPO prefix followed by an RL tail recovers the gain, while RL-first ordering and a constant learning rate destroy it. Joint mixing acts as a modest retention knob, not a replacement for staged post-training. We state which conclusions are confirmatory, which are descriptive ($n=3$), and which remain untested; in particular, nothing here addresses from-scratch training at reasoning-emergence scale.
+\end{abstract}
+
+\section{Introduction}
+Post-training pipelines for reasoning models run in stages: supervised fine-tuning (SFT), preference optimization such as DPO~\citep{rafailov2023dpo}, and reinforcement learning (RL) with verifiable rewards~\citep{shao2024deepseekmath,deepseek2025r1}, on top of a pretrained (PT) base~\citep{ouyang2022instructgpt}. Several lines of work blur these stages. Some inject instruction or preference signal into pretraining~\citep{cheng2024instructpt,korbak2023pretraining}. Some fuse SFT with preference optimization~\citep{hong2024orpo} or with RL~\citep{liu2025uft,yan2025luffy}. Others learn data mixtures online~\citep{xie2023doremi,chen2024aioli}. Taken to its limit, this suggests a strong hypothesis: \emph{we do not need separate post-training}. One joint run that mixes PT, SFT, DPO and RL, with the mixture chosen adaptively, should match or beat staged training on reasoning while forgetting less.
+
+We test that hypothesis under pre-registration and with every method charged the same work. Our contributions are:
+\begin{enumerate}
+\item A six-method, six-seed comparison on Qwen2.5-1.5B~\citep{qwen2024qwen25} under one matched work budget, with frozen configurations and pre-registered pass criteria (\S\ref{sec:exp03}).
+\item A matched-exposure test that replays the \emph{same} microbatches interleaved or staged, isolating ordering from data and compute (\S\ref{sec:exp04}).
+\item Mechanism arms that separate ``RL last'', the learning-rate clock, and PT replay (\S\ref{sec:exp07}).
+\item An explicit list of what the evidence does not establish (\S\ref{sec:limits}).
+\end{enumerate}
+The overall answer is negative for the strong hypothesis in this regime. Staging with RL last is the strongest recipe for reasoning, the adaptive J-R1 controller does not help, and joint mixing mainly trades a few points of reasoning for a few points of retention.
+
+\section{Related work}
+\paragraph{Data mixing.} DoReMi learns domain weights with a proxy model~\citep{xie2023doremi}. Aioli unifies online mixing methods as estimates of a linear mixing law and adapts weights during training~\citep{chen2024aioli}. Our J-R1 controller and our Aioli baseline follow that framework, applied here to \emph{objectives} (PT, SFT, DPO, RL) rather than domains.
+\paragraph{Blurring training stages.} Instruction pre-training mixes synthetic instruction data into pretraining~\citep{cheng2024instructpt}. Korbak et al.\ condition pretraining on human-preference signals~\citep{korbak2023pretraining}. ORPO merges SFT and preference optimization into one loss~\citep{hong2024orpo}. UFT~\citep{liu2025uft} and LUFFY~\citep{yan2025luffy} combine supervised signal with RL for reasoning. We study the fully joint four-objective case under a single compute budget, with a sequential baseline tuned on a held-out split.
+\paragraph{RL for reasoning.} Group-relative policy optimization and large-scale RL with verifiable rewards drive recent reasoning gains~\citep{shao2024deepseekmath,deepseek2025r1}. Our RL objective uses on-policy samples with a leave-one-out baseline and exact-answer rewards on GSM8K~\citep{cobbe2021gsm8k}.
+\paragraph{Forgetting and the alignment tax.} Fine-tuning causes catastrophic forgetting~\citep{kirkpatrick2017ewc,luo2023forgetting}, and RLHF can impose an alignment tax on general abilities~\citep{ouyang2022instructgpt,lin2023alignmenttax}. In continual pretraining, replay plus learning-rate re-warming and re-decay reduce forgetting~\citep{ibrahim2024continual}. Our mechanism results (\S\ref{sec:exp07}) are consistent with the learning-rate schedule mattering as much as data order~\citep{loshchilov2016sgdr}.
+
+\section{Setup}\label{sec:setup}
+\paragraph{Model and data.} We continue training \texttt{Qwen/Qwen2.5-1.5B}~\citep{qwen2024qwen25} at a pinned revision, on WikiText-103~\citep{merity2016wikitext} for PT, GSM8K train~\citep{cobbe2021gsm8k} for SFT and RL (disjoint splits), and UltraFeedback (binarized)~\citep{cui2023ultrafeedback} for DPO. All train pools pass an exact, normalized and embedding overlap audit against every evaluation set.
+\paragraph{Objectives and optimizer.} One shared AdamW over full weights takes one microbatch of one objective per step, with a cosine learning rate (2\% warmup, $0.1\times$ floor) on one clock over charged work. PT uses causal cross-entropy. SFT uses response-only cross-entropy. DPO uses $\beta=0.1$ against the frozen initial model as reference. RL draws 4 prompts $\times$ 8 samples (temperature 1, up to 1{,}024 new tokens) with a leave-one-out advantage and an exact-match reward.
+\paragraph{Matched work.} Work is counted in forward-equivalent tokens (forward 1, backward 2, reference 1, generation 1). Probes, validation, reference passes and discarded samples are all charged. Every Exp~03 cell stops at $W=3.2\times10^{7}$.
+\paragraph{Methods (Exp 03).} \emph{sequential}: PT$\to$SFT$\to$DPO$\to$RL with stage boundaries at $[0.55,0.75,0.85]$ of $W$. \emph{replay}: the same stages with 20\% PT replay. \emph{fixed\_joint} and \emph{smooth\_joint}: fixed or smoothly scheduled four-objective mixtures. \emph{aioli}: online mixing~\citep{chen2024aioli} (4 probe mixtures, a sweep every 200 updates). \emph{jr1}: Aioli plus a geometric prior toward RL, share floors, and a validation-only retention guard. Learning rate and allocation were selected per method on a tune split (4 candidates each, equal allowance). This selected lr $10^{-6}$ for sequential, fixed\_joint and aioli, and $5\times10^{-6}$ for replay, smooth\_joint and jr1.
+\paragraph{Evaluation.} GSM8K test (1{,}319; exact match after \texttt{\#\#\#\#}), MATH-500~\citep{hendrycks2021math,lightman2023verify} (math-verify), MMLU~\citep{hendrycks2021mmlu} (5-shot log-likelihood), ARC-Easy~\citep{clark2018arc}, WikiText test NLL, and UltraFeedback preference accuracy. The primary metric is GSM8K at the final checkpoint.
+\paragraph{Statistics and pre-registration.} Seeds are paired across methods. We report means with 95\% Student-$t$ intervals over paired seed differences and exact two-sided sign-flip $p$-values. Only $\text{jr1}-\text{sequential}$ on GSM8K in Exp~03 is a pre-registered confirmatory test. All other $p$-values are descriptive and unadjusted. With $n=3$ the smallest attainable sign-flip $p$ is $0.25$, so Exp~04/07 contrasts are interpreted through their intervals only. Protocols, configurations and code hashes were frozen before any measured cell. Every planned cell is reported.
+
+\section{Results}
+\subsection{Exp 03: joint methods vs.\ tuned sequential and staged replay}\label{sec:exp03}
+\begin{table}[t]\centering\small
+\caption{Exp 03 (Qwen2.5-1.5B, $W=3.2\times10^{7}$, 6 paired seeds). Means with 95\% $t$-intervals. Base model: GSM8K 60.58, MATH-500 45.20, MMLU 60.77, ARC-Easy 71.59. LC-AUC is the anytime GSM8K area under the learning curve.}\label{tab:exp03}
+\resizebox{\linewidth}{!}{\begin{tabular}{llccccc}\toprule
+Method & lr & GSM8K & MATH-500 & MMLU & ARC-E & LC-AUC\\\midrule
+sequential & 1e-6 & 60.29\ci{59.60}{60.97} & 37.73 & 60.84 & 72.85 & 51.44\\
+replay (staged) & 5e-6 & \textbf{65.33}\ci{63.64}{67.02} & 38.30 & 60.88 & 72.77 & 56.53\\
+fixed\_joint & 1e-6 & 63.81\ci{62.99}{64.64} & 38.53 & 60.84 & 74.22 & 65.90\\
+smooth\_joint & 5e-6 & 64.59\ci{63.73}{65.46} & 38.03 & 60.91 & 73.16 & 61.62\\
+aioli & 1e-6 & 64.72\ci{63.94}{65.50} & \textbf{38.93} & 60.90 & \textbf{74.73} & \textbf{66.27}\\
+jr1 & 5e-6 & 63.19\ci{62.10}{64.28} & 35.97 & 60.89 & 70.54 & 61.27\\\bottomrule
+\end{tabular}}
+\end{table}
+Table~\ref{tab:exp03} shows the six methods. The pre-registered contrast succeeds: $\text{jr1}-\text{sequential}=+2.91$\pp\ci{+1.34}{+4.47} on GSM8K, 6/6 seeds, $p=0.031$. Every other method also beats sequential: aioli $+4.44$\ci{+3.38}{+5.49}, smooth\_joint $+4.31$\ci{+3.37}{+5.24}, fixed\_joint $+3.53$\ci{+2.38}{+4.67}, and staged replay $+5.04$\ci{+3.20}{+6.89}. The strongest single arm is therefore a \emph{staged} method. J-R1 trails replay by $-2.14$\ci{-3.43}{-0.84} (0/6 seeds) and trails aioli by $-1.53$\ci{-3.25}{+0.19}. It is also the only method whose mean ARC-Easy falls below the base model ($-1.05$\ci{-3.10}{+0.99}), which fails the pre-registered retention criterion. The adaptive controllers did not adapt much: Aioli's weights stayed between 0.23 and 0.28 in every seed, and J-R1's retention guard never fired (0/6). The sequential baseline is weak for a second reason: at lr $10^{-6}$ its stage boundaries left only about 138 RL updates. Exp~10 (\S\ref{sec:exp10}) re-runs sequential at $5\times10^{-6}$ to remove this confound.
+
+\subsection{Exp 04: same microbatches, interleaved vs.\ staged}\label{sec:exp04}
+To separate ordering from data and compute, we take the 1{,}279 microbatches J-R1 chose on its development seed (352 PT, 326 SFT, 200 DPO, 401 RL updates). We replay them at lr $5\times10^{-6}$ either in the original interleaved order or sorted into stages, so the multiset of updates is identical. Staging wins clearly on reasoning: GSM8K $73.44$ vs.\ $63.10$, a gain of $+10.34$\pp\ci{+6.34}{+14.33}; MATH-500 $+7.53$\ci{+3.05}{+12.01}. MMLU barely moves ($-0.10$\ci{-0.15}{-0.06}), but ARC-Easy drops $-2.23$\ci{-2.92}{-1.55}. Both arms finish below the base model on ARC-Easy (interleaved $-2.40$, staged $-4.63$). Staging also charged less work (27.17M vs.\ 29.21M tokens).
+
+\subsection{Exp 07: why staging wins}\label{sec:exp07}
+\begin{table}[t]\centering\small
+\caption{Exp 04/07 arm means (3 seeds, same 1{,}279-microbatch multiset unless noted). $\Delta$ columns are paired differences vs.\ Exp 04 arms. ARC-E $\Delta$ is vs.\ interleaved.}\label{tab:exp07}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccc}\toprule
+Arm & GSM8K & MATH-500 & ARC-E & $\Delta$GSM8K vs.\ staged & $\Delta$ARC-E\\\midrule
+interleaved (Exp 04) & 63.10 & 36.07 & 69.19 & $-10.34$ & --\\
+stage\_sorted (Exp 04) & \textbf{73.44} & 43.60 & 66.96 & -- & $-2.23$\\
+joint prefix + RL tail & 72.48 & 41.33 & 61.83 & $-0.96$\ci{-6.25}{+4.33} & $-7.37$\ci{-11.00}{-3.73}\\
+staged + PT replay in RL tail & 72.83 & 44.20 & 66.34 & $-0.61$\ci{-12.23}{+11.02} & $-2.85$\ci{-7.73}{+2.03}\\
+RL first, joint suffix$^\dagger$ & 59.19 & 34.60 & 68.62 & $-14.25$\ci{-17.83}{-10.67} & $-0.58$\ci{-10.78}{+9.63}\\
+staged, constant lr$^\ddagger$ & 49.15 & 37.47 & 57.60 & $-24.29$\ci{-40.36}{-8.21} & $-11.59$\ci{-16.98}{-6.19}\\\bottomrule
+\end{tabular}}\\[2pt]
+\footnotesize $^\dagger$RL at peak lr on an un-warmed policy; charged 43.09M tokens ($1.59\times$ staged). $^\ddagger$lr held constant in every stage, not only RL; 973/1{,}319 GSM8K generations truncated in one seed.
+\end{table}
+Table~\ref{tab:exp07} varies one factor at a time. Training PT, SFT and DPO \emph{jointly} and then running RL last recovers essentially all of the staging gain on GSM8K. The cost is ARC-Easy, which falls to $9.76$\pp\ below base. Running RL first loses $14.25$\pp. Holding the learning rate constant instead of cosine-decaying it loses $24.29$\pp. Adding light PT replay to the RL tail does not measurably recover ARC-Easy ($-0.62$\ci{-6.16}{+4.92} vs.\ staged). Within this regime, the evidence points to ``RL last, under a decaying learning rate'' as the source of the staging advantage, not to stage separation as such. The const-lr and RL-first arms each change more than one factor (footnotes), so we treat this attribution as provisional.
+
+\subsection{Retention and out-of-distribution math}
+MATH-500 falls below the base model for every Exp~03 method (by $6.27$ to $9.23$\pp; for example aioli $-6.27$\ci{-7.45}{-5.08}) and for Exp~04 interleaved ($-9.13$). The cosine staged arms stay near base (stage\_sorted $-1.60$; staged with PT replay $-1.00$, intervals spanning 0). UltraFeedback preference accuracy stays near chance in every cell (47.6--48.9\%), so DPO had no measurable effect at this budget.
+
+\subsection{Pending confirmations}\label{sec:exp10}
+\emph{Exp 08} replicates the three Exp~04/07 ordering arms on three fresh seeds (pooled $n=6$); its results are \todo{collect Sherlock array 54358695; pooled analysis}. \emph{Exp 10} (pre-registered 12-13-2026) re-runs sequential at lr $5\times10^{-6}$ (6 seeds) with two hardware anchors, and Exp~04 interleaved at $10^{-6}$ (3 seeds). This removes the learning-rate confound behind both headline contrasts. Results: \todo{Exp 10 Part A running on SNAP H200; Part B needs the Exp 04 schedule from Sherlock}. On the development split, sequential at $5\times10^{-6}$ scored 73.4\% vs.\ 76.0\% at $10^{-6}$ (at 11\% of the measured budget), so the direction of the Exp~10 result is not obvious in advance.
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Scale and regime.} One 1.5B model, one data mix, short continual training (W $=3.2\times10^{7}$ tokens). Nothing here tests from-scratch training at reasoning-emergence scale, which is the setting where the strong hypothesis is most plausible. Our small from-scratch runs (Pythia-scale, ViT) are far below that scale.
+\item \textbf{Sample size.} Exp~03 uses $n=6$. Exp~04/07 use $n=3$ and are descriptive pending Exp~08, which covers only three of the six Exp~04/07 arms.
+\item \textbf{Confounds.} Per-method selected learning rates (addressed by Exp~10). A frozen DPO reference (the initial model, never the post-SFT model). Narrow WikiText-103 continual PT, which itself costs GSM8K. About 28\% of controller budgets spent on probes and validation. Exp~07 reuses the Exp~04 controls instead of rerunning them concurrently.
+\item \textbf{Controllers.} Aioli collapsed to near-uniform weights, and J-R1's retention guard never activated. Better-tuned controllers might do better, but the pre-registered versions did not.
+\item \textbf{Evaluation.} Single-pass greedy accuracy. MATH-500 drops are unexplained; a short-answer format overfit from GSM8K is a hypothesis we have not verified.
+\end{itemize}
+
+\section{Conclusion}
+In a pre-registered, compute-matched continual-training study of a 1.5B model, folding all of post-training into one adaptively mixed joint run did not beat staged training. Staging with RL last under a cosine schedule produced the best reasoning. Joint mixing bought a few points of retention, and the adaptive controller was dominated by simple baselines. We think the strong ``no post-training'' hypothesis should now be stated narrowly, as a claim about from-scratch training at scale, and tested there.
+
+\paragraph{Reproducibility.} Code, frozen protocols, configurations, per-cell metrics with receipts, and a hash-pinned recomputation script for every number above are at \url{https://github.com/brando90/unified-training} (Exp~03, 04, 07, 09, 10).
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
