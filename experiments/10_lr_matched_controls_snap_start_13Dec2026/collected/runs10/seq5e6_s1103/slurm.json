@@ -1,0 +1,15 @@
+{
+ "starts": [
+  {
+   "time": "2026-12-14T03:45:06-08:00",
+   "slurm_job_id": null,
+   "slurm_array_job_id": null,
+   "slurm_array_task_id": null,
+   "slurm_job_nodelist": null,
+   "slurm_restart_count": null,
+   "gpu_sku": "H200",
+   "jr1_code_commit": "7556ea4e3857d279fd0ae9854dafe17faa20deed",
+   "jr1_eval_backend": "hf"
+  }
+ ]
+}

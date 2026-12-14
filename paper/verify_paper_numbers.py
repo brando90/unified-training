@@ -46,4 +46,30 @@ for m in ["jr1", "aioli"]:
     r = [e3[f"{m}_s{s}"]["receipt"] for s in S6]
     last = [x["controller"]["last_update"]["validation"]["dpo"] for x in r]; init = r[0]["initial_validation"]["dpo"]
     print(f"  {m}: initial {init:.3f}; mean last {st.mean(last):.3f}; lower in {sum(v < init for v in last)}/6")
+
+# ---- Exp 10 (LR-matched controls, SNAP H200): recomputed from the collected per-cell eval summaries ----
+import hashlib
+E10 = os.path.join(ROOT, "experiments/10_lr_matched_controls_snap_start_13Dec2026")
+PLAN10 = [("seq5e6", s) for s in range(1101, 1107)] + [("anchor_seq1e6", 1101), ("anchor_replay", 1101)] + [("int1e6", s) for s in range(1101, 1104)]
+h = hashlib.sha256(); e10 = {}
+for n, s in PLAN10:
+    d = os.path.join(E10, "collected/runs10", f"{n}_s{s}"); assert os.path.exists(os.path.join(d, "CELL_DONE")), (n, s)
+    raw = open(os.path.join(d, "eval/full_100/summary.json"), "rb").read(); h.update(raw)
+    j = json.loads(raw); e10[(n, s)] = {b: j[b]["acc"] * 100 for b in B}
+print("== Exp 10: 11/11 cells CELL_DONE; sha256 of the 11 summary.json files concatenated in plan order ==")
+print("  ", h.hexdigest())
+print("== Exp 10 arm means [95% one-sample t-CI] ==")
+for n, ss in [("seq5e6", range(1101, 1107)), ("int1e6", range(1101, 1104))]:
+    print(f"  {n:8s} n={len(ss)}", "  ".join(f"{b} {vv.fmt(*vv.ci([e10[(n, s)][b] for s in ss]))}" for b in B))
+print("== Exp 10 anchors (H200) vs Exp 03 H100 seed 1101 ==")
+for n, m in [("anchor_seq1e6", "sequential"), ("anchor_replay", "replay")]:
+    print(f"  {n}: H200 gsm8k {e10[(n,1101)]['gsm8k']:.2f} vs H100 {vv.acc(e3[m+'_s1101'], 'gsm8k'):.2f}; diff {e10[(n,1101)]['gsm8k']-vv.acc(e3[m+'_s1101'], 'gsm8k'):+.2f}")
+print("== Exp 10 H10-A1: Exp03 arm - sequential_lr5e-6 (GSM8K, n=6) ==")
+for m in ["jr1", "aioli", "smooth_joint", "fixed_joint", "replay", "sequential"]:
+    dd = [vv.acc(e3[f"{m}_s{s}"], "gsm8k") - e10[("seq5e6", s)]["gsm8k"] for s in S6]
+    print(f"  {m:12s} {vv.fmt(*vv.ci(dd))} p={vv.signflip_p(dd):.5f} ({sum(v > 0 for v in dd)}/6 positive)")
+print("== Exp 10 H10-B1: Exp04 arm - interleaved_lr1e-6 (GSM8K, n=3) ==")
+for o in ["stage_sorted", "interleaved"]:
+    dd = [vv.acc(c04[f"{o}_s{s}"], "gsm8k") - e10[("int1e6", s)]["gsm8k"] for s in range(1101, 1104)]
+    print(f"  {o:12s} {vv.fmt(*vv.ci(dd))} ({sum(v > 0 for v in dd)}/3 positive)")
 print("OK: hashes matched; numbers recomputed from raw cells")

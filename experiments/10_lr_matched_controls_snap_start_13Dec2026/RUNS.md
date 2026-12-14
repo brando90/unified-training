@@ -1,4 +1,8 @@
-# Exp 10 RUNS — where everything is (as of 12-13-2026 23:55 PT)
+# Exp 10 RUNS — where everything is
+
+**STATUS 12-14-2026 (PT): ALL 11/11 cells CELL_DONE** (first 01:18 seq5e6_s1104; last 07:12 anchor_replay). No chains running. Results collected into `collected/runs10/` (no checkpoints) and analyzed in `results.md`. Checkpoints on /lfs deleted after the results commit (see end of this file).
+
+(Original launch notes below, as of 12-13-2026 23:55 PT.)
 
 **Host:** SNAP `skampere2` (NVIDIA H200 ×8, shared). **Root:** `/lfs/skampere2/0/brando9/ut_exp10` (local disk; nothing depends on AFS/Kerberos after launch).
 **Code on host:** `$ROOT/code` at unified-training `7556ea4` (PREREG commit). venv `$ROOT/venv` from the hashed lock (torch 2.6.0+cu124, transformers 4.57.6).

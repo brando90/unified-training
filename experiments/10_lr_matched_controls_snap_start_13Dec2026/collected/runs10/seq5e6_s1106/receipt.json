@@ -1,0 +1,131 @@
+{
+  "actions": 2040,
+  "config_sha256": "060a6305f22088969b86787b7b321fee4bdd207f623b84fc58aaee0e4f14abf4",
+  "controller": {
+    "weights": {
+      "dpo": 0.0,
+      "pt": 0.0,
+      "rl": 1.0,
+      "sft": 0.0
+    }
+  },
+  "debug_stop": null,
+  "device": "NVIDIA H200",
+  "error": null,
+  "exposure": {
+    "dpo": {
+      "examples": 532,
+      "optimizer_steps": 133,
+      "target_tokens": 269104,
+      "tokens": 802424,
+      "updates": 133
+    },
+    "pt": {
+      "examples": 5736,
+      "optimizer_steps": 717,
+      "target_tokens": 5702307,
+      "tokens": 5873664,
+      "updates": 717
+    },
+    "rl": {
+      "examples": 676,
+      "generated_tokens": 501767,
+      "informative_groups": 465,
+      "optimizer_steps": 167,
+      "rollouts": 5408,
+      "target_tokens": 362054,
+      "tokens": 1050008,
+      "updates": 169,
+      "zero_variance_groups": 211
+    },
+    "sft": {
+      "examples": 8168,
+      "optimizer_steps": 1021,
+      "target_tokens": 741548,
+      "tokens": 2127328,
+      "updates": 1021
+    }
+  },
+  "initial_validation": null,
+  "latest_validation": null,
+  "max_action_charge": 145632,
+  "method": "sequential",
+  "milestones_done": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "optimizer_steps": 2038,
+  "overshoot_bounded": true,
+  "peak_memory_bytes": 34992046080,
+  "precision": {
+    "checkpoint": "bf16",
+    "compute": "bf16",
+    "master": "fp32",
+    "reference": "compute"
+  },
+  "protocol": "exp10-protocol-v1-FROZEN 2026-12-13T23:00:00-08:00 method=sequential candidate=sequential_lr5e-6_b55 derived_from=sequential.json(lr 1e-06->5e-06, nothing else changed)",
+  "replay": null,
+  "resumes": 0,
+  "seed": 1106,
+  "status": "complete",
+  "streams": {
+    "dpo": {
+      "epoch": 0,
+      "pool": 59553,
+      "pos": 532,
+      "unique_seen": 532
+    },
+    "pt": {
+      "epoch": 0,
+      "pool": 29393,
+      "pos": 5736,
+      "unique_seen": 5736
+    },
+    "rl": {
+      "epoch": 0,
+      "pool": 3160,
+      "pos": 676,
+      "unique_seen": 676
+    },
+    "sft": {
+      "epoch": 2,
+      "pool": 3161,
+      "pos": 1846,
+      "unique_seen": 3161
+    }
+  },
+  "target": 32000000.0,
+  "timestamp": "2026-12-14T13:16:50.621805+00:00",
+  "updates": 2040,
+  "versions": {
+    "python": "3.12.3",
+    "repo_head": "7556ea4e3857d279fd0ae9854dafe17faa20deed",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6"
+  },
+  "wall_s": 3152.9421958252788,
+  "work": {
+    "charged": {
+      "train/backward": 19706848,
+      "train/forward": 9853424,
+      "train/generation": 1639328,
+      "train/reference": 802424
+    },
+    "raw": {
+      "train/backward": 9853424,
+      "train/forward": 9853424,
+      "train/generation": 1639328,
+      "train/reference": 802424
+    }
+  },
+  "work_by_purpose": {
+    "probe": 0,
+    "train": 32002024,
+    "validation": 0
+  },
+  "work_overshoot": 2024.0,
+  "work_total": 32002024
+}

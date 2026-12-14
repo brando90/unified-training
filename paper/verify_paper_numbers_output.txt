@@ -26,4 +26,22 @@
 == Controller DPO validation loss (last controller update vs initial), Exp 03 ==
   jr1: initial 0.692; mean last 0.640; lower in 4/6
   aioli: initial 0.692; mean last 0.646; lower in 6/6
+== Exp 10: 11/11 cells CELL_DONE; sha256 of the 11 summary.json files concatenated in plan order ==
+   4291b2d26e30d835b26f230b6231189e802068e652d8e02e0b264b438756d7d8
+== Exp 10 arm means [95% one-sample t-CI] ==
+  seq5e6   n=6 gsm8k +59.48 [+56.55, +62.41]  math500 +35.17 [+33.07, +37.27]  mmlu +60.80 [+60.68, +60.91]  arc_easy +73.48 [+72.11, +74.85]
+  int1e6   n=3 gsm8k +65.93 [+65.22, +66.65]  math500 +38.13 [+36.13, +40.14]  mmlu +60.87 [+60.81, +60.93]  arc_easy +74.97 [+73.30, +76.64]
+== Exp 10 anchors (H200) vs Exp 03 H100 seed 1101 ==
+  anchor_seq1e6: H200 gsm8k 59.89 vs H100 61.33; diff -1.44
+  anchor_replay: H200 gsm8k 62.40 vs H100 65.28; diff -2.88
+== Exp 10 H10-A1: Exp03 arm - sequential_lr5e-6 (GSM8K, n=6) ==
+  jr1          +3.71 [+0.43, +7.00] p=0.09375 (5/6 positive)
+  aioli        +5.24 [+2.64, +7.85] p=0.03125 (6/6 positive)
+  smooth_joint +5.12 [+2.35, +7.89] p=0.03125 (6/6 positive)
+  fixed_joint  +4.33 [+0.81, +7.85] p=0.06250 (5/6 positive)
+  replay       +5.85 [+2.33, +9.37] p=0.03125 (6/6 positive)
+  sequential   +0.81 [-2.25, +3.87] p=0.59375 (4/6 positive)
+== Exp 10 H10-B1: Exp04 arm - interleaved_lr1e-6 (GSM8K, n=3) ==
+  stage_sorted +7.51 [+3.90, +11.11] (3/3 positive)
+  interleaved  -2.83 [-4.72, -0.94] (0/3 positive)
 OK: hashes matched; numbers recomputed from raw cells
