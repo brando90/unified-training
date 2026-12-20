@@ -1,0 +1,383 @@
+{
+  "audited_commit": "fe6794935cf0c346d3cfc490086006d6889ece40",
+  "classes": {
+    "code": {
+      "bytes": 969914,
+      "files": 132
+    },
+    "config": {
+      "bytes": 58534,
+      "files": 20
+    },
+    "docs": {
+      "bytes": 1061566,
+      "files": 139
+    },
+    "figure_or_pdf": {
+      "bytes": 4432806,
+      "files": 22
+    },
+    "item_dump": {
+      "bytes": 46650152,
+      "files": 165
+    },
+    "metrics": {
+      "bytes": 3521442,
+      "files": 69
+    },
+    "other": {
+      "bytes": 1914385,
+      "files": 79
+    },
+    "receipt": {
+      "bytes": 71373,
+      "files": 33
+    },
+    "train_log": {
+      "bytes": 26035343,
+      "files": 11
+    }
+  },
+  "identifier_files_outside_pinned_and_collected": {
+    "cluster_username_brando9": [
+      "experiments/03_qwen_joint_reasoning_retention/CKPT_execution.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/TRAINER.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/README.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/SUBMIT.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/calib.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/cells03.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/cells04.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/dev.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/env.sh",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/prep.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/schedule04.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/SUBMIT.md",
+      "experiments/05_pythia_scratch_joint_learning/calibration/sherlock_v100_fp16/calibration.json",
+      "experiments/05_pythia_scratch_joint_learning/calibration/sherlock_v100_fp16/data_manifest.json",
+      "experiments/05_pythia_scratch_joint_learning/cluster/env.sh",
+      "experiments/05_pythia_scratch_joint_learning/cluster/farmshare_l40s/calib.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/farmshare_l40s/cells_v1.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/farmshare_l40s/cells_v2.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/farmshare_l40s/prep.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/calib.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/cells_v1.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/cells_v2.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/prep.sbatch",
+      "experiments/06_vision_scratch_joint_vs_posttrain/analysis_n5/analysis.json",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/CKPT_exp07.md",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/analysis/analysis_final.json",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/analyze_exp07.py",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/cells07.sbatch",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/collect_exp07.sh",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/results.md",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/submit_exp07.sh",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/CKPT_exp08.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/cells08.sbatch",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/collect_exp08.sh",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/plan/STAGE1_DONE.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/plan/plan.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/submit_exp08.sh",
+      "experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/qa/gemini_qa_round1.md",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/RUNS.md",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/env_snap.sh",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/run_chain.sh",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/run_chain_anygpu.sh",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/setup_snap.sh",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md",
+      "paper/main.tex",
+      "paper/qa/gemini_paper_qa_round1.md",
+      "paper/qa/gemini_paper_qa_round2.md",
+      "paper/qa/gemini_paper_qa_round3.md",
+      "paper/qa/gemini_paper_qa_round4.md",
+      "paper/qa/gemini_paper_qa_round5.md"
+    ],
+    "dfs_path": [
+      "experiments/00_program/publish_results.py",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1_campaign.py",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/audit_release.py",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md"
+    ],
+    "gmail_address": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/PROTOCOL.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/README.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/SUBMIT.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/calib.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/cells03.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/cells04.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/dev.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/prep.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/schedule04.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/test_sherlock.py",
+      "experiments/05_pythia_scratch_joint_learning/SUBMIT.md",
+      "experiments/05_pythia_scratch_joint_learning/cluster/farmshare_l40s/calib.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/farmshare_l40s/cells_v1.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/farmshare_l40s/cells_v2.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/farmshare_l40s/prep.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/calib.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/cells_v1.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/cells_v2.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/prep.sbatch",
+      "experiments/06_vision_scratch_joint_vs_posttrain/expt_v1/PROTOCOL.md",
+      "experiments/06_vision_scratch_joint_vs_posttrain/expt_v1/env.sh",
+      "experiments/06_vision_scratch_joint_vs_posttrain/results.md",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/cells07.sbatch",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/README.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/cells08.sbatch",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/plan/STAGE1_DONE.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/plan/helpers/qa.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/plan/plan.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/test_exp08.py",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/test_audit_release.py"
+    ],
+    "lfs_path": [
+      "experiments/00_program/publish_results.py",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1_campaign.py",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/RUNS.md",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/env_snap.sh",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/run_chain.sh",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/run_chain_anygpu.sh",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/setup_snap.sh",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/audit_release.py",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/test_audit_release.py",
+      "paper/qa/gemini_paper_qa_round4.md",
+      "paper/qa/gemini_paper_qa_round5.md"
+    ],
+    "local_mac_home_path": [
+      "experiments/CKPT_MASTER_tmuxnone_cxd_01a10d0e.md",
+      "paper/qa/gemini_paper_qa_round3.md",
+      "paper/qa/gemini_paper_qa_round4.md",
+      "paper/qa/gemini_paper_qa_round5.md"
+    ],
+    "scratch_users_path": [
+      "experiments/03_qwen_joint_reasoning_retention/CKPT_execution.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/TRAINER.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/README.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/SUBMIT.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/calib.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/cells03.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/cells04.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/dev.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/env.sh",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/prep.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/schedule04.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/SUBMIT.md",
+      "experiments/05_pythia_scratch_joint_learning/calibration/sherlock_v100_fp16/calibration.json",
+      "experiments/05_pythia_scratch_joint_learning/calibration/sherlock_v100_fp16/data_manifest.json",
+      "experiments/05_pythia_scratch_joint_learning/cluster/env.sh",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/calib.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/cells_v1.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/cells_v2.sbatch",
+      "experiments/05_pythia_scratch_joint_learning/cluster/sherlock_v100/prep.sbatch",
+      "experiments/06_vision_scratch_joint_vs_posttrain/analysis_n5/analysis.json",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/CKPT_exp07.md",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/analysis/analysis_final.json",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/analyze_exp07.py",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/cells07.sbatch",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/collect_exp07.sh",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/results.md",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/submit_exp07.sh",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/CKPT_exp08.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/cells08.sbatch",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/collect_exp08.sh",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/plan/STAGE1_DONE.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/plan/plan.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/submit_exp08.sh",
+      "experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/qa/gemini_qa_round1.md",
+      "experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/results.md",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/audit_release.py",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/test_audit_release.py",
+      "paper/qa/gemini_paper_qa_round1.md",
+      "paper/qa/gemini_paper_qa_round2.md",
+      "paper/qa/gemini_paper_qa_round3.md",
+      "paper/qa/gemini_paper_qa_round4.md",
+      "paper/qa/gemini_paper_qa_round5.md"
+    ],
+    "sherlock_host": [
+      "docs/HYPOTHESIS_AUDIT_11-29-2026.md",
+      "docs/agent-docs/architecture.md",
+      "docs/agent-docs/branch-audit.md",
+      "docs/agent-docs/build-and-dev.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/PROTOCOL.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/common.py",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/README.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/SUBMIT.md",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/calib.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/cells03.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/cells04.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/collect.sh",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/common.sh",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/dev.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/e2e_cpu_sherlock.sh",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/env.sh",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/make_bundle.sh",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/prep.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/requirements-top.txt",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/schedule04.sbatch",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/setup_env.sh",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/squeue_cells_11-02-2026_0653.txt",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/test_sherlock.py",
+      "experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/tools.py",
+      "experiments/03_qwen_joint_reasoning_retention/results.md",
+      "experiments/04_qwen_matched_exposure_schedules/expt_v1/PROTOCOL.md",
+      "experiments/05_pythia_scratch_joint_learning/README.md",
+      "experiments/05_pythia_scratch_joint_learning/SUBMIT.md",
+      "experiments/05_pythia_scratch_joint_learning/calibration/sherlock_v100_fp16/env_calib.json",
+      "experiments/05_pythia_scratch_joint_learning/cluster/env.sh",
+      "experiments/05_pythia_scratch_joint_learning/cluster/submit.sh",
+      "experiments/05_pythia_scratch_joint_learning/expt_v1/PROTOCOL.md",
+      "experiments/05_pythia_scratch_joint_learning/expt_v2/PROTOCOL.md",
+      "experiments/06_vision_scratch_joint_vs_posttrain/expt_v1/cc.md",
+      "experiments/06_vision_scratch_joint_vs_posttrain/expt_v1/env.sh",
+      "experiments/06_vision_scratch_joint_vs_posttrain/expt_v1/submit_exp06.sh",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/cells07.sbatch",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/collect_exp07.sh",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/results.md",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/submit_exp07.sh",
+      "experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/test_exp07.py",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/PROTOCOL.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/cells08.sbatch",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/plan/FIX_DONE.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/plan/STAGE1_DONE.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/plan/plan.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/results.md",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/submit_exp08.sh",
+      "experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/test_exp08.py",
+      "experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/results.md",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/RUNS.md",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/env_snap.sh",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/run_chain.sh",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/audit_output.json",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/audit_release.py",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md"
+    ],
+    "snap_host": [
+      "experiments/05_pythia_scratch_joint_learning/results.md",
+      "experiments/06_vision_scratch_joint_vs_posttrain/expt_v1/AMENDMENT_A2_lowlr.md",
+      "experiments/06_vision_scratch_joint_vs_posttrain/results.md",
+      "experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/results.md",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/PREREG.md",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/RUNS.md",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/results.md",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/env_snap.sh",
+      "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/setup_snap.sh",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/audit_release.py",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/test_audit_release.py",
+      "experiments/README.md",
+      "latex/results/10_lr_matched_controls_snap_start_13Dec2026.tex",
+      "paper/qa/gemini_paper_qa_round4.md",
+      "paper/qa/gemini_paper_qa_round5.md"
+    ],
+    "stanford_address": [
+      "paper/main.tex"
+    ]
+  },
+  "identifiers": {
+    "cluster_username_brando9": {
+      "by_class": {
+        "code": 27,
+        "docs": 19,
+        "metrics": 67,
+        "other": 4
+      },
+      "files": 117,
+      "pinned_input_files": 12
+    },
+    "dfs_path": {
+      "by_class": {
+        "code": 3,
+        "docs": 1
+      },
+      "files": 4,
+      "pinned_input_files": 0
+    },
+    "gmail_address": {
+      "by_class": {
+        "code": 20,
+        "docs": 12
+      },
+      "files": 32,
+      "pinned_input_files": 0
+    },
+    "lfs_path": {
+      "by_class": {
+        "code": 8,
+        "docs": 4,
+        "metrics": 66
+      },
+      "files": 78,
+      "pinned_input_files": 11
+    },
+    "local_mac_home_path": {
+      "by_class": {
+        "docs": 4
+      },
+      "files": 4,
+      "pinned_input_files": 0
+    },
+    "scratch_users_path": {
+      "by_class": {
+        "code": 21,
+        "docs": 18,
+        "metrics": 1,
+        "other": 4
+      },
+      "files": 44,
+      "pinned_input_files": 1
+    },
+    "sherlock_host": {
+      "by_class": {
+        "code": 29,
+        "docs": 25,
+        "other": 2
+      },
+      "files": 56,
+      "pinned_input_files": 0
+    },
+    "snap_host": {
+      "by_class": {
+        "code": 4,
+        "docs": 12,
+        "metrics": 66,
+        "other": 11
+      },
+      "files": 93,
+      "pinned_input_files": 11
+    },
+    "stanford_address": {
+      "by_class": {
+        "docs": 1
+      },
+      "files": 1,
+      "pinned_input_files": 0
+    }
+  },
+  "item_dumps": {
+    "bytes": 46650152,
+    "files": 165,
+    "read_by_verify_or_analyze_scripts": []
+  },
+  "license": {
+    "apache_2_0_text": true,
+    "bytes": 11357,
+    "named_copyright_holder_line": false,
+    "notice_file_present": false,
+    "present": true,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "paper": {
+    "date_line": "\\date{Draft v3, December 14, 2026}",
+    "open_todo_macros": 2,
+    "present": true
+  },
+  "release_tags": [],
+  "secret_hit_total": 0,
+  "secret_hits": {},
+  "skipped_large_text_files": [],
+  "tracked_bytes": 84715515,
+  "tracked_files": 670
+}

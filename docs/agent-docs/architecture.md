@@ -14,6 +14,10 @@ There is no top-level `src/` package. Each campaign keeps its code, protocol, an
 | `experiments/04_qwen_matched_exposure_schedules/` | Matched-exposure schedule comparison. Training reuses the Exp 03 trainer and `jr1/sherlock/schedule04.sbatch`. |
 | `experiments/05_pythia_scratch_joint_learning/p05/` | Pythia-from-scratch campaign (14m, 70m, 160m): data, train, calibrate, collect. Cluster scripts live in `cluster/`. |
 | `experiments/06_vision_scratch_joint_vs_posttrain/` | ViT Tiny-ImageNet to CIFAR-100 comparison, analysis tables, and amendment notes. |
+| `experiments/07_*` to `experiments/10_*` | Qwen2.5-1.5B follow-ups. Each keeps its frozen `PROTOCOL.md` or `PREREG.md`, analysis script, `collect*/` or `collected/` cell evidence, and `results.md`. Exp 08 and Exp 10 ship their own Slurm or SNAP launchers. Exp 09 is analysis only (`verify_verdict.py`). |
+| `experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/` | Read-only release audit (`audit_release.py`), its tests, `audit_output.json`, and the sha256 manifest of the tracked per-item dumps. |
+| `paper/` | Negative-result paper: `main.tex`, `main.bbl`, `refs.bib`, `make_bib.py`, `make_fig1.py`, `verify_paper_numbers.py` (recomputes every paper number from raw cells and checks input hashes), and the `qa/` review trail. |
+| `latex/` | Chronological mega technical report (`mega_tech_report.pdf`, one fragment per result under `results/`). Rebuild with the `mega-tech-report` skill builder and `--latex-dir latex`. |
 | `experiments/CKPT_MASTER_*.md` | Coordinator checkpoints for the finished pilot and the 10-05-2026 campaign handoff. Later scientific status is in each experiment's `results.md`. |
 
 ## Conventions

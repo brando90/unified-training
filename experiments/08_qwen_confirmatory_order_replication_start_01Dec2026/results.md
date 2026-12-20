@@ -1,7 +1,7 @@
 # Exp 08: Confirmatory Fresh-Seed Replication of Objective Ordering (Live Results, 12-01-2026)
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/results.md>
-**Status:** COMPLETE — 9/9 fresh cells COMPLETED on Sherlock H100_SXM5 (array 54358695, finished 12-03 08:31 to 12-05 20:59 PT; sacct exit 0:0 for all). Collected 12-13-2026 23:18 PT by `collect_exp08.sh --light` (read-only, via sherlockctl; nothing resubmitted). Pooled analysis: `analysis/` (run 12-13-2026 by Grok Bot with the committed, pre-written `analyze_exp08.py`; no code change).
+**Status:** COMPLETE: 9/9 fresh cells COMPLETED on Sherlock H100_SXM5 (array 54358695, finished 12-03 08:31 to 12-05 20:59 PT; sacct exit 0:0 for all). Collected 12-13-2026 23:18 PT by `collect_exp08.sh --light` (read-only, via sherlockctl; nothing resubmitted). Pooled analysis: `analysis/` (run 12-13-2026 by Grok Bot with the committed, pre-written `analyze_exp08.py`; no code change).
 **Created:** 12-01-2026
 **As of:** 12-13-2026 23:40 PT
 

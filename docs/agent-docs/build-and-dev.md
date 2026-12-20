@@ -36,6 +36,21 @@ PYTHONPATH=.:../03_qwen_joint_reasoning_retention/expt_v1 python -m pytest -q p0
 
 The packing test needs the pinned GPT-NeoX tokenizer in `$HF_HOME` and is skipped otherwise.
 
+## Exp 08 to Exp 11 and the paper
+
+Run these from the repository root. All are CPU only and read committed cell evidence. Use `python3 -m pytest`, not `python3 -m unittest`: the Exp 08 tests are pytest functions.
+
+```bash
+(cd experiments/08_qwen_confirmatory_order_replication_start_01Dec2026 && python3 -m pytest -q test_exp08.py)
+python3 experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/verify_verdict.py
+python3 experiments/10_lr_matched_controls_snap_start_13Dec2026/analyze_exp10.py
+(cd paper && python3 verify_paper_numbers.py)   # aborts on an input-hash mismatch; output matches paper/verify_paper_numbers_output.txt
+(cd experiments/11_arxiv_sdr_release_readiness_start_20Dec2026 && python3 -m pytest -q test_audit_release.py && python3 audit_release.py)
+cmp -s AGENTS.md CLAUDE.md && echo AGENTS==CLAUDE
+```
+
+Rebuild the paper in a scratch copy with `pdflatex main.tex` twice (TeX Live; `main.bbl` is committed, so no `bibtex` run is needed). Rebuild the technical report with `python3 ~/agents-config/skills/mega-tech-report/scripts/build_mega_report.py --latex-dir latex`.
+
 ## What these checks do not cover
 
 Sherlock `sbatch` submission, the H100 or V100 calibration receipts, and the collected cell metrics are cluster evidence already recorded under each experiment. Re-running them is a new measured job and needs an explicit plan, a free experiment folder or the existing admitted array, and the cluster checkout described in `experiments/03_qwen_joint_reasoning_retention/expt_v1/jr1/sherlock/SUBMIT.md`.

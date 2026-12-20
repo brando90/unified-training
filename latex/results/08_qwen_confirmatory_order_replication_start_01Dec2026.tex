@@ -1,0 +1,47 @@
+%% title: Confirmatory Fresh-Seed Replication of Objective Ordering on Qwen2.5-1.5B (12-13-2026)
+%% result-date: 12-13-2026
+%% result-time: 23:26
+%% experiment: 08_qwen_confirmatory_order_replication_start_01Dec2026
+%% headline: 9/9 fresh H100 cells complete; H8-primary CONFIRMED at pooled n=6: stage\_sorted beats interleaved by +10.12 pp [+7.48, +12.76] GSM8K (6/6 seeds, exact sign-flip p=0.03125) and +8.37 pp MATH-500, at $-$3.30 pp ARC-Easy; joint prefix + RL tail is within $-$1.25 pp [$-$3.46, +0.96] of stage\_sorted on GSM8K but forgets more ARC-Easy.
+
+\subsection*{Bottom line}
+All $9/9$ fresh Sherlock \texttt{H100\_SXM5} cells (seeds \texttt{1104--1106}, array \texttt{54358695}) finished with Slurm exit \texttt{0:0}; none failed, none were interrupted, and nothing was resubmitted. Pooled with the nine sealed historical cells (seeds \texttt{1101--1103} from Exp 04 and Exp 07), every contrast has $n=6$ paired seeds, $\text{df}=5$ and a minimum exact sign-flip $p=0.03125$. The pre-registered confirmatory test H8-primary is \textbf{CONFIRMED}: \texttt{stage\_sorted} $-$ \texttt{interleaved} on GSM8K is \texttt{+10.12 pp} $[+7.48, +12.76]$ in $6/6$ seeds (exact sign-flip $p=0.03125$). The fresh seeds alone replicate it at \texttt{+9.91 pp} $[+0.92, +18.89]$ ($n=3$). The Exp 04 staging advantage is therefore confirmatory at $n=6$ rather than descriptive at $n=3$. ``RL last'' (joint prefix plus RL tail) keeps most of the GSM8K gain but costs more ARC-Easy than full staging.
+
+\subsection*{Results}
+Paired differences, pooled $n=6$, 95\% paired $t$ intervals. Only the GSM8K primary is confirmatory; the other columns are descriptive.
+
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Pooled contrast ($n=6$) & GSM8K & MATH-500 & MMLU & ARC-Easy \\ \midrule
+stage\_sorted $-$ interleaved & \textbf{+10.12} [+7.48, +12.76] & +8.37 [+5.50, +11.23] & $-$0.18 [$-$0.31, $-$0.05] & $-$3.30 [$-$5.11, $-$1.49] \\
+joint\_prefix\_rl\_tail $-$ stage\_sorted & $-$1.25 [$-$3.46, +0.96] & $-$2.70 [$-$6.24, +0.84] & $-$0.16 [$-$0.40, +0.08] & $-$4.31 [$-$6.96, $-$1.65] \\
+joint\_prefix\_rl\_tail $-$ interleaved & +8.87 [+6.84, +10.91] & +5.67 [+4.09, +7.24] & $-$0.34 [$-$0.56, $-$0.13] & $-$7.60 [$-$11.19, $-$4.01] \\
+\bottomrule
+\end{tabular}}
+
+\medskip
+\FitWidth{\begin{tabular}{@{}l r r@{}}
+\toprule
+Pooled arm mean ($n=6$) & GSM8K \% & ARC-Easy \% \\ \midrule
+Untouched base & 60.58 & 71.59 \\
+interleaved & 63.57 & 70.21 \\
+stage\_sorted & 73.69 & 66.91 \\
+joint\_prefix\_rl\_tail & 72.44 & 62.61 \\
+\bottomrule
+\end{tabular}}
+
+Secondary verdicts from the committed analyzer: S8\_1 \texttt{RL\_TAIL\_DOMINANT\_BUT\_WIDE}; S8\_2 ARC-Easy forgetting is confirmed for \texttt{stage\_sorted} and \texttt{joint\_prefix\_rl\_tail} versus base, and \texttt{interleaved} is a borderline loss; S8\_3 MATH-500 forgetting is confirmed for \texttt{interleaved} and \texttt{joint\_prefix\_rl\_tail}, and \texttt{stage\_sorted} shows a moderate loss.
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item One confirmatory test only (GSM8K, \texttt{stage\_sorted} versus \texttt{interleaved}); every other contrast here is descriptive and unadjusted.
+  \item One model (Qwen2.5-1.5B), one data mix, H100 only, short continual training. Nothing here speaks to from-scratch or emergence-scale training.
+  \item Exp 10 later reran \texttt{interleaved} at its own lower learning rate (1e-6, $n=3$, H200); the staging advantage shrinks to +7.51 pp [+3.90, +11.11] there (WEAKENED, not refuted). See the Exp 10 section.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Model \texttt{Qwen/Qwen2.5-1.5B} (revision \texttt{8faed761}); the same $1{,}279$ matched microbatches and cosine peak learning rate \texttt{5e-6} as Exp 04 and Exp 07; three conditions (\texttt{interleaved}, \texttt{stage\_sorted}, \texttt{joint\_prefix\_rl\_tail}) $\times$ three fresh seeds.
+  \item Array \texttt{54358695} submitted 12-01-2026 16:21 PT, cells finished 12-03 08:31 to 12-05 20:59 PT, collected read-only 12-13-2026 23:18 PT. Pooled analysis with the committed, pre-written \texttt{analyze\_exp08.py} (no code change). Input \texttt{collect/cell\_metrics.json} sha256 \texttt{5054c80a9b7b446a\ldots4924c0e38}; the same hash holds on the cluster and locally.
+  \item Record: \url{https://github.com/brando90/unified-training/blob/main/experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/results.md}.
+\end{itemize}
