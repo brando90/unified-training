@@ -96,4 +96,6 @@ The approximate 80%-power minimum detectable mean difference at n = 6 is 2.85 pp
 
 ## Amendments
 
-None. Any change after the freeze commit is listed here with its timestamp and reason.
+Any change after the freeze commit is listed here with its timestamp and reason.
+
+1. **12-21-2026 15:23 PST, operational only (no change to the design, decision rules, pinned hashes, analysis or stopping rule).** After the freeze the user set a model rule for all work on this task: only Sonnet 5.5, Opus 5.5 or Fable 5.2/5.1 may be used, nothing else. The quality-assurance pass that "Weekly usage gate" above attributes to Codex is therefore one pass by `claude-opus-5-5` at max effort (reported as "1 model, 1 stage"); no Codex, Gemini, Grok or Cursor model is used anywhere in Exp 12. The Fable meter is at 100%, so Fable is not used until it resets.
