@@ -1,0 +1,33 @@
+%% title: Release-Readiness Audit and Four-Seat QA for the arXiv and SDR Candidate (12-20-2026)
+%% result-date: 12-20-2026
+%% result-time: 15:40
+%% experiment: 11_arxiv_sdr_release_readiness_start_20Dec2026
+%% headline: CPU-only audit of the arXiv and SDR (Stanford Digital Repository) candidate: 0 credentials in 687 files, but 165 per-item dumps (46.7 MB) are tracked against repository policy and personal and cluster identifiers remain; four-seat mega QA of the pre-fix commit returned DO-NOT-MERGE from all four seats with no arithmetic error, every agent-fixable finding is fixed, and the author-only items (B5, licensing, scrub, title, tag) stay open.
+
+\subsection*{Bottom line}
+This is a CPU-only audit (0 GPU-h) of whether the repository can be posted to arXiv and deposited in the Stanford Digital Repository (SDR). Version 2 of the audit tool, run on commit \texttt{999aea7} (687 files, 84.9 MB; 664 text files, 22 binary files, one archive with 254 members; none skipped), found \textbf{0 credentials} across eleven credential shapes. It also found what blocks a clean public deposit: 165 per-item evaluation dumps (46.7 MB, 55\% of the repository, \texttt{AGENTS.md} says never to commit them), 118 files carrying the cluster account name (12 of the 14 hash-pinned recomputation inputs among them), 31 files with a personal Gmail address, a third-party user name, Sherlock node names, a scheduler listing, and four local Mac home paths. A four-seat mega QA (Gemini, Claude, Codex, Cursor with Grok) of the pre-fix commit \texttt{d552d17} returned DO-NOT-MERGE from all four seats. None found an arithmetic error: every headline number recomputed. The findings were paper wording that outran the evidence, provenance, a crashing analyzer branch, failing documented tests, stale status records and gaps in the first audit tool. All of these that an agent can fix were fixed in \texttt{999aea7}; one claimed blocker (an Exp 10 pre-registration edited after launch) was refuted with the git history.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l l l@{}}
+\toprule
+Seat & Requested model and effort & Verdict & Findings (blocker/major/minor) \\ \midrule
+Gemini via \texttt{agy} & gemini-4-carbon, high & DO-NOT-MERGE & 5/4/3 \\
+Claude Code & opus alias (claude-opus-5-5), max & DO-NOT-MERGE (retry) & 1/6/4 (run 1 rejected: report printed 3 times) \\
+Codex & gpt-6.3-astra, ultra & DO-NOT-MERGE & 7/10/6 \\
+Cursor agent & grok-4.7-xhigh & DO-NOT-MERGE & 1/7/10 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Models and efforts are what the runner requested; no provider confirms them. Fable was skipped (weekly meter at 92\%); Opus 5.5 filled the Claude seat. No second four-seat round was run on the fixes.
+  \item The audit finds identifiers only through its listed patterns and does not decode PDF or PNG streams; a miss is not proof of absence.
+  \item Author-only and still open: authors, affiliations and advisor sign-off (B5) with two red \texttt{\textbackslash todo} macros in the paper; the 165 dumps and 11 training logs (the schedule file used by four experiments is not in the repository, so the logs may be its only evidence); copyright holder, \texttt{NOTICE}, CC-BY-4.0 and benchmark terms; the identifier scrub for a curated derivative; the paper title (``Work-Matched'' is exact only for Exp 03 and Exp 10 Part A); the release tag. No tag exists.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Tool: \texttt{audit\_release.py} (standard library, 13 unit tests); reads a git revision from the object database or a directory; exit 0 clean, 1 credential shape, 2 incomplete scan. Per-item manifest: 165 of 165 \texttt{shasum -a 256 -c} OK.
+  \item Mega QA: one prompt, one pinned commit, four clean snapshots, text-only answers; reports saved with personal identifiers redacted under \texttt{mega\_qa/}.
+  \item Record: \url{https://github.com/brando90/unified-training/blob/main/experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md}.
+\end{itemize}

@@ -1,9 +1,9 @@
 # Exp 11 results: arXiv v1 and Stanford Digital Repository (SDR) release readiness
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md>
-**Date:** 12-20-2026 (Sunday). **As of:** 12-20-2026, local machine time (CST), audited commit `fe67949` (before this experiment's own commit).
-**Status:** COMPLETE as a CPU-only audit (0 GPU-h, no model calls, nothing published, nothing deleted). It checks the open items of Exp 09 section 5 (B1 to B6, S1 to S4) against the repository and records what only the author can decide.
-**Reproduce:** `python3 experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/audit_release.py --write` (standard library only, about 7 s), then `sha256sum -c ITEMS_SHA256SUMS.txt` from the repository root. Unit tests: `python3 -m pytest -q test_audit_release.py` in this folder (5 pass).
+**Date:** 12-20-2026 (Sunday, America/Los_Angeles). **Audited commit:** `999aea7` (full SHA in `audit_output.json`). The audit reads that commit from the git object database, so the working tree does not matter. The commit that adds this record and `audit_output.json` changes only Exp 11 files, `mega_qa/README.md`, and the technical-report sources and PDF under `latex/`.
+**Status:** COMPLETE as a CPU-only audit (0 GPU-h, no model calls, nothing published, nothing deleted). It checks the open items of Exp 09 section 5 (B1 to B6, S1 to S4) against the repository, records the four-seat mega QA, and lists what only the author can decide. Revised 12-20-2026 after that QA: the first version of the audit tool read the staged tree but labelled the parent commit, and missed several identifier shapes (section 3).
+**Reproduce:** `python3 experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/audit_release.py --rev 999aea7 --write` (standard library only, about 20 s; exit 0 complete and clean, 1 credential shape found, 2 incomplete scan). Without `--rev` it audits `HEAD`; `--tree` audits the files on disk and needs no git. Check the manifest from the repository root with `shasum -a 256 -c experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/ITEMS_SHA256SUMS.txt` (macOS) or `sha256sum -c` (Linux); 165 of 165 report OK. Unit tests: `python3 -m pytest -q test_audit_release.py` in this folder (13 pass).
 
 ## 1. Checklist status (Exp 09 section 5 items)
 
@@ -11,18 +11,18 @@
 |---|---|---|
 | B1 Collect and pool Exp 08 | DONE | Exp 08 `results.md`: 9/9 cells, pooled n=6, H8-primary CONFIRMED |
 | B2 Scope decision | DONE in the paper | `paper/main.tex`: Qwen2.5-1.5B continual study (Exps 03, 04, 07, 08, 10) |
-| B3 Write a real paper | DONE (v3.2) | `paper/main.tex`, 11 pages; rebuilt from source 12-20-2026 and its text equals the committed `paper/main.pdf` |
-| B4 Independent post-fix reviewer PASS | PASS by Gemini round 5 (0 blocker, 0 major); four-seat mega QA requested 12-20-2026 | `paper/qa/gemini_paper_qa_round5.md`; mega QA result in section 4 |
-| B5 Authors, affiliations, advisor sign-off, arXiv category | OPEN (author only) | `paper/main.tex` still holds a red `\todo{final author list, affiliations and advisor sign-off (B5)}` |
+| B3 Write a real paper | DONE (v3.3) | `paper/main.tex`, 11 pages; rebuilt from source 12-20-2026; both recomputation scripts reproduce their committed outputs byte for byte |
+| B4 Independent post-fix reviewer PASS | OPEN | Gemini round 5 passed v3.1 (`paper/qa/gemini_paper_qa_round5.md`). The four-seat mega QA of v3.2 returned DO-NOT-MERGE from all four seats (section 4). Every finding an agent can fix is fixed; the blockers that remain are the author items below |
+| B5 Authors, affiliations, advisor sign-off, arXiv category | OPEN (author only) | `paper/main.tex` holds two red `\todo` macros: the author block (B5) and "tag a release; scrub cluster paths before an SDR deposit" |
 | B6 No from-scratch or emergence-scale claims | Addressed in the paper limits; re-checked by mega QA | `paper/main.tex`, Exp 09 verdict table row "UNTESTED" |
 | S1 Package | OPEN | 0 release tags; no whole-tree `SHA256SUMS.txt` (only the per-item manifest here); pinned environment (torch, transformers versions) not stated in the root README |
-| S2 Licensing | PARTLY OPEN | `LICENSE` holds Apache-2.0 text (11,357 bytes), no named copyright holder line, no `NOTICE`; no CC-BY-4.0 declaration for paper and metrics; derived benchmark generations are tracked (section 2) |
+| S2 Licensing | PARTLY OPEN | `LICENSE` holds Apache-2.0 text (11,357 bytes), no named copyright holder line, no `NOTICE`; no CC-BY-4.0 declaration for the paper and metrics; no per-benchmark license review for the derived generations (section 2) |
 | S3 Metadata and linking | OPEN (author only) | Stanford depositor, collection, deposit agreement; abstract identical to arXiv |
-| S4 Scrub | AUDITED, decision needed | Section 3: 0 credentials; account, path and host identifiers remain |
+| S4 Scrub | AUDITED, decision needed | Section 3: 0 credentials; personal, third-party and cluster identifiers remain |
 
-## 2. What the repository contains (audited commit `fe67949`)
+## 2. What the repository contains (audited commit `999aea7`)
 
-661 tracked files, 84.6 MB.
+687 tracked files, 84.9 MB (664 text files, 22 PDF or PNG files scanned as raw bytes, 1 archive with 254 members); 0 files skipped.
 
 | Class | Files | MB |
 |---|---:|---:|
@@ -30,42 +30,67 @@
 | training logs (`log.jsonl`) | 11 | 26.0 |
 | figures and PDFs | 22 | 4.4 |
 | metrics (`summary.json`, `cell_metrics.json`, `cell_summaries_final.json`) | 69 | 3.5 |
-| other | 78 | 1.9 |
-| code | 130 | 1.0 |
-| docs (`.md`, `.tex`, `.bib`, `.bbl`) | 133 | 1.0 |
+| other | 83 | 1.8 |
+| docs (`.md`, `.tex`, `.bib`, `.bbl`, `.txt`) | 149 | 1.2 |
+| code | 134 | 1.0 |
+| archive (`p05_results.tgz`) | 1 | 0.2 |
 | configs | 20 | 0.1 |
 | receipts | 33 | 0.1 |
 
-**Finding 1: per-item dumps are tracked against the repository's own policy.** `AGENTS.md` says never commit raw per-item dumps, yet 165 `items_*.jsonl` files (46.7 MB, 55% of the repository by size) are on `main`. Each record holds the model's generated text for a benchmark test item (for example `gsm8k:test:2`), which Exp 09 item S2 says to exclude from a deposit unless the benchmark terms allow it. No `verify_*` or `analyze_*` script reads them: every recomputation in the paper uses the metrics files. Their history stays in Git regardless, because the repository is public. A hash manifest of all 165 is in `ITEMS_SHA256SUMS.txt` (`sha256sum -c` reports OK for 165 of 165), so removing them later loses no integrity information.
+**Finding 1: per-item dumps are tracked against the repository's own policy.** `AGENTS.md` says never commit raw per-item dumps, yet 165 `items_*.jsonl` files (46.7 MB, 55% of the repository by size) are on `main`, all from Exp 10, holding 110,902 records. Generated model text is present in 77 of the files (34,089 records: GSM8K, MATH-500 and long-context GSM8K generations); gold answers or labels are present in 143 files (88,385 records), and the preference and WikiText files hold log-probabilities and token counts only. Item identifiers such as `gsm8k:test:2` point at benchmark test items. Exp 09 item S2 says to exclude generations from a deposit unless the benchmark terms allow it, and no per-benchmark license review exists. No `verify_*` or `analyze_*` script reads the dumps: every recomputation in the paper uses the metrics files. Their history stays in Git regardless, because the repository is public. `ITEMS_SHA256SUMS.txt` lists all 165 (`shasum -a 256 -c` reports OK for 165 of 165), so removing them later loses no integrity information.
 
-## 3. Secret and identifier scan (S4)
+**Finding 2: the 11 training logs may be the only evidence of one schedule.** The schedule file used by Exps 04, 07, 08 and Exp 10 Part B (`schedule_jr1_9001.jsonl`) is not in the repository; only its hash is (in the Exp 10 `PREREG.md`). Archive the logs before deleting them from `main`.
 
-**Credentials: 0 hits** across eight credential shapes (Hugging Face, OpenAI-style, GitHub, AWS, Google, Slack, private-key blocks, bearer tokens). Only file names are ever reported, never matches.
+## 3. Secret and identifier scan (S4), audit tool v2
+
+**Credentials: 0 hits** across eleven credential shapes (Hugging Face, OpenAI-style, GitHub including refresh tokens, AWS access and temporary keys, Google, Slack token and webhook, private-key blocks, bearer tokens, JSON web tokens, quoted key, secret or password assignments). Only pattern names and file paths are ever reported, never matches.
+
+The first version of the tool reported 661 files under the label `fe67949`, although its JSON (generated on the staged tree) counted 670. It matched identifiers case-sensitively, only in files with a known text suffix, and only `@stanford.edu` addresses. Version 2 reads text by content, scans archive members, file names and binary files, matches case-insensitively, and records the resolved commit. Counts below are therefore not comparable with the first version: the patterns are wider, and the tree grew from 670 to 687 files (thirteen saved reports in `mega_qa/` and four Exp 10 files).
 
 | Identifier | Files | Of which hash-pinned inputs | Main classes |
 |---|---:|---:|---|
-| cluster account name `brando9` | 116 | 12 | metrics 67, code 27, docs 18, other 4 |
-| `/lfs/` path | 75 | 11 | metrics 66, code 6, docs 3 |
-| `/scratch/users/` path | 41 | 1 | code 19, docs 17, other 4, metrics 1 |
-| cluster hostnames (`skampere`, `mercury`, `ampere`) | 88 | 11 | metrics 66, other 11, docs 9, code 2 |
-| `sherlock` (public cluster name, informational) | 53 | 0 | code 28, docs 24, other 1 |
-| gmail address | 31 | 0 | code 19, docs 12 |
-| `/dfs/` path | 2 | 0 | code 2 |
+| cluster account name | 118 | 12 | metrics 67, code 27, docs 19, other 4, archive 1 |
+| `/lfs/` path | 81 | 11 | metrics 66, docs 9, code 6 |
+| `/scratch/users/` path | 48 | 1 | docs 23, code 19, other 4, metrics 1, archive 1 |
+| `/home/users/` path | 9 | 0 | code 5, docs 4 |
+| `/dfs/` path | 7 | 0 | docs 5, code 2 |
+| SNAP hostnames (`skampere`, `mercury`, `ampere`) | 94 | 11 | metrics 66, docs 15, other 11, code 2 |
+| Sherlock node names (`sh04-...`) | 11 | 1 | other 7, docs 2, metrics 1, archive 1 |
+| Sherlock cluster name (public, informational) | 110 | 0 | docs 64, code 38, other 4, config 3, archive 1 |
+| personal Gmail address | 31 | 0 | code 19, docs 12 |
+| Stanford address, any subdomain | 2 | 0 | docs 2 (one is the paper's author block) |
 | local Mac home path | 4 | 0 | docs 4 |
-| stanford.edu address | 1 | 0 | docs 1 |
+| another user's name before "job" or "process" | 2 | 0 | docs 1; code 1 (the audit's own synthetic test fixture) |
+| scheduler listing header | 2 | 0 | docs 1; code 1 (test fixture) |
+| agent session id | 7 | 0 | docs 5, code 1, other 1; two file names |
+| link-shared Google Docs link | 3 | 0 | docs 3 |
 
-There are 14 hash-pinned inputs: one `cell_summaries_final.json` (Exp 03/04), two `cell_metrics.json` (Exp 07, Exp 08) and the 11 Exp 10 `full_100/summary.json` files; 12 of the 14 carry identifiers. Rewriting a pinned file changes its sha256 and breaks the verification scripts that the paper cites as its recomputation chain. The identifiers are already public in the GitHub history of this public repository.
+The archive `p05_results.tgz` carries the cluster account name in all 254 members, a scratch path in 190, the Sherlock name in 30 and node names in 29. There are 14 hash-pinned inputs: one `cell_summaries_final.json` (Exp 03/04), two `cell_metrics.json` (Exp 07, Exp 08) and the 11 Exp 10 `full_100/summary.json` files; 12 of the 14 carry the cluster account name. Rewriting a pinned file changes its sha256 and breaks the verification scripts that the paper cites as its recomputation chain. Limits of the scan: PDF and PNG streams are not decoded, other people's names are found only through the listed idioms, and a pattern miss is not proof of absence (`audit_output.json` lists the limits).
 
-## 4. Mega QA
+## 4. Four-seat mega QA of the release candidate (commit `d552d17`, 12-20-2026)
 
-Four-seat mega QA (Gemini, Claude, Codex, Cursor or Grok) was requested on 12-20-2026. Its pinned commit, seat models and verdicts are recorded in `mega_qa/` once the run finishes. Until then B4 stands on Gemini round 5.
+One prompt, one pinned commit, four separate clean snapshots, text-only answers. Models and efforts are what the runner requested; no provider confirms them. Fable was skipped because the weekly Fable meter was at 92%, above the 80% ceiling; Opus 5.5 filled the Claude seat.
+
+| Seat | Requested model and effort | Verdict | Findings (own labels: blocker / major / minor) |
+|---|---|---|---|
+| Gemini via `agy` | gemini-4-carbon, high | DO-NOT-MERGE | 5 / 4 / 3 |
+| Claude Code | opus alias (claude-opus-5-5), max | DO-NOT-MERGE (retry) | run 1: report printed three times, rejected by the format check, 1 / 7 / 12; retry with subagents disabled: 1 / 6 / 4 |
+| Codex | gpt-6.3-astra, ultra | DO-NOT-MERGE | 7 / 10 / 6 |
+| Cursor agent | grok-4.7-xhigh | DO-NOT-MERGE | 1 / 7 / 10 |
+
+1. **No arithmetic finding.** All four seats recomputed the headline numbers (Exp 08 pooled +10.12 [+7.48, +12.76]; Exp 03 J-R1 minus sequential +2.91 and minus replay -2.14; Exp 10 +3.71 and +7.51) and found none wrong; none found a credential.
+2. **What the findings were about:** paper wording that outran the evidence (Exp 10 "survives" under a failed hardware-drift check, "embedding-based" overlap audit, "identical multiset" of updates, pooled p value including seeds already seen), provenance claims, a crashing analyzer branch, documented tests that failed, stale status records, and gaps in the first audit tool.
+3. **One claimed blocker was refuted.** Two seats suggested that the Exp 10 pre-registration was edited after the first cell started. The file has one commit (22:40 PT) that precedes the first cell (22:46 PT) and that every cell recorded; its "23:00 PT" label is nominal. The Exp 10 `results.md` errata say so and `PREREG.md` is untouched.
+4. **Fixes landed in `999aea7`; no second four-seat round was run.** They were checked by the deterministic checks: both paper verifiers reproduce their committed outputs, 9 Exp 08 tests, 8 Exp 10 tests, 13 Exp 11 tests and the `jr1` data tests (with the optional `pyahocorasick` installed) pass, `AGENTS.md` and `CLAUDE.md` are byte-identical, the paper builds with no warnings. A re-review of the fixes would be a new opt-in.
+5. **Records.** [`mega_qa/README.md`](mega_qa/README.md) holds the seat table, the finding-by-finding disposition and the file index; the reviewer reports are saved there with personal identifiers redacted (the unredacted originals are kept privately, their hashes are in `mega_qa/ORIGINALS_SHA256.txt`).
 
 ## 5. Decisions only the author can make (recommendation first)
 
-1. **B5.** Final author list, affiliations, advisor sign-off, arXiv category (Exp 09 suggests `cs.LG` with `cs.CL` cross-list). The paper cannot be submitted with the red `\todo`.
-2. **Per-item dumps.** Recommended: archive the 165 files as one tarball outside Git (the manifest keeps integrity checkable), then `git rm` them in one commit so `main` follows `AGENTS.md`. Alternative: keep them and exclude them from the SDR package only.
-3. **S4 policy.** Recommended: deposit the tagged commit as is and exclude per-item dumps and training logs from the SDR package; the identifiers are a cluster account name and paths already public in Git, and rewriting would break 12 of the 14 hash-pinned inputs. Alternative: a scripted scrub of a derivative copy plus a regenerated pin table.
-4. **S2.** Add a named copyright holder line or `NOTICE`; declare CC-BY-4.0 for the paper and metrics.
-5. **Release tag.** Create one (for example `v1.0-arxiv`) only after items 1 and 2 and the mega QA fixes are on `main`. No tag exists, and none was created or deleted here.
+1. **B5 and the red `\todo` macros.** Final author list, affiliations, advisor sign-off, arXiv category (Exp 09 suggests `cs.LG` with `cs.CL` cross-list). The paper cannot be submitted with the two red `\todo` macros.
+2. **Per-item dumps and training logs.** Recommended: archive the 165 dumps and the 11 logs as one tarball outside Git (the manifest keeps integrity checkable), then `git rm` them in one commit so `main` follows `AGENTS.md`. Alternative: keep them in Git and exclude them from the SDR package only.
+3. **S4 policy.** Revised recommendation: do not deposit the tagged commit as is. Build the SDR package from the tagged commit as a curated derivative: exclude the dumps (and logs), scrub the personal and third-party identifiers (personal Gmail addresses in `AGENTS.md`, `CLAUDE.md` and the Exp 03 protocol, local Mac home paths, the third-party user name in Exp 10 `RUNS.md`, the scheduler listing, the cluster login in the Exp 08 plan, the link-shared Google Docs links) and decide separately about cluster paths: 12 of the 14 hash-pinned inputs carry the cluster account name, so either keep them (they are already public in Git history) or regenerate the pin table in one scripted commit.
+4. **S2.** Add a named copyright holder line or `NOTICE`; declare CC-BY-4.0 for the paper and metrics; review the terms of every benchmark whose test items or generations are redistributed (GSM8K, MATH-500 with its Hendrycks MATH MIT notice, MMLU, ARC, UltraFeedback, WikiText).
+5. **Paper title.** "Work-Matched" is exact for Exp 03 and Exp 10 Part A only; the staging-versus-interleaving evidence (Exps 04, 07, 08, 10 Part B) is microbatch-matched, and Aioli ties staged replay on GSM8K. A more careful title would say "Matched-Budget" and soften "Still Wins". The abstract and README already carry the qualification; the title is the author's call.
+6. **Release tag.** Create one (for example `v1.0-arxiv`) only after items 1 to 4 are on `main`. No tag exists, and none was created or deleted here.
 
-**TLDR-end:** [unified-training Exp 11: release-readiness audit COMPLETE (CPU only). 0 credentials in 661 files; B1 to B3 done, B5 and S3 need the author; 165 per-item dumps (46.7 MB) are tracked against `AGENTS.md` policy and are unused by every verification script; identifier scrub would break 12 of 14 hash-pinned inputs, so deposit the tagged commit as is.]
+**TLDR-end:** [unified-training Exp 11: release-readiness audit COMPLETE (CPU only), re-run on commit 999aea7 with a wider tool (13 tests, exit code 2 on incomplete scans). 0 credentials in 687 files; mega QA of d552d17: 4 of 4 seats DO-NOT-MERGE, no arithmetic error, all agent-fixable findings fixed; still open and author-only: B5 and two `\todo` macros, 165 per-item dumps (46.7 MB) and 11 logs, license holder and benchmark terms, identifier scrub for a curated derivative, title wording, release tag.]

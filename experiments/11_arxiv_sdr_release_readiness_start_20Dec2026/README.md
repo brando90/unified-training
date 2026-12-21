@@ -6,16 +6,18 @@
 **Question.** Which items of Exp 09 section 5 (B1 to B6 for arXiv, S1 to S4 for SDR) are still open, and what in the repository blocks a public deposit?
 
 **Files.**
-- [`audit_release.py`](audit_release.py): read-only, standard-library audit (file inventory by class, credential scan, identifier scan split by hash-pinned inputs, per-item dump check, LICENSE and paper TODO check, release tags). It never prints a matched secret.
-- [`test_audit_release.py`](test_audit_release.py): five deterministic unit tests on synthetic inputs.
-- [`audit_output.json`](audit_output.json): the audit result for the audited commit named inside it.
-- [`ITEMS_SHA256SUMS.txt`](ITEMS_SHA256SUMS.txt): `sha256sum` manifest of the 165 tracked per-item evaluation dumps.
+- [`audit_release.py`](audit_release.py): read-only, standard-library audit of a git revision (read from the object database, so uncommitted files never count) or of a directory (for an exported SDR package). It inventories files by class, scans text by content, archive members, file names and binary files for credential shapes and for personal, third-party and cluster identifiers, splits identifier hits by hash-pinned inputs, checks the per-item dumps, `LICENSE`, open paper `\todo` macros and release tags, and lists every file it could not scan. It never prints a matched secret. Exit status: 0 complete and clean, 1 a credential shape matched, 2 incomplete scan.
+- [`test_audit_release.py`](test_audit_release.py): thirteen deterministic unit tests on synthetic inputs; fixtures that look like credentials or identifiers are assembled at run time.
+- [`audit_output.json`](audit_output.json): the audit result for the audited commit named inside it (`audited_commit`, full SHA).
+- [`ITEMS_SHA256SUMS.txt`](ITEMS_SHA256SUMS.txt): manifest of the 165 tracked per-item evaluation dumps; each line is `<sha256>  <repository-root-relative path>`.
+- [`mega_qa/`](mega_qa/README.md): the four-seat mega QA of the release candidate, with the reviewer reports (personal identifiers redacted).
 
 **Run.**
 
 ```bash
 cd experiments/11_arxiv_sdr_release_readiness_start_20Dec2026
 python3 -m pytest -q test_audit_release.py
-python3 audit_release.py --write
-(cd ../.. && sha256sum -c experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/ITEMS_SHA256SUMS.txt | tail -1)
+python3 audit_release.py --rev HEAD            # add --write to refresh audit_output.json and ITEMS_SHA256SUMS.txt
+python3 audit_release.py --repo /path/to/unpacked/package --tree   # audit an exported package without git
+(cd ../.. && shasum -a 256 -c experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/ITEMS_SHA256SUMS.txt | tail -1)   # Linux: sha256sum -c
 ```
