@@ -1,46 +1,38 @@
 {
-  "audited_commit": "999aea71830590430eea3548ea5cfb0f2ea2888f",
-  "audited_commit_date": "2026-12-20T18:44:26-06:00",
+  "audited_commit": "9b9821cba3bf3e1ce652c13a54026f5065c8e97f",
+  "audited_commit_date": "2026-12-20T21:03:59-06:00",
   "classes": {
     "archive": {
       "bytes": 153035,
       "files": 1
     },
     "code": {
-      "bytes": 1001337,
-      "files": 134
+      "bytes": 1017022,
+      "files": 135
     },
     "config": {
       "bytes": 58534,
       "files": 20
     },
     "docs": {
-      "bytes": 1225671,
-      "files": 149
+      "bytes": 1317892,
+      "files": 158
     },
     "figure_or_pdf": {
-      "bytes": 4436066,
+      "bytes": 4456412,
       "files": 22
-    },
-    "item_dump": {
-      "bytes": 46650152,
-      "files": 165
     },
     "metrics": {
       "bytes": 3521442,
       "files": 69
     },
     "other": {
-      "bytes": 1776821,
-      "files": 83
+      "bytes": 1793974,
+      "files": 86
     },
     "receipt": {
       "bytes": 71373,
       "files": 33
-    },
-    "train_log": {
-      "bytes": 26035343,
-      "files": 11
     }
   },
   "identifier_files_outside_pinned_and_collected": {
@@ -98,7 +90,6 @@
       "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/run_chain.sh",
       "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/run_chain_anygpu.sh",
       "experiments/10_lr_matched_controls_snap_start_13Dec2026/snap/setup_snap.sh",
-      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md",
       "paper/main.tex",
       "paper/qa/gemini_paper_qa_round1.md",
       "paper/qa/gemini_paper_qa_round2.md",
@@ -162,7 +153,8 @@
       "experiments/05_pythia_scratch_joint_learning/cluster/farmshare_l40s/prep.sbatch",
       "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/mega_qa/run1_agy.md",
       "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/mega_qa/run1_claude_printed_three_times.md",
-      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/mega_qa/run1_codex.md"
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/mega_qa/run1_codex.md",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md"
     ],
     "lfs_path": [
       "experiments/00_program/publish_results.py",
@@ -340,6 +332,7 @@
       "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/audit_output.json",
       "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/audit_release.py",
       "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/mega_qa/TRIAGE.md",
+      "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/mega_qa/light_qa_round2_opus55.md",
       "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/mega_qa/retry_claude.md",
       "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/mega_qa/run1_agy.md",
       "experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/mega_qa/run1_claude_printed_three_times.md",
@@ -353,6 +346,7 @@
       "latex/results/06_vision_scratch_joint_vs_posttrain.tex",
       "latex/results/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026.tex",
       "latex/results/08_qwen_confirmatory_order_replication_start_01Dec2026.tex",
+      "latex/results/11_arxiv_sdr_release_readiness_start_20Dec2026.tex",
       "paper/qa/gemini_paper_qa_round1.md",
       "paper/qa/gemini_paper_qa_round2.md"
     ],
@@ -402,11 +396,11 @@
       "by_class": {
         "archive": 1,
         "code": 27,
-        "docs": 19,
+        "docs": 18,
         "metrics": 67,
         "other": 4
       },
-      "files": 118,
+      "files": 117,
       "pinned_input_files": 12
     },
     "dfs_path": {
@@ -435,9 +429,9 @@
     "home_users_path": {
       "by_class": {
         "code": 5,
-        "docs": 4
+        "docs": 5
       },
-      "files": 9,
+      "files": 10,
       "pinned_input_files": 0
     },
     "lfs_path": {
@@ -488,10 +482,10 @@
         "archive": 1,
         "code": 38,
         "config": 3,
-        "docs": 64,
+        "docs": 66,
         "other": 4
       },
-      "files": 110,
+      "files": 112,
       "pinned_input_files": 0
     },
     "sherlock_node_name": {
@@ -547,29 +541,31 @@
     ]
   },
   "item_dumps": {
-    "bytes": 46650152,
-    "files": 165,
+    "bytes": 0,
+    "files": 0,
     "read_by_verify_or_analyze_scripts": [],
-    "records": 110902,
+    "records": 0,
     "with_generated_text": {
-      "files": 77,
-      "records": 34089
+      "files": 0,
+      "records": 0
     },
     "with_gold": {
-      "files": 143,
-      "records": 88385
+      "files": 0,
+      "records": 0
     }
   },
   "license": {
     "apache_2_0_text": true,
     "bytes": 11357,
+    "cc_by_4_0_declared": true,
     "named_copyright_holder_line": false,
-    "notice_file_present": false,
+    "notice_copyright_line": true,
+    "notice_file_present": true,
     "present": true,
     "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
   "paper": {
-    "date_line": "\\date{Draft v3.3, December 20, 2026}",
+    "date_line": "\\date{Draft v3.4, December 20, 2026}",
     "open_todo_macros": 2,
     "present": true
   },
@@ -611,15 +607,15 @@
       "Names, affiliations and the content of images are not checked; a pattern miss is not proof of absence."
     ],
     "skipped": [],
-    "text_files": 664
+    "text_files": 501
   },
   "secret_hit_total": 0,
   "secret_hits": {},
   "source": {
     "kind": "git-rev",
-    "rev": "999aea71830590430eea3548ea5cfb0f2ea2888f"
+    "rev": "9b9821cba3bf3e1ce652c13a54026f5065c8e97f"
   },
-  "tracked_bytes": 84929774,
-  "tracked_files": 687,
+  "tracked_bytes": 12389684,
+  "tracked_files": 524,
   "worktree_dirty": false
 }
