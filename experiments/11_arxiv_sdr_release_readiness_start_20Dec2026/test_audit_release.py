@@ -120,6 +120,7 @@ def test_audit_on_a_throwaway_repo_counts_items_and_blocks_on_secrets():
         assert r["identifiers"]["scratch_users_path"]["files"] == 1
         assert r["paper"]["open_todo_macros"] == 2
         assert r["license"]["apache_2_0_text"] and not r["license"]["named_copyright_holder_line"]
+        assert not r["license"]["notice_file_present"] and not r["license"]["notice_copyright_line"] and not r["license"]["cc_by_4_0_declared"]
         assert r["scan"]["complete"] and "hf_" + "b" * 34 not in json.dumps(r)
 
 
@@ -222,3 +223,28 @@ def test_exit_status_distinguishes_clean_secret_and_incomplete(capsys):
         commit_all(d, "t2")
         assert ar.main(["--repo", d]) == 1
         assert "hf_" + "d" * 34 not in capsys.readouterr().out
+
+
+def test_notice_file_is_read_for_holder_and_cc_by_declaration():
+    with tempfile.TemporaryDirectory() as d:
+        repo = Path(d)
+        make_repo(d)
+        (repo / "LICENSE").write_text("Apache License\nVersion 2.0\nCopyright [yyyy] [name of copyright owner]\n")
+        (repo / "NOTICE").write_text("proj\nCopyright 2026 Jane Doe\nPaper text under CC BY 4.0.\n")
+        commit_all(d)
+        lic = ar.audit(repo)["license"]
+        assert lic["notice_file_present"] and lic["notice_copyright_line"] and lic["cc_by_4_0_declared"]
+        assert not lic["named_copyright_holder_line"]
+
+
+def test_write_keeps_the_archived_items_manifest_when_a_revision_has_no_item_dumps(tmp_path, monkeypatch):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    make_repo(str(repo))
+    (repo / "a.txt").write_text("x\n")
+    commit_all(str(repo))
+    monkeypatch.setattr(ar, "HERE", tmp_path)
+    (tmp_path / "ITEMS_SHA256SUMS.txt").write_text("keepme\n")
+    assert ar.main(["--repo", str(repo), "--write"]) == 0
+    assert (tmp_path / "ITEMS_SHA256SUMS.txt").read_text() == "keepme\n"
+    assert (tmp_path / "audit_output.json").exists()

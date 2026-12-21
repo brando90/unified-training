@@ -264,7 +264,7 @@ def _audit(src) -> dict:
         except OSError as exc:
             skipped.append({"path": rel, "reason": f"unreadable: {exc}"})
             continue
-        if rel in ("LICENSE", "paper/main.tex"):
+        if rel in ("LICENSE", "NOTICE", "paper/main.tex"):
             contents[rel] = data.decode("utf-8", "replace")
         if cls == "item_dump":
             items.append((rel, size, sha256_bytes(data)))
@@ -315,6 +315,7 @@ def _audit(src) -> dict:
         if cls == "code" and ("verify" in base or base.startswith("analyze")) and not binary and "items_" in decode(data, False):
             verifier_mentions.append(rel)
     lic = contents.get("LICENSE", "")
+    notice = contents.get("NOTICE", "")
     paper_text = contents.get("paper/main.tex", "")
     extra = src.extra()
     return {
@@ -344,7 +345,9 @@ def _audit(src) -> dict:
                     "sha256": hashlib.sha256(lic.encode()).hexdigest() if lic else None,
                     "apache_2_0_text": "Apache License" in lic and "Version 2.0" in lic,
                     "named_copyright_holder_line": bool(re.search(r"Copyright\s+(?:\(c\)\s+)?(?:19|20)\d\d", lic)),
-                    "notice_file_present": any(p == "NOTICE" for p, _ in src.entries)},
+                    "notice_file_present": any(p == "NOTICE" for p, _ in src.entries),
+                    "notice_copyright_line": bool(re.search(r"Copyright\s+(?:\(c\)\s+)?(?:19|20)\d\d\s+\S", notice)),
+                    "cc_by_4_0_declared": bool(re.search(r"CC[ -]BY[ -]4\.0|Creative Commons Attribution 4\.0", notice))},
         "paper": {"present": "paper/main.tex" in contents, "open_todo_macros": len(re.findall(r"\\todo\{", paper_text)),
                   "date_line": (re.search(r"\\date\{[^}]*\}", paper_text) or [""])[0]},
         "release_tags": extra["release_tags"],
@@ -357,7 +360,7 @@ def main(argv=None) -> int:
     ap.add_argument("--repo", default=str(HERE.parents[1]))
     ap.add_argument("--rev", default="HEAD", help="git revision to audit (default HEAD); the resolved SHA is recorded")
     ap.add_argument("--tree", action="store_true", help="audit the files on disk instead of a git revision (automatic without .git)")
-    ap.add_argument("--write", action="store_true", help="write audit_output.json and ITEMS_SHA256SUMS.txt next to this script")
+    ap.add_argument("--write", action="store_true", help="write audit_output.json (and ITEMS_SHA256SUMS.txt when the revision still holds item dumps) next to this script")
     args = ap.parse_args(argv)
     result = audit(Path(args.repo).resolve(), rev=args.rev, tree=args.tree)
     manifest = result.pop("_items_manifest")
@@ -365,7 +368,10 @@ def main(argv=None) -> int:
     print(summary)
     if args.write:
         (HERE / "audit_output.json").write_text(summary + "\n")
-        (HERE / "ITEMS_SHA256SUMS.txt").write_text("".join(f"{sha}  {rel}\n" for rel, _, sha in manifest))
+        if manifest:
+            (HERE / "ITEMS_SHA256SUMS.txt").write_text("".join(f"{sha}  {rel}\n" for rel, _, sha in manifest))
+        else:
+            print("note: no item dumps in this revision; the existing ITEMS_SHA256SUMS.txt (archived items) is left unchanged", file=sys.stderr)
     if result["secret_hit_total"]:
         return 1
     return 0 if result["scan"]["complete"] else 2
