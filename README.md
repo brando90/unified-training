@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/README.md>
 
-**Last updated:** 12-20-2026. **Experiments 00–10 are complete** (see [`experiments/README.md`](experiments/README.md) and the chronological [`latex/mega_tech_report.pdf`](latex/mega_tech_report.pdf)). The pre-registered negative-result paper is in [`paper/`](paper/main.pdf) (v3.2, 11 pages, Gemini quality-assurance round 5 PASS; author list and advisor sign-off are still open). [Exp 11](experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md) audits arXiv and Stanford Digital Repository (SDR) release readiness.
+**Last updated:** 12-20-2026. **Experiments 00–10 are complete** (see [`experiments/README.md`](experiments/README.md) and the chronological [`latex/mega_tech_report.pdf`](latex/mega_tech_report.pdf)). The pre-registered negative-result paper is in [`paper/`](paper/main.pdf) (v3.4, 13 pages; Gemini quality-assurance round 5 passed v3.1, a four-seat QA of v3.2 returned 4/4 DO-NOT-MERGE with its fixes in v3.3, and an Opus 5.5 max light QA of v3.3 called the old title a blocker, with its other findings fixed in v3.4; author list and advisor sign-off are open on purpose because no submission is planned). [Exp 11](experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md) audits arXiv and Stanford Digital Repository (SDR) release readiness.
 
 ## Key verified findings so far
 
@@ -22,7 +22,7 @@
 - [Critical hypothesis audit (11-29-2026)](docs/HYPOTHESIS_AUDIT_11-29-2026.md)
 - [Agent guide (`AGENTS.md` / `CLAUDE.md`)](AGENTS.md) and [Agent docs index](docs/agent-docs/INDEX.md)
 - [Mega technical report (`latex/mega_tech_report.pdf`)](latex/mega_tech_report.pdf)
-- [Paper draft v3.3 (`paper/main.pdf`)](paper/main.pdf): source `paper/main.tex`; recompute its numbers with `python3 paper/verify_paper_numbers.py`; review trail in [`paper/qa/`](paper/qa/)
+- [Paper draft v3.4 (`paper/main.pdf`)](paper/main.pdf): source `paper/main.tex`; recompute its numbers with `python3 paper/verify_paper_numbers.py`; review trail in [`paper/qa/`](paper/qa/)
 - Results: [Exp 07](experiments/07_qwen_stage_sorted_mechanism_and_replay_tail_start_29Nov2026/results.md), [Exp 08](experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/results.md), [Exp 09](experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/results.md), [Exp 10](experiments/10_lr_matched_controls_snap_start_13Dec2026/results.md), [Exp 11](experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md)
 - [Frozen research and execution plan](experiments/00_program/PLAN.md) and [Pilot final report](experiments/00_program/FINAL_REPORT.md)
 - [Exp 03 final results](experiments/03_qwen_joint_reasoning_retention/results.md) and [Exp 04 final results](experiments/04_qwen_matched_exposure_schedules/results.md)
@@ -31,4 +31,4 @@
 
 ## License
 
-Code: Apache License 2.0 (see [`LICENSE`](LICENSE)). Paper text, figures and per-cell metrics: CC BY 4.0. The copyright holder and the licensing split are stated in [`NOTICE`](NOTICE); the terms of the datasets and models used are in [`docs/data-terms.md`](docs/data-terms.md).
+Code: Apache License 2.0 (see [`LICENSE`](LICENSE)). Paper text, figures, per-cell metrics and other non-code files: CC BY 4.0. The copyright holder and the licensing split are stated in [`NOTICE`](NOTICE); the terms of the datasets and models used are in [`docs/data-terms.md`](docs/data-terms.md).

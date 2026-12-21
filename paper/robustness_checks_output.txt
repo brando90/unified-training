@@ -1,14 +1,105 @@
 == Exp 08 pooled n=6, stage_sorted - interleaved ==
-  gsm8k: n=6 mean +10.12 [+7.48, +12.76] p=0.03125; SD of paired diffs 2.51; leave-one-seed-out mean in [+9.66, +10.99] (sign kept in 6/6); 80%-power MDE 3.61 pp; 90% CI [+8.05, +12.19] so |diff| <= 12.19 pp at 5% (TOST)
-  math500: n=6 mean +8.37 [+5.50, +11.23] p=0.03125; SD of paired diffs 2.73; leave-one-seed-out mean in [+7.36, +8.88] (sign kept in 6/6); 80%-power MDE 3.92 pp; 90% CI [+6.12, +10.61] so |diff| <= 10.61 pp at 5% (TOST)
-  mmlu: n=6 mean -0.18 [-0.31, -0.05] p=0.03125; SD of paired diffs 0.12; leave-one-seed-out mean in [-0.20, -0.15] (sign kept in 6/6); 80%-power MDE 0.18 pp; 90% CI [-0.28, -0.08] so |diff| <= 0.28 pp at 5% (TOST)
-  arc_easy: n=6 mean -3.30 [-5.11, -1.49] p=0.03125; SD of paired diffs 1.72; leave-one-seed-out mean in [-3.56, -2.76] (sign kept in 6/6); 80%-power MDE 2.47 pp; 90% CI [-4.71, -1.88] so |diff| <= 4.71 pp at 5% (TOST)
+  gsm8k: n=6 mean +10.12 [+7.48, +12.76] p=0.03125; SD of paired diffs 2.51; leave-one-seed-out mean in [+9.66, +10.99] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound +6.48, highest upper bound +13.76; exclude zero in 6/6 subsets
+      80%-power MDE of the t-test 3.61 pp (95% range from the SD estimate alone 2.25 to 8.85); MDE of the sign-flip gate 4.51 pp; 90% CI [+8.05, +12.19] so |diff| <= 12.19 pp at 5% (TOST)
+      Bonferroni over the two confirmatory contrasts (alpha 0.025 each): 97.5% t-interval [+6.87, +13.37]; paired t = 9.86, p = 0.0002
+  math500: n=6 mean +8.37 [+5.50, +11.23] p=0.03125; SD of paired diffs 2.73; leave-one-seed-out mean in [+7.36, +8.88] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound +4.43, highest upper bound +12.32; exclude zero in 6/6 subsets
+      80%-power MDE of the t-test 3.92 pp (95% range from the SD estimate alone 2.45 to 9.61); MDE of the sign-flip gate 4.90 pp; 90% CI [+6.12, +10.61] so |diff| <= 10.61 pp at 5% (TOST)
+  mmlu: n=6 mean -0.18 [-0.31, -0.05] p=0.03125; SD of paired diffs 0.12; leave-one-seed-out mean in [-0.20, -0.15] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound -0.36, highest upper bound -0.01; exclude zero in 6/6 subsets
+      80%-power MDE of the t-test 0.18 pp (95% range from the SD estimate alone 0.11 to 0.43); MDE of the sign-flip gate 0.22 pp; 90% CI [-0.28, -0.08] so |diff| <= 0.28 pp at 5% (TOST)
+  arc_easy: n=6 mean -3.30 [-5.11, -1.49] p=0.03125; SD of paired diffs 1.72; leave-one-seed-out mean in [-3.56, -2.76] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound -5.79, highest upper bound -0.86; exclude zero in 6/6 subsets
+      80%-power MDE of the t-test 2.47 pp (95% range from the SD estimate alone 1.54 to 6.06); MDE of the sign-flip gate 3.09 pp; 90% CI [-4.71, -1.88] so |diff| <= 4.71 pp at 5% (TOST)
 == Exp 08 pooled n=6, joint_prefix_rl_tail - stage_sorted ==
-  gsm8k: n=6 mean -1.25 [-3.46, +0.96] p=0.31250; SD of paired diffs 2.10; leave-one-seed-out mean in [-1.61, -0.64] (sign kept in 6/6); 80%-power MDE 3.02 pp; 90% CI [-2.98, +0.48] so |diff| <= 2.98 pp at 5% (TOST)
-  math500: n=6 mean -2.70 [-6.24, +0.84] p=0.09375; SD of paired diffs 3.37; leave-one-seed-out mean in [-3.52, -1.52] (sign kept in 6/6); 80%-power MDE 4.83 pp; 90% CI [-5.47, +0.07] so |diff| <= 5.47 pp at 5% (TOST)
+  gsm8k: n=6 mean -1.25 [-3.46, +0.96] p=0.31250; SD of paired diffs 2.10; leave-one-seed-out mean in [-1.61, -0.64] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound -4.29, highest upper bound +1.70; exclude zero in 0/6 subsets
+      80%-power MDE of the t-test 3.02 pp (95% range from the SD estimate alone 1.88 to 7.40); MDE of the sign-flip gate 3.77 pp; 90% CI [-2.98, +0.48] so |diff| <= 2.98 pp at 5% (TOST)
+  math500: n=6 mean -2.70 [-6.24, +0.84] p=0.09375; SD of paired diffs 3.37; leave-one-seed-out mean in [-3.52, -1.52] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound -7.57, highest upper bound +2.09; exclude zero in 0/6 subsets
+      80%-power MDE of the t-test 4.83 pp (95% range from the SD estimate alone 3.02 to 11.86); MDE of the sign-flip gate 6.04 pp; 90% CI [-5.47, +0.07] so |diff| <= 5.47 pp at 5% (TOST)
 == Exp 03 n=6 (GSM8K) ==
-  jr1-sequential: n=6 mean +2.91 [+1.34, +4.47] p=0.03125; SD of paired diffs 1.49; leave-one-seed-out mean in [+2.40, +3.28] (sign kept in 6/6); 80%-power MDE 2.14 pp; 90% CI [+1.68, +4.14] so |diff| <= 4.14 pp at 5% (TOST)
-  jr1-replay: n=6 mean -2.14 [-3.43, -0.84] p=0.03125; SD of paired diffs 1.24; leave-one-seed-out mean in [-2.49, -1.82] (sign kept in 6/6); 80%-power MDE 1.77 pp; 90% CI [-3.15, -1.12] so |diff| <= 3.15 pp at 5% (TOST)
-  aioli-replay: n=6 mean -0.61 [-2.77, +1.56] p=0.62500; SD of paired diffs 2.06; leave-one-seed-out mean in [-1.08, +0.14] (sign kept in 5/6); 80%-power MDE 2.96 pp; 90% CI [-2.30, +1.09] so |diff| <= 2.30 pp at 5% (TOST)
-  aioli-sequential: n=6 mean +4.44 [+3.38, +5.49] p=0.03125; SD of paired diffs 1.00; leave-one-seed-out mean in [+4.06, +4.64] (sign kept in 6/6); 80%-power MDE 1.44 pp; 90% CI [+3.61, +5.26] so |diff| <= 5.26 pp at 5% (TOST)
-  replay-sequential: n=6 mean +5.04 [+3.20, +6.89] p=0.03125; SD of paired diffs 1.76; leave-one-seed-out mean in [+4.40, +5.38] (sign kept in 6/6); 80%-power MDE 2.52 pp; 90% CI [+3.59, +6.49] so |diff| <= 6.49 pp at 5% (TOST)
+  jr1-sequential: n=6 mean +2.91 [+1.34, +4.47] p=0.03125; SD of paired diffs 1.49; leave-one-seed-out mean in [+2.40, +3.28] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound +0.76, highest upper bound +5.07; exclude zero in 6/6 subsets
+      80%-power MDE of the t-test 2.14 pp (95% range from the SD estimate alone 1.34 to 5.26); MDE of the sign-flip gate 2.68 pp; 90% CI [+1.68, +4.14] so |diff| <= 4.14 pp at 5% (TOST)
+      Bonferroni over the two confirmatory contrasts (alpha 0.025 each): 97.5% t-interval [+0.98, +4.84]; paired t = 4.77, p = 0.0050
+  jr1-replay: n=6 mean -2.14 [-3.43, -0.84] p=0.03125; SD of paired diffs 1.24; leave-one-seed-out mean in [-2.49, -1.82] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound -3.91, highest upper bound -0.35; exclude zero in 6/6 subsets
+      80%-power MDE of the t-test 1.77 pp (95% range from the SD estimate alone 1.11 to 4.35); MDE of the sign-flip gate 2.22 pp; 90% CI [-3.15, -1.12] so |diff| <= 3.15 pp at 5% (TOST)
+  aioli-replay: n=6 mean -0.61 [-2.77, +1.56] p=0.62500; SD of paired diffs 2.06; leave-one-seed-out mean in [-1.08, +0.14] (sign kept in 5/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound -3.59, highest upper bound +2.32; exclude zero in 0/6 subsets
+      80%-power MDE of the t-test 2.96 pp (95% range from the SD estimate alone 1.85 to 7.26); MDE of the sign-flip gate 3.70 pp; 90% CI [-2.30, +1.09] so |diff| <= 2.30 pp at 5% (TOST)
+  aioli-sequential: n=6 mean +4.44 [+3.38, +5.49] p=0.03125; SD of paired diffs 1.00; leave-one-seed-out mean in [+4.06, +4.64] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound +3.00, highest upper bound +5.88; exclude zero in 6/6 subsets
+      80%-power MDE of the t-test 1.44 pp (95% range from the SD estimate alone 0.90 to 3.53); MDE of the sign-flip gate 1.80 pp; 90% CI [+3.61, +5.26] so |diff| <= 5.26 pp at 5% (TOST)
+  replay-sequential: n=6 mean +5.04 [+3.20, +6.89] p=0.03125; SD of paired diffs 1.76; leave-one-seed-out mean in [+4.40, +5.38] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound +2.51, highest upper bound +7.59; exclude zero in 6/6 subsets
+      80%-power MDE of the t-test 2.52 pp (95% range from the SD estimate alone 1.58 to 6.19); MDE of the sign-flip gate 3.15 pp; 90% CI [+3.59, +6.49] so |diff| <= 6.49 pp at 5% (TOST)
+(an SD estimated from 5 degrees of freedom has a 95% interval of 0.62 to 2.45 times the estimate; MDE scales with it)
+== Scorer dependence (alternative scorers stored in the same pinned cell summaries; Exp 08's fresh seeds store only the primary scorer) ==
+-- ARC-Easy: length-normalized acc (pre-registered) vs unnormalized acc_raw
+ scorer acc: base level 71.59
+  jr1 - base: n=6 -1.05 [-3.10, +0.99]; 2/6 seeds positive
+  aioli - base: n=6 +3.14 [+2.57, +3.71]; 6/6 seeds positive
+  fixed_joint - base: n=6 +2.63 [+2.10, +3.16]; 6/6 seeds positive
+  smooth_joint - base: n=6 +1.56 [-0.09, +3.22]; 5/6 seeds positive
+  sequential - base: n=6 +1.26 [+0.63, +1.88]; 6/6 seeds positive
+  replay - base: n=6 +1.18 [+0.01, +2.34]; 5/6 seeds positive
+  jr1 - sequential: n=6 -2.31 [-4.45, -0.17]; 0/6 seeds positive
+  aioli - replay: n=6 +1.96 [+0.94, +2.99]; 6/6 seeds positive
+  Exp 04 stage_sorted - interleaved (seeds 1101-1103): n=3 -2.23 [-2.92, -1.55]; 0/3 seeds positive
+ scorer acc_raw: base level 75.51
+  jr1 - base: n=6 +0.16 [-0.46, +0.79]; 4/6 seeds positive
+  aioli - base: n=6 +0.91 [+0.63, +1.19]; 6/6 seeds positive
+  fixed_joint - base: n=6 +0.58 [+0.28, +0.88]; 6/6 seeds positive
+  smooth_joint - base: n=6 +1.01 [+0.55, +1.47]; 6/6 seeds positive
+  sequential - base: n=6 +0.17 [-0.01, +0.35]; 5/6 seeds positive
+  replay - base: n=6 +0.99 [+0.58, +1.40]; 6/6 seeds positive
+  jr1 - sequential: n=6 -0.01 [-0.65, +0.64]; 4/6 seeds positive
+  aioli - replay: n=6 -0.08 [-0.33, +0.18]; 2/6 seeds positive
+  Exp 04 stage_sorted - interleaved (seeds 1101-1103): n=3 -1.00 [-2.56, +0.57]; 0/3 seeds positive
+-- MATH-500: math-verify (primary) vs Hendrycks is_equiv
+ scorer acc: base level 45.20; mean change from base per method: jr1 -9.23, aioli -6.27, fixed_joint -6.67, smooth_joint -7.17, sequential -7.47, replay -6.90 (range -9.23 to -6.27)
+  jr1 - sequential: n=6 -1.77 [-3.35, -0.19]; 0/6 seeds positive
+  Exp 04 stage_sorted - interleaved (seeds 1101-1103): n=3 +7.53 [+3.05, +12.01]; 3/3 seeds positive
+ scorer hendrycks: base level 40.40; mean change from base per method: jr1 -16.03, aioli -8.20, fixed_joint -8.40, smooth_joint -12.77, sequential -9.97, replay -11.77 (range -16.03 to -8.20)
+  jr1 - sequential: n=6 -6.07 [-8.87, -3.26]; 0/6 seeds positive
+  Exp 04 stage_sorted - interleaved (seeds 1101-1103): n=3 +6.67 [-0.71, +14.04]; 3/3 seeds positive
+-- Held-out preference accuracy: sum-logprob acc (primary) vs length-normalized acc_norm
+ scorer acc: base level 47.56
+  jr1 - base: n=6 +0.55 [+0.30, +0.79]; 6/6 seeds positive
+  jr1 - sequential: n=6 +0.43 [+0.17, +0.69]; 6/6 seeds positive
+ scorer acc_norm: base level 56.78
+  jr1 - base: n=6 +1.39 [+1.03, +1.75]; 6/6 seeds positive
+  jr1 - sequential: n=6 +1.28 [+0.83, +1.73]; 6/6 seeds positive
+-- Preference movement over base for every Exp 03 method (mean over six seeds): jr1 +0.55/+1.39; aioli +0.39/+0.55; fixed_joint +0.29/+0.39; smooth_joint +0.35/+1.19; sequential +0.12/+0.12; replay +0.29/+0.36 (unnormalized/length-normalized, pp)
+-- Primary retention metric MMLU: base 60.77; mean per method {'jr1': 60.89, 'aioli': 60.9, 'fixed_joint': 60.84, 'smooth_joint': 60.91, 'sequential': 60.84, 'replay': 60.88}
+== Realized optimizer steps per objective (receipts; matched work is not matched exposure) ==
+  Exp 03 sequential: PT 717, SFT 1018, DPO 133, RL 138 (RL range 123-147; six seeds)
+  Exp 03 replay: PT 904, SFT 514, DPO 106, RL 127 (RL range 120-135; six seeds)
+  Exp 03 jr1: PT 353, SFT 313, DPO 193, RL 392 (RL range 388-394; six seeds)
+  Exp 03 aioli: PT 288, SFT 292, DPO 298, RL 300 (RL range 296-306; six seeds)
+  Exp 03 fixed_joint: PT 746, SFT 271, DPO 136, RL 203 (RL range 201-207; six seeds)
+  Exp 03 smooth_joint: PT 571, SFT 232, DPO 98, RL 418 (RL range 403-431; six seeds)
+  Exp 04 interleaved: PT 352, SFT 326, DPO 200, RL 400; informative RL groups 1201 (three seeds)
+  Exp 04 stage_sorted: PT 352, SFT 326, DPO 200, RL 368; informative RL groups 750 (three seeds)
+  Exp 08 fresh seeds interleaved: RL optimizer steps 399; informative RL groups 1210 (three seeds)
+  Exp 08 fresh seeds stage_sorted: RL optimizer steps 372; informative RL groups 788 (three seeds)
+  Exp 08 fresh seeds joint_prefix_rl_tail: RL optimizer steps 381; informative RL groups 869 (three seeds)
+== Exp 10 drift tipping points (H200 penalty p subtracted from the contrast; the two measured anchors are -1.44 and -2.88 pp) ==
+  A1 J-R1 (H100) - sequential 5e-6 (H200), n=6: per-seed [0.23, 4.47, 6.07, 6.07, -0.68, 6.14]; the 95% interval's lower bound reaches zero at a penalty of +0.43 pp
+      penalty 0.00 pp (none): n=6 +3.71 [+0.43, +7.00]; 5/6 seeds positive
+      penalty 1.44 pp (sequential anchor): n=6 +2.27 [-1.01, +5.56]; 4/6 seeds positive
+      penalty 2.88 pp (replay anchor): n=6 +0.83 [-2.45, +4.12]; 4/6 seeds positive
+  B1 stage_sorted (H100) - interleaved 1e-6 (H200), n=3: per-seed [6.82, 9.17, 6.52]; the 95% interval's lower bound reaches zero at a penalty of +3.90 pp
+      penalty 0.00 pp (none): n=3 +7.51 [+3.90, +11.11]; 3/3 seeds positive
+      penalty 1.44 pp (sequential anchor): n=3 +6.07 [+2.46, +9.67]; 3/3 seeds positive
+      penalty 2.88 pp (replay anchor): n=3 +4.62 [+1.02, +8.23]; 3/3 seeds positive
+== Other numbers quoted in the paper's Limitations ==
+  GSM8K base level 60.58; base mean generated tokens 310.9, truncated 30 of 1319; trained Exp 03 arms' mean generated tokens jr1 98.8, aioli 97.7, fixed_joint 97.9, smooth_joint 103.3, sequential 96.9, replay 109.8
+  Exp 04 stage_sorted - interleaved mean generated tokens (seeds 1101-1103): n=3 +46.03 [+27.52, +64.54]; 3/3 seeds positive
+  binomial SE of one GSM8K accuracy at 60%: 1.35 pp (n=1319)
+  charged work (forward-equivalent tokens): Exp 04 stage_sorted 28061192, 26272888, 27170816; Exp 04 interleaved 29855392, 29133728, 28628392
+  Exp 10 int1e6 charged work (committed receipts, 3 cells): 31030968 to 32347024
+  Exp 10 seq5e6 charged work (committed receipts, 6 cells): 32001832 to 32019968

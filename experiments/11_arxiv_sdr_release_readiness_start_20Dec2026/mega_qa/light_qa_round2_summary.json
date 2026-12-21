@@ -1,0 +1,94 @@
+{
+  "run_id": "20261221T023948Z-2c09e042",
+  "started_utc": "2026-12-21T02:39:48+00:00",
+  "prompt_sha256": "2c09e042fc1917aff50be13bdc15e7d8d57a3f7002803798bc2368910965587a",
+  "config_sha256": "03f2c74857eb13bb56526439173491a29f35df1c477f319d0cc26effa7015d9a",
+  "source": {
+    "revision": "90fd0e0ef576d73e0a027c90537baafe0b85fbcf",
+    "dirty": false
+  },
+  "seats_requested": [
+    "claude"
+  ],
+  "cli_versions": {
+    "agy": "1.6.1",
+    "claude": "2.1.353 (Claude Code)",
+    "codex": "codex-cli 0.179.0",
+    "cursor-grok": "2026.12.15-99da7c2"
+  },
+  "seats_ok": 1,
+  "missing_seats": [
+    "agy",
+    "codex",
+    "cursor-grok"
+  ],
+  "overall": "DO-NOT-MERGE",
+  "waiver": "only Brando can waive a missing seat",
+  "results": {
+    "claude": {
+      "seat": "claude",
+      "status": "ok",
+      "verdict": "DO-NOT-MERGE",
+      "note": "",
+      "attempts": [
+        {
+          "label": "Claude Code, model opus (alias resolves to claude-opus-5-5), effort max, no MCP, project settings only; light QA requested by the user (1 model, 1 stage; same family as the author session by the user's explicit choice); subagent tools disabled; pinned commit 90fd0e0",
+          "log": "claude.log",
+          "stderr_log": "claude.stderr.log",
+          "exit_code": 0,
+          "status": "exited",
+          "command": [
+            "claude",
+            "--dangerously-skip-permissions",
+            "--strict-mcp-config",
+            "--setting-sources",
+            "project",
+            "--disable-slash-commands",
+            "--no-session-persistence",
+            "-p",
+            "--model",
+            "opus",
+            "--effort",
+            "max",
+            "--disallowedTools",
+            "Agent,Task"
+          ],
+          "seconds": 733.0,
+          "verdict": "DO-NOT-MERGE"
+        }
+      ],
+      "log": "claude.log",
+      "log_size": 23131,
+      "stderr_log": "claude.stderr.log",
+      "err_size": 0,
+      "log_sha256": "2e65065e6fedd613d5487af5e18bc4b0d7a9fefb577bab7a82ad32cf7e3309fc",
+      "blocker_hint": true,
+      "chosen": "Claude Code, model opus (alias resolves to claude-opus-5-5), effort max, no MCP, project settings only; light QA requested by the user (1 model, 1 stage; same family as the author session by the user's explicit choice); subagent tools disabled; pinned commit 90fd0e0",
+      "seconds": 733.3
+    },
+    "agy": {
+      "seat": "agy",
+      "status": "not-run",
+      "verdict": null,
+      "attempts": [],
+      "seconds": 0,
+      "note": "not requested"
+    },
+    "codex": {
+      "seat": "codex",
+      "status": "not-run",
+      "verdict": null,
+      "attempts": [],
+      "seconds": 0,
+      "note": "not requested"
+    },
+    "cursor-grok": {
+      "seat": "cursor-grok",
+      "status": "not-run",
+      "verdict": null,
+      "attempts": [],
+      "seconds": 0,
+      "note": "not requested"
+    }
+  }
+}

@@ -46,7 +46,7 @@
 
 ## 4. Still open (author only)
 
-B5 and the two `\todo` macros; the 165 per-item dumps and 11 training logs; license holder, `NOTICE`, CC-BY-4.0 and benchmark terms; the identifier scrub for a curated derivative; the paper title; the release tag. See [`../results.md`](../results.md) section 5.
+B5 and the two `\todo` macros; the identifier scrub for a curated derivative; the release tag; and whether to rewrite Git history, which still holds the removed Exp 10 dumps. Done afterwards and recorded in section 7 and in [`../results.md`](../results.md) section 6: the dumps and logs were archived and removed from `main`, `NOTICE` and `docs/data-terms.md` were added, and the paper title was changed.
 
 ## 5. Redaction and originals
 
@@ -59,3 +59,8 @@ The reviewers quoted the identifiers they found (account names, personal and uni
 - [`run1_summary.json`](run1_summary.json), [`retry_summary.json`](retry_summary.json): runner summaries.
 - [`run1_agy.md`](run1_agy.md), [`run1_codex.md`](run1_codex.md), [`run1_cursor_grok.md`](run1_cursor_grok.md), [`run1_claude_printed_three_times.md`](run1_claude_printed_three_times.md), [`retry_claude.md`](retry_claude.md): the reviewer reports.
 - [`TRIAGE.md`](TRIAGE.md), [`CHECKPOINT.md`](CHECKPOINT.md): deduplicated findings with the triage-time plan, and the run log.
+- Round 2 (section 7): [`light_qa_round2_question.md`](light_qa_round2_question.md), [`light_qa_round2_seats.json`](light_qa_round2_seats.json), [`light_qa_round2_summary.json`](light_qa_round2_summary.json), [`light_qa_round2_opus55.md`](light_qa_round2_opus55.md) (the reviewer report, unredacted because it contains no identifiers), [`light_qa_round2_TRIAGE.md`](light_qa_round2_TRIAGE.md).
+
+## 7. Round 2: light QA by one Claude reviewer (12-20-2026, commit `90fd0e0`)
+
+The user asked for a light QA after the license, archive and robustness changes, and for a check of whether the paper survives a strict-advisor attack and a Reviewer 2 attack. One reviewer (Claude Code, `opus` alias resolving to claude-opus-5-5, maximum effort, 733 s) read a pinned clean worktree; this is one model and one stage, not an opposite-family review, by the user's explicit choice. Verdicts: strict advisor CONDITIONAL, Reviewer 2 NO for a main track (rating 4 of 10). One blocker (the title) and eleven further findings; all numbers reproduced. Dispositions are in [`light_qa_round2_TRIAGE.md`](light_qa_round2_TRIAGE.md); the fixes are in paper v3.4 and the records, and what needs new compute is listed there and stated as limitations in the paper.

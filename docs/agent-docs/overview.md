@@ -24,6 +24,6 @@ Test whether mixing pretraining, supervised fine-tuning, preference learning, an
 | [`experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/`](../../experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/results.md) | `results.md`, 12-13-2026 | **Complete (CPU only):** hash-pinned verdict and the arXiv / SDR checklist `B1-B6`, `S1-S4`. |
 | [`experiments/10_lr_matched_controls_snap_start_13Dec2026/`](../../experiments/10_lr_matched_controls_snap_start_13Dec2026/results.md) | `results.md`, 12-14-2026 | **Complete (`11/11` SNAP H200 cells):** learning-rate-matched controls; J-R1 advantage keeps its direction (interval not interpreted: hardware-drift check failed), staging advantage weakened. |
 | [`experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/`](../../experiments/11_arxiv_sdr_release_readiness_start_20Dec2026/results.md) | `results.md`, 12-20-2026 | **Complete (CPU only):** release-readiness audit and open author decisions. |
-| [`paper/`](../../paper/main.tex) | `main.tex`, `main.pdf` (v3.3) | Pre-registered negative-result paper; numbers recomputed by `paper/verify_paper_numbers.py`; review trail in `paper/qa/`. |
+| [`paper/`](../../paper/main.tex) | `main.tex`, `main.pdf` (v3.4) | Pre-registered negative-result paper; numbers recomputed by `paper/verify_paper_numbers.py`; review trail in `paper/qa/`. |
 
 Large models, dataset caches, and Slurm outputs stay in documented cluster storage and out of Git. No external model-provider calls are part of this repo's workflow.
