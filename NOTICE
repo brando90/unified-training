@@ -1,0 +1,8 @@
+unified-training
+Copyright 2026 Brando Miranda
+
+Licensing of the contents of this repository
+
+1. Code (Python, shell and configuration files) is licensed under the Apache License, Version 2.0; see LICENSE.
+2. The paper text and figures (paper/, latex/) and the per-cell metrics (summary.json, cell_metrics.json and cell_summaries_final.json under experiments/) are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+3. Third-party datasets and models are not redistributed in this repository and stay under their own terms; see docs/data-terms.md.

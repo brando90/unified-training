@@ -28,3 +28,7 @@
 - [Exp 03 final results](experiments/03_qwen_joint_reasoning_retention/results.md) and [Exp 04 final results](experiments/04_qwen_matched_exposure_schedules/results.md)
 - [Original proposal, preserved with limitations](experiments/00_program/original_proposal.md) and [Google Doc proposal](https://docs.google.com/document/d/1j_qSj77AdW0qhZHgQwYfpgLqeumpksd0E67-uj6VL9E/edit)
 - [Related zip-mix project](https://github.com/brando90/zip-mix)
+
+## License
+
+Code: Apache License 2.0 (see [`LICENSE`](LICENSE)). Paper text, figures and per-cell metrics: CC BY 4.0. The copyright holder and the licensing split are stated in [`NOTICE`](NOTICE); the terms of the datasets and models used are in [`docs/data-terms.md`](docs/data-terms.md).
