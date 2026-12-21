@@ -59,5 +59,5 @@ Run 1's Claude report was a format failure (3 copies); the retry (subagent tools
 - Minor 3 (Exp 11 results.md "CST"; mega_qa/ missing): FIX in C1/C2 (timezone, redacted reports saved).
 - Minor 4 (WikiText NLL registered as secondary, never reported): noted in the Exp 10 errata; optional supplement.
 - Raw reports quote the identifiers the audit flags (usernames, personal emails, Mac home paths, a third-party username, node names). Only REDACTED copies may go into the public repo; originals stay here, sha256 listed in mega_qa/README.md.
-- 19:10 Claude retry read; triage extended; audit v2 done (13 tests); fragments 07-10 edited; next: redact + save reports, Exp 11 docs, tech report, checks, C1, audit, C2.
-- 19:30 P11 supplement done (analyze_exp10_secondary.py, 2 tests, results.md section, paper paragraph, PDF rebuilt 11 pages, verifiers identical); reports redacted for the public repo; next: checks, commit C1, push, audit C1, Exp 11 docs, tech report, commit C2.
+- about 18:36 Claude retry read; triage extended; audit v2 done (13 tests); fragments 07-10 edited; next: redact + save reports, Exp 11 docs, tech report, checks, C1, audit, C2.
+- about 18:41 P11 supplement done (analyze_exp10_secondary.py, 2 tests, results.md section, paper paragraph, PDF rebuilt 11 pages, verifiers identical); reports redacted for the public repo; next: checks, commit C1, push, audit C1, Exp 11 docs, tech report, commit C2.
