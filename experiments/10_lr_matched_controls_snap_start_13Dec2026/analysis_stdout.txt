@@ -15,7 +15,7 @@
   anchor_replay: gsm8k -2.88  math500 +1.00  mmlu +0.01  arc_easy +0.25
   cross-hardware contrasts: UNRELIABLE
 == H10-A1 (n=6 seeds: [1101, 1102, 1103, 1104, 1105, 1106]) Exp03 arm - sequential_lr5e-6 ==
-  jr1          gsm8k    +3.71 [+0.43, +7.00] p=0.0938 (5/6)  -> SURVIVES LR matching
+  jr1          gsm8k    +3.71 [+0.43, +7.00] p=0.0938 (5/6)  -> DIRECTION POSITIVE [direction only (H10-A2: cross-hardware UNRELIABLE; interval not interpreted)]
   jr1          math500  +0.80 [-1.71, +3.31] p=0.5312 (3/6)
   jr1          mmlu     +0.09 [-0.10, +0.28] p=0.4375 (3/6)
   jr1          arc_easy -2.94 [-5.35, -0.53] p=0.0625 (1/6)
@@ -41,7 +41,7 @@
   sequential   arc_easy -0.63 [-1.59, +0.33] p=0.1562 (1/6)
   sequential_lr5e-6 means: {'gsm8k': 59.48, 'math500': 35.17, 'mmlu': 60.8, 'arc_easy': 73.48}
 == H10-B1 (n=3) Exp04 arm - interleaved_lr1e-6 ==
-  stage_sorted gsm8k    +7.51 [+3.90, +11.11]  -> WEAKENED
+  stage_sorted gsm8k    +7.51 [+3.90, +11.11]  -> WEAKENED [interval rule as pre-registered; cross-hardware contrast flagged UNRELIABLE by H10-A2]
   stage_sorted math500  +5.47 [-0.82, +11.76]
   stage_sorted mmlu     -0.00 [-0.30, +0.30]
   stage_sorted arc_easy -8.01 [-12.63, -3.39]

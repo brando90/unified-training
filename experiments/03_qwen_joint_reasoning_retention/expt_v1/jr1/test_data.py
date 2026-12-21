@@ -5,6 +5,7 @@
 The synthetic tests need no network. RealManifestTest re-hashes a prepared directory when one exists
 ($JR1_DATA_ROOT, else $JR1_STATE_ROOT/data) and is skipped otherwise.
 """
+import ast
 import collections
 import importlib.util
 import json
@@ -77,9 +78,18 @@ def synthetic_tables(seed: int = 0) -> dict:
 class TextAndSplitTest(unittest.TestCase):
     def test_prompt_matches_campaign_copy(self):
         self.assertEqual(d.prompt("Q?"), d.PROMPT_PREFIX + "Q?\nAnswer:")
+        # jr1_campaign needs torch and a state root at import time, so compile only its prompt() from the AST and
+        # compare behavior. (The old check searched the source for one literal line and broke when that return
+        # statement was wrapped over two lines; formatting is not part of the contract.)
         path = Path(__file__).resolve().parents[1] / "jr1_campaign.py"
-        src = path.read_text()
-        self.assertIn('return "' + d.PROMPT_PREFIX.replace("\n", "\\n") + '" + question + "\\nAnswer:"', src)
+        tree = ast.parse(path.read_text())
+        fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "prompt")
+        ns: dict = {}
+        exec(compile(ast.Module(body=[fn], type_ignores=[]), str(path), "exec"), ns)
+        for q in ("Q?", "What is 2+2?\nShow the work.", "Natalia sold clips to 48 of her friends."):
+            self.assertEqual(ns["prompt"](q), d.prompt(q))
+        # The campaign copy strips surrounding whitespace and data.prompt does not, so callers pass stripped text.
+        self.assertEqual(ns["prompt"]("  Q?\n"), d.prompt("Q?"))
 
     def test_normalization_and_answers(self):
         self.assertEqual(d.norm_ws("  A\tB\n c "), "a b c")

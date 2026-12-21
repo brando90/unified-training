@@ -1,0 +1,28 @@
+{
+  "agy": [
+    {
+      "label": "Gemini via agy, model gemini-4-carbon, effort high, --sandbox, no MCP approval flag (requested)",
+      "cmd": ["agy", "-p", "{prompt}", "--model", "gemini-4-carbon", "--effort", "high", "--sandbox", "--disable-slash-commands"]
+    }
+  ],
+  "claude": [
+    {
+      "label": "Claude Code, model opus (alias resolves to claude-opus-5-5), effort max, no MCP, project settings only (requested; Fable skipped: weekly Fable meter 92%)",
+      "cmd": ["claude", "--dangerously-skip-permissions", "--strict-mcp-config", "--setting-sources", "project", "--disable-slash-commands", "--no-session-persistence", "-p", "--model", "opus", "--effort", "max"],
+      "stdin": true
+    }
+  ],
+  "codex": [
+    {
+      "label": "Codex, model gpt-6.3-astra, model_reasoning_effort=ultra, isolated CODEX_HOME, apps and hooks disabled, workspace-write (requested)",
+      "cmd": ["codex", "exec", "--skip-git-repo-check", "--ignore-rules", "--ephemeral", "--disable", "apps", "--disable", "hooks", "-s", "workspace-write", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=ultra", "-"],
+      "stdin": true
+    }
+  ],
+  "cursor-grok": [
+    {
+      "label": "Cursor agent, model grok-4.7-xhigh, sandbox enabled, MCP servers not approved (requested)",
+      "cmd": ["agent", "-p", "--trust", "--sandbox", "enabled", "--model", "grok-4.7-xhigh", "{prompt}"]
+    }
+  ]
+}

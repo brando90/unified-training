@@ -1,0 +1,16 @@
+# sha256 of the ORIGINAL (unredacted) files, which are kept privately; this folder holds redacted copies.
+# Redaction replaced personal identifiers only (account name, personal and university e-mail addresses, Mac home directory,
+# a third-party cluster user name, cluster node names, an agent session id, local temporary paths). See README.md.
+# columns: sha256 of original, original size in bytes, file in this folder
+afb1585eff20d61db8837876214ad5e178d1d1885429e282a937fff9802b34bc     6202  question.md
+554d142eada3818c95e4dbbab75a3d28eab33eb6de6e972e85feddc3f9c700b2     1385  seats_run1.json
+3b7b04f07ecee0a99488b63c9841ad299370a6ddde4fe702fa335a80f3b6a615      668  seats_claude_retry.json
+8492f16ba994ee9140b1b117e9852597ed0a483d8f6baa2dd47377d4d7c60117     5489  run1_summary.json
+c2d07a5f69f7f7bd6c602d9bf883cad10b45f55d8d32edc996e276ce9aa7ea21     2955  retry_summary.json
+48c87749317c10c7d1bc67bdb004fa1c3bdc163d08ba2bde3370e17350cf6837    36943  run1_agy.md
+e86cd011abcc8a7d57178df1b43b336ca957eddd7be13724d22c88bb6cb37927    42279  run1_claude_printed_three_times.md
+2902fafb8847b1c7112b37003f4826c154e9416e489c33bb4042d56a5233ffae    30443  run1_codex.md
+e45c0a2dda983c0628f023450e210dd93e6834e1d363abecdb86bff97ac567c9    12751  run1_cursor_grok.md
+269f6a338ad1ec79cf5b3e4ed4cdc6005c85bf03c604259e4cacb1cee95cbad2    11516  retry_claude.md
+e0e5261ac0b8e951695f08c617df91623119def9c0a21bcdce4654b1c3aa63ef     9183  TRIAGE.md
+934ac040c5625c2a7e604a8cc3d396748b1e810188b411fdf929fadca8ced403     2887  CHECKPOINT.md

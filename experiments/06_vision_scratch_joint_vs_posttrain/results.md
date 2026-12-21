@@ -1,7 +1,7 @@
 # Vision joint from scratch vs pretrain-then-finetune: results
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/06_vision_scratch_joint_vs_posttrain/results.md>
-**Status:** DONE — 50 of 50 cells complete: 30 original, 10 from A1 (Tiny seeds 4-5), 10 from the A1 extension (Small seeds 4-5). Original 30 ran on Sherlock V100 (fp16); analysis run with the frozen `expt_v1/analyze.py`.
+**Status:** DONE — 50 of 50 planned cells complete (plus the exploratory Amendment A2 cells below): 30 original, 10 from A1 (Tiny seeds 4-5), 10 from the A1 extension (Small seeds 4-5). Original 30 ran on Sherlock V100 (fp16); analysis run with the frozen `expt_v1/analyze.py`.
 **Last updated:** 10-25-2026 PDT (Amendment A2 results added)
 
 ## Amendment A2 (lr 5e-4, ViT-Tiny, seed 1, n=1 pair): joint better on both datasets (exploratory, single seed)

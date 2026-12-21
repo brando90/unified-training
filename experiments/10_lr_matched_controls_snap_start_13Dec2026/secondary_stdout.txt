@@ -1,0 +1,20 @@
+== Cells present: 11/11 ==
+== Secondary (A): Exp 03 arm - sequential_lr5e-6, WikiText NLL per token, n=6 (positive = first arm worse) ==
+  jr1          +0.001705 [+0.000573, +0.002837] p=0.0312 (6/6 worse)
+  aioli        +0.026180 [+0.024916, +0.027443] p=0.0312 (6/6 worse)
+  smooth_joint -0.006279 [-0.007306, -0.005251] p=0.0312 (0/6 worse)
+  fixed_joint  +0.010573 [+0.009675, +0.011471] p=0.0312 (6/6 worse)
+  replay       -0.013564 [-0.014280, -0.012848] p=0.0312 (0/6 worse)
+  sequential   +0.007087 [+0.006307, +0.007867] p=0.0312 (6/6 worse)
+== Secondary (B): Exp 04 arm - interleaved_lr1e-6, WikiText NLL per token, n=3 ==
+  stage_sorted -0.014114 [-0.014453, -0.013775] p=0.2500 (0/3 worse)
+  interleaved  -0.018522 [-0.018888, -0.018155] p=0.2500 (0/3 worse)
+== Hardware anchors, WikiText NLL (H200 - H100, seed 1101; no pre-registered threshold for NLL) ==
+  anchor_seq1e6: -0.000039
+  anchor_replay: +0.000050
+== Compute (wall time of one GPU shared with other users' jobs, not dedicated GPU-hours) ==
+  seq5e6         cells=6  train 1.11 h/cell  full eval 0.72 h/cell  total 10.96 h
+  anchor_seq1e6  cells=1  train 0.68 h/cell  full eval 0.47 h/cell  total 1.15 h
+  anchor_replay  cells=1  train 0.54 h/cell  full eval 0.33 h/cell  total 0.87 h
+  int1e6         cells=3  train 2.06 h/cell  full eval 0.82 h/cell  total 8.66 h
+  all 11 cells: 21.64 h (excludes the lc_050 suite and queueing)

@@ -23,7 +23,7 @@ Full tables: `analysis/tables.md`; machine-readable: `analysis/analysis_final.js
 
 ## Denominator and Phase Status
 
-`9` prospective fresh training cells (`3` schedule conditions x `3` fresh paired seeds `1104-1106`), pooled upon completion with `9` sealed historical cells (`1101-1103` from Exp 04 and Exp 07) for `18` cells (`n = 6` paired seeds) per pairwise contrast (`27` cells across all `3` conditions). Fresh cells completed: `9/9`; failed: `0/9`; interrupted: `0/9`; queued: `0/9` (denominator `9` never shrinks).
+`9` prospective fresh training cells (`3` schedule conditions x `3` fresh paired seeds `1104-1106`), pooled upon completion with `9` sealed historical cells (`1101-1103` from Exp 04 and Exp 07) for `18` cells across all `3` conditions (`n = 6` paired seeds, `12` cells per pairwise contrast; the frozen `PROTOCOL.md` lines 19, 136 and 138 say `18` per contrast and `27` in total, which is an arithmetic slip, see the erratum at the end). Fresh cells completed: `9/9`; failed: `0/9`; interrupted: `0/9`; queued: `0/9` (denominator `9` never shrinks).
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -47,3 +47,7 @@ Full tables: `analysis/tables.md`; machine-readable: `analysis/analysis_final.js
 | 8 | 1106 | `joint_prefix_rl_tail` | `interleaved` | `configs/exp07_cosine.json` | `94891c27ccd2dea0` | 54358695_8 | COMPLETED (exit 0:0; collected 12-13-2026) |
 
 **TLDR-end:** [unified-training Exp 08: CONFIRMED (pooled n=6, 9/9 fresh cells). Staging beats interleaving by +10.12 pp GSM8K [+7.48, +12.76], 6/6 seeds, p=0.03125; +8.37 pp MATH-500; costs −3.30 pp ARC-Easy. RL-tail ≈ staged on GSM8K (−1.25 [−3.46, +0.96]) but forgets more ARC.]
+
+## Erratum (12-20-2026)
+
+The frozen `PROTOCOL.md` (lines 19, 136 and 138) says `18` cells per pairwise contrast and `27` across the three conditions. The arithmetic is `12` cells per pairwise contrast (6 seeds x 2 conditions) and `18` across the three conditions (6 seeds x 3 conditions: 9 fresh and 9 historical). The frozen protocol is left unedited because its hash is pinned. The decision rules are stated per seed, not per cell count, so no verdict changes.

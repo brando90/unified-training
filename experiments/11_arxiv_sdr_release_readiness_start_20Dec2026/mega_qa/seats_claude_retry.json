@@ -1,0 +1,24 @@
+{
+ "claude": [
+  {
+   "label": "Claude Code, model opus (alias resolves to claude-opus-5-5), effort max, no MCP, project settings only (requested; Fable skipped: weekly Fable meter 92%); RETRY 12-20-2026 after the first run printed its report 3 times (format failure); subagent tools disabled; same prompt, same pinned commit d552d17",
+   "cmd": [
+    "claude",
+    "--dangerously-skip-permissions",
+    "--strict-mcp-config",
+    "--setting-sources",
+    "project",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "-p",
+    "--model",
+    "opus",
+    "--effort",
+    "max",
+    "--disallowedTools",
+    "Agent,Task"
+   ],
+   "stdin": true
+  }
+ ]
+}

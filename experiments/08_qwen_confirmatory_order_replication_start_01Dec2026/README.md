@@ -2,8 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/08_qwen_confirmatory_order_replication_start_01Dec2026/README.md>
 **Created:** 12-01-2026
-**As of:** 12-01-2026
-**Status:** STAGED (PRE-LAUNCH) - `0/9` Sherlock `H100_SXM5` cells run; [PROTOCOL.md](PROTOCOL.md) frozen before any measured update.
+**As of:** 12-20-2026 (status line updated; the body below is the 12-01-2026 pre-launch record)
+**Status:** COMPLETE - `9/9` Sherlock `H100_SXM5` cells run and collected 12-13-2026 (array `54358695`; see [results.md](results.md)). At launch, 0/9 had run and [PROTOCOL.md](PROTOCOL.md) frozen before any measured update.
 
 ## Scientific Question
 

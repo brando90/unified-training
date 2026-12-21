@@ -84,6 +84,7 @@
   "lo": 0.429456498426275,
   "hi": 7.000414616054394,
   "p": 0.09375,
-  "n": 6
+  "n": 6,
+  "verdict_basis": "direction only (H10-A2: cross-hardware UNRELIABLE; interval not interpreted)"
  }
 }

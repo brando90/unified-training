@@ -3,7 +3,7 @@
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/CKPT_MASTER_tmuxnone_cxd_01a10d0e.md>
 Created: 10-05-2026 10:36 PDT
 Last updated: 10-05-2026 11:02 PDT
-**Status:** ACTIVE — plan published; remote implementation active and acknowledged.
+**Status:** COMPLETE (historical): this is the 10-05-2026 campaign handoff; later status is in each experiment's `results.md`. The original status was: ACTIVE, plan published, remote implementation active and acknowledged.
 
 ## Identity and recovery
 

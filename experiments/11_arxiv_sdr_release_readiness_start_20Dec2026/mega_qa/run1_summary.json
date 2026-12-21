@@ -1,0 +1,182 @@
+{
+  "run_id": "20261220T235151Z-94461a46",
+  "started_utc": "2026-12-20T23:51:51+00:00",
+  "prompt_sha256": "94461a46f5fe0f06a83f0f8dcca1580ce579ba743964624489495109f40c65f4",
+  "config_sha256": "82686b8193db537caaaeb072513cb2ea13cc7b6e3c66375a6a0cd32a9c7b987c",
+  "source": {
+    "revision": "d552d175e1a0b5c2cea7bb27eb8a76709e2830c9",
+    "dirty": false
+  },
+  "seats_requested": [
+    "agy",
+    "claude",
+    "codex",
+    "cursor-grok"
+  ],
+  "cli_versions": {
+    "agy": "1.6.1",
+    "claude": "2.1.353 (Claude Code)",
+    "codex": "codex-cli 0.179.0",
+    "cursor-grok": "2026.12.15-99da7c2"
+  },
+  "seats_ok": 3,
+  "missing_seats": [
+    "claude"
+  ],
+  "overall": "DO-NOT-MERGE",
+  "waiver": "only Brando can waive a missing seat",
+  "results": {
+    "cursor-grok": {
+      "seat": "cursor-grok",
+      "status": "ok",
+      "verdict": "DO-NOT-MERGE",
+      "note": "",
+      "attempts": [
+        {
+          "label": "Cursor agent, model grok-4.7-xhigh, sandbox enabled, MCP servers not approved (requested)",
+          "log": "cursor-grok.log",
+          "stderr_log": "cursor-grok.stderr.log",
+          "exit_code": 0,
+          "status": "exited",
+          "command": [
+            "agent",
+            "-p",
+            "--trust",
+            "--sandbox",
+            "enabled",
+            "--model",
+            "grok-4.7-xhigh",
+            "<prompt>"
+          ],
+          "seconds": 304.4,
+          "verdict": "DO-NOT-MERGE"
+        }
+      ],
+      "log": "cursor-grok.log",
+      "log_size": 12751,
+      "stderr_log": "cursor-grok.stderr.log",
+      "err_size": 0,
+      "log_sha256": "e45c0a2dda983c0628f023450e210dd93e6834e1d363abecdb86bff97ac567c9",
+      "blocker_hint": true,
+      "chosen": "Cursor agent, model grok-4.7-xhigh, sandbox enabled, MCP servers not approved (requested)",
+      "seconds": 305.3
+    },
+    "codex": {
+      "seat": "codex",
+      "status": "ok",
+      "verdict": "DO-NOT-MERGE",
+      "note": "",
+      "attempts": [
+        {
+          "label": "Codex, model gpt-6.3-astra, model_reasoning_effort=ultra, isolated CODEX_HOME, apps and hooks disabled, workspace-write (requested)",
+          "log": "codex.log",
+          "stderr_log": "codex.stderr.log",
+          "exit_code": 0,
+          "status": "exited",
+          "command": [
+            "codex",
+            "exec",
+            "--skip-git-repo-check",
+            "--ignore-rules",
+            "--ephemeral",
+            "--disable",
+            "apps",
+            "--disable",
+            "hooks",
+            "-s",
+            "workspace-write",
+            "-m",
+            "gpt-6.3-astra",
+            "-c",
+            "model_reasoning_effort=ultra",
+            "-"
+          ],
+          "seconds": 843.2,
+          "verdict": "DO-NOT-MERGE"
+        }
+      ],
+      "log": "codex.log",
+      "log_size": 30443,
+      "stderr_log": "codex.stderr.log",
+      "err_size": 785766,
+      "log_sha256": "2902fafb8847b1c7112b37003f4826c154e9416e489c33bb4042d56a5233ffae",
+      "blocker_hint": true,
+      "chosen": "Codex, model gpt-6.3-astra, model_reasoning_effort=ultra, isolated CODEX_HOME, apps and hooks disabled, workspace-write (requested)",
+      "seconds": 844.1
+    },
+    "agy": {
+      "seat": "agy",
+      "status": "ok",
+      "verdict": "DO-NOT-MERGE",
+      "note": "",
+      "attempts": [
+        {
+          "label": "Gemini via agy, model gemini-4-carbon, effort high, --sandbox, no MCP approval flag (requested)",
+          "log": "agy.log",
+          "stderr_log": "agy.stderr.log",
+          "exit_code": 0,
+          "status": "exited",
+          "command": [
+            "agy",
+            "-p",
+            "<prompt>",
+            "--model",
+            "gemini-4-carbon",
+            "--effort",
+            "high",
+            "--sandbox",
+            "--disable-slash-commands"
+          ],
+          "seconds": 852.4,
+          "verdict": "DO-NOT-MERGE"
+        }
+      ],
+      "log": "agy.log",
+      "log_size": 36943,
+      "stderr_log": "agy.stderr.log",
+      "err_size": 0,
+      "log_sha256": "48c87749317c10c7d1bc67bdb004fa1c3bdc163d08ba2bde3370e17350cf6837",
+      "blocker_hint": true,
+      "chosen": "Gemini via agy, model gemini-4-carbon, effort high, --sandbox, no MCP approval flag (requested)",
+      "seconds": 853.3
+    },
+    "claude": {
+      "seat": "claude",
+      "status": "no-verdict",
+      "verdict": null,
+      "note": "more than one VERDICT line",
+      "attempts": [
+        {
+          "label": "Claude Code, model opus (alias resolves to claude-opus-5-5), effort max, no MCP, project settings only (requested; Fable skipped: weekly Fable meter 92%)",
+          "log": "claude.log",
+          "stderr_log": "claude.stderr.log",
+          "exit_code": 0,
+          "status": "exited",
+          "command": [
+            "claude",
+            "--dangerously-skip-permissions",
+            "--strict-mcp-config",
+            "--setting-sources",
+            "project",
+            "--disable-slash-commands",
+            "--no-session-persistence",
+            "-p",
+            "--model",
+            "opus",
+            "--effort",
+            "max"
+          ],
+          "seconds": 1437.1,
+          "verdict": null
+        }
+      ],
+      "log": "claude.log",
+      "log_size": 42279,
+      "stderr_log": "claude.stderr.log",
+      "err_size": 0,
+      "log_sha256": "e86cd011abcc8a7d57178df1b43b336ca957eddd7be13724d22c88bb6cb37927",
+      "blocker_hint": true,
+      "seconds": 1438.1
+    }
+  }
+}

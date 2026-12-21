@@ -2,15 +2,15 @@
 %% result-date: 12-14-2026
 %% result-time: 08:39
 %% experiment: 10_lr_matched_controls_snap_start_13Dec2026
-%% headline: 11/11 H200 cells complete; H10-A1 SURVIVES: J-R1 beats lr-matched sequential (5e-6) by +3.71 pp [+0.43, +7.00] GSM8K ($n=6$, 5/6, p=0.094); H10-B1 WEAKENED: stage\_sorted beats lr-matched interleaved (1e-6) by +7.51 pp [+3.90, +11.11] ($n=3$, 3/3) but misses the +4 pp lower-bound threshold by 0.10 pp; both carry the cross-hardware UNRELIABLE flag (replay anchor $-$2.88 pp).
+%% headline: 11/11 H200 cells complete; H10-A1 DIRECTION HOLDS (interval not interpreted because the hardware-drift check failed): J-R1 beats sequential re-run at 5e-6 by +3.71 pp [+0.43, +7.00] GSM8K ($n=6$, 5/6, p=0.094); H10-B1 WEAKENED: stage\_sorted beats interleaved at its own lower lr (1e-6) by +7.51 pp [+3.90, +11.11] ($n=3$, 3/3) but its lower bound misses the +4 pp threshold by 0.10 pp; both carry the cross-hardware UNRELIABLE flag (replay anchor $-$2.88 pp).
 
 \subsection*{Bottom line}
-Exp 10 removes the two most obvious learning-rate objections to the headline contrasts, using $11/11$ pre-registered cells on H200 hardware (no failures, no reruns). \textbf{(A) Survives.} Raising the Exp 03 sequential baseline to \texttt{5e-6} did not help it: sequential at \texttt{1e-6} minus sequential at \texttt{5e-6} is \texttt{+0.81 pp} $[-2.25, +3.87]$ GSM8K. J-R1 beats the learning-rate-matched sequential baseline by \texttt{+3.71 pp} $[+0.43, +7.00]$ ($5/6$ seeds, exact sign-flip $p=0.09375$), larger than the Exp 03 headline of \texttt{+2.91 pp} $[+1.34, +4.47]$. The lower bound is only $+0.43$ pp and $p=0.094$ is not significant at $0.05$. \textbf{(B) Weakened.} Against \texttt{interleaved} at its own lower learning rate (\texttt{1e-6}), \texttt{stage\_sorted} wins by \texttt{+7.51 pp} $[+3.90, +11.11]$ ($3/3$ seeds), down from \texttt{+10.34 pp} at \texttt{5e-6}; the lower bound misses the pre-registered $+4$ pp survival threshold by $0.10$ pp, so the claim is neither ``survives'' nor ``learning-rate dependent''. Staging still costs ARC-Easy ($-$8.01 pp).
+Exp 10 tests the two most obvious learning-rate objections to the headline contrasts, using $11/11$ pre-registered cells on H200 hardware (no failures, no reruns). \textbf{(A) Direction holds.} Raising the Exp 03 sequential baseline to \texttt{5e-6} gave no detectable gain: sequential at \texttt{1e-6} minus sequential at \texttt{5e-6} is \texttt{+0.81 pp} $[-2.25, +3.87]$ GSM8K. J-R1 beats the learning-rate-matched sequential baseline by \texttt{+3.71 pp} $[+0.43, +7.00]$ ($5/6$ seeds, exact sign-flip $p=0.09375$), larger than the Exp 03 headline of \texttt{+2.91 pp} $[+1.34, +4.47]$. The hardware-drift check failed, so the pre-registered verdict uses the direction only; the lower bound is only $+0.43$ pp and $p=0.094$ is not significant at $0.05$. \textbf{(B) Weakened.} Against \texttt{interleaved} at its own lower learning rate (\texttt{1e-6}), \texttt{stage\_sorted} wins by \texttt{+7.51 pp} $[+3.90, +11.11]$ ($3/3$ seeds), down from \texttt{+10.34 pp} at \texttt{5e-6}; the lower bound misses the pre-registered $+4$ pp survival threshold by $0.10$ pp, so the claim is neither ``survives'' nor ``learning-rate dependent''. Staging still costs ARC-Easy ($-$8.01 pp).
 
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l r r r r r@{}}
 \toprule
-Arm (H200) & $n$ & GSM8K & MATH-500 & MMLU & ARC-Easy \\ \midrule
+Arm (H200; base row H100) & $n$ & GSM8K & MATH-500 & MMLU & ARC-Easy \\ \midrule
 Untouched base & -- & 60.58 & 45.20 & 60.77 & 71.59 \\
 sequential\_lr5e-6 & 6 & 59.48 [56.55, 62.41] & 35.17 [33.07, 37.27] & 60.80 [60.68, 60.91] & 73.48 [72.11, 74.85] \\
 interleaved\_lr1e-6 & 3 & 65.93 [65.22, 66.65] & 38.13 [36.13, 40.14] & 60.87 [60.81, 60.93] & 74.97 [73.30, 76.64] \\
@@ -39,12 +39,14 @@ interleaved (lr 5e-6, Exp 04) & $-$2.83 [$-$4.72, $-$0.94] & 0/3 \\
 \bottomrule
 \end{tabular}}
 
-Other benchmarks, \texttt{stage\_sorted} $-$ \texttt{interleaved\_lr1e-6}: MATH-500 +5.47 [$-$0.82, +11.76]; MMLU $-$0.00 [$-$0.30, +0.30]; ARC-Easy $-$8.01 [$-$12.63, $-$3.39]. Secondary for J-R1 versus \texttt{sequential\_lr5e-6}: MATH-500 +0.80 [$-$1.71, +3.31]; MMLU +0.09 [$-$0.10, +0.28]; ARC-Easy $-$2.94 [$-$5.35, $-$0.53] ($1/6$ seeds positive).
+Other benchmarks, \texttt{stage\_sorted} $-$ \texttt{interleaved\_lr1e-6}: MATH-500 +5.47 [$-$0.82, +11.76]; MMLU $-$0.00 [$-$0.30, +0.30]; ARC-Easy $-$8.01 [$-$12.63, $-$3.39]. Secondary for J-R1 versus \texttt{sequential\_lr5e-6}: MATH-500 +0.80 [$-$1.71, +3.31]; MMLU +0.09 [$-$0.10, +0.28]; ARC-Easy $-$2.94 [$-$5.35, $-$0.53] ($1/6$ seeds positive). Registered secondary WikiText NLL per token (lower is better; \texttt{analyze\_exp10\_secondary.py}): \texttt{jr1} $-$ \texttt{sequential\_lr5e-6} $+0.0017$ [+0.0006, +0.0028] (worse in $6/6$ seeds); \texttt{stage\_sorted} $-$ \texttt{interleaved\_lr1e-6} $-0.0141$ [$-$0.0145, $-$0.0138] (better in $3/3$); the H200 anchors differ from H100 by under $10^{-4}$.
 
 \subsection*{Caveats}
 \begin{itemize}
   \item \textbf{Cross-hardware flag UNRELIABLE.} The two H200-versus-H100 anchors (seed 1101) differ by $-$1.44 pp (frozen sequential) and $-$2.88 pp GSM8K (frozen replay). The pre-registered rule marks contrasts UNRELIABLE when any $|\Delta|>2.0$ pp, so only the direction of H10-A1 is used. In both H10-A1 and H10-B1 the H200 arm is the subtrahend, so a systematic H200 penalty would overstate both contrasts.
+  \item The hardware-drift override covers H10-A1 only; the H10-B1 verdict (WEAKENED) is the pre-registered interval rule's own and carries the cross-hardware caveat.
   \item H10-A1 lower bound is $+0.43$ pp and $p=0.094$ (minimum possible $0.031$ at $n=6$); H10-B1 is $n=3$ (minimum $p=0.25$).
+  \item Freeze time: \texttt{PREREG.md} is labelled ``23:00 PT'', but its only commit (\texttt{7556ea4}) is 22:40 PT, before the first cell started at 22:46 PT; see the erratum in the Exp 10 \texttt{results.md}.
   \item The ``about 138 RL updates'' boundary confound of the Exp 03 sequential baseline is not addressed by this experiment.
 \end{itemize}
 
