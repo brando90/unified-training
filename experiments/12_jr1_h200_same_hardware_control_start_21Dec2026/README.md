@@ -1,0 +1,2 @@
+# 12 — J-R1 same-hardware control on SNAP (start 21Dec2026)
+Six `jr1` cells (Exp 03 protocol `jr1.json`, lr 5e-6, seeds 1101–1106) on the same SNAP `skampere2` H200 stack that ran Exp 10's `sequential_lr5e-6` cells, to test whether J-R1 beats lr-matched `sequential` on GSM8K once hardware is matched (Exp 10's +3.71 pp contrast mixed Sherlock H100 and SNAP H200). Read `PREREG.md` (frozen before launch), then `RUNS.md` (host, PIDs, paths) and `results.md`. Scripts: `snap/`; sensitivity: `power_sim.py` and `power_sim_output.txt`.
