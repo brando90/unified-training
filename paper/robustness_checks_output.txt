@@ -1,0 +1,14 @@
+== Exp 08 pooled n=6, stage_sorted - interleaved ==
+  gsm8k: n=6 mean +10.12 [+7.48, +12.76] p=0.03125; SD of paired diffs 2.51; leave-one-seed-out mean in [+9.66, +10.99] (sign kept in 6/6); 80%-power MDE 3.61 pp; 90% CI [+8.05, +12.19] so |diff| <= 12.19 pp at 5% (TOST)
+  math500: n=6 mean +8.37 [+5.50, +11.23] p=0.03125; SD of paired diffs 2.73; leave-one-seed-out mean in [+7.36, +8.88] (sign kept in 6/6); 80%-power MDE 3.92 pp; 90% CI [+6.12, +10.61] so |diff| <= 10.61 pp at 5% (TOST)
+  mmlu: n=6 mean -0.18 [-0.31, -0.05] p=0.03125; SD of paired diffs 0.12; leave-one-seed-out mean in [-0.20, -0.15] (sign kept in 6/6); 80%-power MDE 0.18 pp; 90% CI [-0.28, -0.08] so |diff| <= 0.28 pp at 5% (TOST)
+  arc_easy: n=6 mean -3.30 [-5.11, -1.49] p=0.03125; SD of paired diffs 1.72; leave-one-seed-out mean in [-3.56, -2.76] (sign kept in 6/6); 80%-power MDE 2.47 pp; 90% CI [-4.71, -1.88] so |diff| <= 4.71 pp at 5% (TOST)
+== Exp 08 pooled n=6, joint_prefix_rl_tail - stage_sorted ==
+  gsm8k: n=6 mean -1.25 [-3.46, +0.96] p=0.31250; SD of paired diffs 2.10; leave-one-seed-out mean in [-1.61, -0.64] (sign kept in 6/6); 80%-power MDE 3.02 pp; 90% CI [-2.98, +0.48] so |diff| <= 2.98 pp at 5% (TOST)
+  math500: n=6 mean -2.70 [-6.24, +0.84] p=0.09375; SD of paired diffs 3.37; leave-one-seed-out mean in [-3.52, -1.52] (sign kept in 6/6); 80%-power MDE 4.83 pp; 90% CI [-5.47, +0.07] so |diff| <= 5.47 pp at 5% (TOST)
+== Exp 03 n=6 (GSM8K) ==
+  jr1-sequential: n=6 mean +2.91 [+1.34, +4.47] p=0.03125; SD of paired diffs 1.49; leave-one-seed-out mean in [+2.40, +3.28] (sign kept in 6/6); 80%-power MDE 2.14 pp; 90% CI [+1.68, +4.14] so |diff| <= 4.14 pp at 5% (TOST)
+  jr1-replay: n=6 mean -2.14 [-3.43, -0.84] p=0.03125; SD of paired diffs 1.24; leave-one-seed-out mean in [-2.49, -1.82] (sign kept in 6/6); 80%-power MDE 1.77 pp; 90% CI [-3.15, -1.12] so |diff| <= 3.15 pp at 5% (TOST)
+  aioli-replay: n=6 mean -0.61 [-2.77, +1.56] p=0.62500; SD of paired diffs 2.06; leave-one-seed-out mean in [-1.08, +0.14] (sign kept in 5/6); 80%-power MDE 2.96 pp; 90% CI [-2.30, +1.09] so |diff| <= 2.30 pp at 5% (TOST)
+  aioli-sequential: n=6 mean +4.44 [+3.38, +5.49] p=0.03125; SD of paired diffs 1.00; leave-one-seed-out mean in [+4.06, +4.64] (sign kept in 6/6); 80%-power MDE 1.44 pp; 90% CI [+3.61, +5.26] so |diff| <= 5.26 pp at 5% (TOST)
+  replay-sequential: n=6 mean +5.04 [+3.20, +6.89] p=0.03125; SD of paired diffs 1.76; leave-one-seed-out mean in [+4.40, +5.38] (sign kept in 6/6); 80%-power MDE 2.52 pp; 90% CI [+3.59, +6.49] so |diff| <= 6.49 pp at 5% (TOST)
