@@ -12,3 +12,9 @@
 - Constraint `GPU_MEM:24GB|GPU_MEM:32GB` (feature names from `sinfo -o %f`): RTX 3090 (24 GB) and the 32 GB V100 nodes (V100_PCIE, V100_SXM2, V100S_PCIE). It excludes the 2080 Ti (11 GB), TITAN Xp (12 GB), P100 (16 GB) and the 16 GB V100_SXM2 nodes. Time limit 4:00:00 (above the 2:24 that a V100 task nearly hit at 2:30).
 - Same partition `gpu`, account `sanmi`, 1 GPU, 8 CPUs, 64 GB, mail to brando.science@gmail.com. Nothing deleted; the cells resume from their cached `samples_r*.jsonl.gz` where the first run wrote them.
 - Done when `out/<tag>/metrics.json` exists for all 53 cells (check: `for t in $(cut -f1 cells13.tsv); do [ -f out/$t/metrics.json ] || echo $t; done`).
+
+## Result, array 56709476 (rechecked 2026-12-22 11:40 PST)
+- 56709476: 42 of 42 tasks COMPLETED (last one, task 52 exp03_base, ended 11:20 after 2:45:38; slowest others 1:40). No FAILED, TIMEOUT or OOM on the 24 GB+ cards.
+- `out/<tag>/metrics.json` present for all 53 cells (11 from 56695172 + 42 from 56709476). base_8shot's metrics.json has its own (cot8) layout; the other 52 have tag, m0-m3.
+- Second array 56727788 (`--array=47,51,52`, same sbatch body, 4:00:00, constraint widened to 24/32/48/80 GB, submitted 08:47 by a separate session on the same account) duplicated the three slowest tasks of 56709476. Its task 47 finished 09:38 and re-wrote metrics.json, DONE and samples_r5-r7 of exp03_smooth_joint_s1102 after 56709476_47 had finished (09:28); same cell, same evaluator. Its tasks 51 and 52 were scancelled at 09:33 (the MaxSignal 9); the originals in 56709476 ran on and finished. No cell lost.
+- `analysis_exp13.json` was written 09:31, before cells exp03_smooth_joint_s1106 (09:48) and exp03_base (11:20) had metrics; re-run the analysis before using it.
