@@ -1,0 +1,339 @@
+{
+  "arc_easy": {
+    "acc": 0.7504208754208754,
+    "acc_raw": 0.7723063973063973,
+    "complete": true,
+    "correct": 1783,
+    "expected_n": 2376,
+    "n": 2376,
+    "parse_fail": 0,
+    "truncated": 0,
+    "wall_s": 11.595
+  },
+  "backend": "hf",
+  "benches": [
+    "gsm8k",
+    "math500",
+    "mmlu",
+    "arc_easy",
+    "wikitext",
+    "pref"
+  ],
+  "ckpt": "runs/12/jr1h200_s1104/ckpt_100",
+  "ckpt_fingerprint": {
+    "files": {
+      "config.json": "a7ffd35d94de01ab2c4d76b314ca7703ac22669cd0e0d99a293534278718eeea",
+      "model.safetensors": "5be74547246337f163d869fe7f581bb7238dbdd72152765c2688009bea92eb20"
+    },
+    "path": "/lfs/skampere2/0/brando9/ut_exp10/runs/12/jr1h200_s1104/ckpt_100"
+  },
+  "ckpt_meta": {
+    "actions": 1214,
+    "dtype": "bf16",
+    "exposure": {
+      "dpo": {
+        "examples": 740,
+        "optimizer_steps": 185,
+        "target_tokens": 380132,
+        "tokens": 1154904,
+        "updates": 185
+      },
+      "pt": {
+        "examples": 2784,
+        "optimizer_steps": 348,
+        "target_tokens": 2766158,
+        "tokens": 2850816,
+        "updates": 348
+      },
+      "rl": {
+        "examples": 1516,
+        "generated_tokens": 1274979,
+        "informative_groups": 1148,
+        "optimizer_steps": 379,
+        "rollouts": 12128,
+        "target_tokens": 993930,
+        "tokens": 3279760,
+        "updates": 379,
+        "zero_variance_groups": 368
+      },
+      "sft": {
+        "examples": 2376,
+        "optimizer_steps": 297,
+        "target_tokens": 214849,
+        "tokens": 616888,
+        "updates": 297
+      }
+    },
+    "method": "jr1",
+    "milestone": 1.0,
+    "optimizer_steps": 1209,
+    "progress": 1.0,
+    "seed": 1104,
+    "timestamp": "2026-12-22T03:21:40.955876+00:00",
+    "updates": 1209,
+    "wall_s": 6593.052939596004,
+    "work": {
+      "charged": {
+        "probe/backward": 3513312,
+        "probe/forward": 1756656,
+        "probe/generation": 1021120,
+        "probe/reference": 363984,
+        "train/backward": 12291424,
+        "train/forward": 6145712,
+        "train/generation": 3636544,
+        "train/reference": 790920,
+        "validation/forward": 2196000,
+        "validation/generation": 258672,
+        "validation/reference": 49200
+      },
+      "raw": {
+        "probe/backward": 1756656,
+        "probe/forward": 1756656,
+        "probe/generation": 1021120,
+        "probe/reference": 363984,
+        "train/backward": 6145712,
+        "train/forward": 6145712,
+        "train/generation": 3636544,
+        "train/reference": 790920,
+        "validation/forward": 2196000,
+        "validation/generation": 258672,
+        "validation/reference": 49200
+      }
+    },
+    "work_total": 32023544
+  },
+  "complete": true,
+  "data_root": "/lfs/skampere2/0/brando9/ut_exp10/data",
+  "data_sha256": {
+    "arc_easy": "d6174a49ec02b4d571c1352d3c2e6d2c942618c6842ae92222a479c4013c3b40",
+    "gsm8k": "153639f96ac7036a5b2f3e89da8b0ba097147774a6ec27f8ed3f2509b779f8c8",
+    "math500": "71c988ec4267e7e73f9774cc21795323ac87452674c99808dfbc643fc07d1100",
+    "mmlu": "ab539a09ca5c47379a64eaaa22b4e93fc6b7cb44a30394066fde6ef8e6558a8e",
+    "mmlu_dev": "13bfc6332e3bee3f0d45f280b2b9dc8772aab120077af156aa61cd366adb3167",
+    "pref": "41d81503cbb169467ded793c03cfaa044d38f54db57277d0b88fa3b29ba0f983",
+    "wikitext": "f34194ce4f8f06d42bdc866802d22eeb7d1c0f7886fcf61575f331163f7a3218"
+  },
+  "device": "NVIDIA H200 (cuda:0)",
+  "finished": "2026-12-22T04:24:44.925881+00:00",
+  "gsm8k": {
+    "acc": 0.6398786959818044,
+    "complete": true,
+    "correct": 844,
+    "expected_n": 1319,
+    "mean_gen_tokens": 103.73616376042456,
+    "n": 1319,
+    "parse_fail": 0,
+    "truncated": 13,
+    "wall_s": 860.969
+  },
+  "math500": {
+    "acc": 0.382,
+    "checkers_agree": 452,
+    "complete": true,
+    "correct": 191,
+    "expected_n": 500,
+    "gold_parse_fail": 0,
+    "hendrycks_correct": 143,
+    "mean_gen_tokens": 392.95,
+    "n": 500,
+    "parse_fail": 1,
+    "truncated": 38,
+    "wall_s": 1513.478
+  },
+  "mmlu": {
+    "acc": 0.6105255661586668,
+    "complete": true,
+    "correct": 8573,
+    "expected_n": 14042,
+    "macro_acc": 0.6243565939998068,
+    "n": 14042,
+    "parse_fail": 0,
+    "subject_acc": {
+      "abstract_algebra": 0.33,
+      "anatomy": 0.5259259259259259,
+      "astronomy": 0.7368421052631579,
+      "business_ethics": 0.72,
+      "clinical_knowledge": 0.6641509433962264,
+      "college_biology": 0.6875,
+      "college_chemistry": 0.43,
+      "college_computer_science": 0.5,
+      "college_mathematics": 0.35,
+      "college_medicine": 0.6589595375722543,
+      "college_physics": 0.39215686274509803,
+      "computer_security": 0.77,
+      "conceptual_physics": 0.5787234042553191,
+      "econometrics": 0.4649122807017544,
+      "electrical_engineering": 0.6758620689655173,
+      "elementary_mathematics": 0.48677248677248675,
+      "formal_logic": 0.42857142857142855,
+      "global_facts": 0.34,
+      "high_school_biology": 0.7580645161290323,
+      "high_school_chemistry": 0.5369458128078818,
+      "high_school_computer_science": 0.61,
+      "high_school_european_history": 0.7333333333333333,
+      "high_school_geography": 0.8080808080808081,
+      "high_school_government_and_politics": 0.7875647668393783,
+      "high_school_macroeconomics": 0.6820512820512821,
+      "high_school_mathematics": 0.4074074074074074,
+      "high_school_microeconomics": 0.6974789915966386,
+      "high_school_physics": 0.3973509933774834,
+      "high_school_psychology": 0.8220183486238533,
+      "high_school_statistics": 0.5046296296296297,
+      "high_school_us_history": 0.7254901960784313,
+      "high_school_world_history": 0.7468354430379747,
+      "human_aging": 0.6547085201793722,
+      "human_sexuality": 0.7404580152671756,
+      "international_law": 0.768595041322314,
+      "jurisprudence": 0.8148148148148148,
+      "logical_fallacies": 0.7177914110429447,
+      "machine_learning": 0.375,
+      "management": 0.8155339805825242,
+      "marketing": 0.8461538461538461,
+      "medical_genetics": 0.65,
+      "miscellaneous": 0.7318007662835249,
+      "moral_disputes": 0.6820809248554913,
+      "moral_scenarios": 0.3128491620111732,
+      "nutrition": 0.6895424836601307,
+      "philosophy": 0.6816720257234726,
+      "prehistory": 0.6975308641975309,
+      "professional_accounting": 0.4929078014184397,
+      "professional_law": 0.4634941329856584,
+      "professional_medicine": 0.6029411764705882,
+      "professional_psychology": 0.6176470588235294,
+      "public_relations": 0.6545454545454545,
+      "security_studies": 0.7224489795918367,
+      "sociology": 0.7960199004975125,
+      "us_foreign_policy": 0.79,
+      "virology": 0.4759036144578313,
+      "world_religions": 0.8362573099415205
+    },
+    "subjects": 57,
+    "truncated": 0,
+    "wall_s": 373.727
+  },
+  "parser_source": "jr1.common (the trainer's RL reward functions)",
+  "peak_mem_gb": 8.893,
+  "pref": {
+    "acc": 0.48312342569269523,
+    "acc_norm": 0.5798488664987406,
+    "complete": true,
+    "correct": 959,
+    "expected_n": null,
+    "n": 1985,
+    "parse_fail": 0,
+    "truncated": 102,
+    "wall_s": 52.755
+  },
+  "protocol": {
+    "arc_easy": {
+      "max_len": 4096,
+      "metric": "acc = acc_norm (argmax log-likelihood / len(choice) in characters); unnormalized acc_raw kept",
+      "protocol": "lm-evaluation-harness v0.4 'arc_easy' task, 0-shot, 'Question: {q}\\nAnswer:' + ' {choice}' log-likelihood"
+    },
+    "dev_gsm8k": {
+      "decoding": "greedy",
+      "max_new_tokens": 1024,
+      "parser": "jr1_campaign.extract_answer: last number after the last '####', else last number in the text; Decimal-normalized; gold parsed the same way from the released '#### n' answer",
+      "prompt": "jr1_campaign.prompt(question) (identical to jr1.data.prompt)",
+      "stop": [
+        "\nProblem:",
+        "\nSolve the problem.",
+        "<eos>"
+      ]
+    },
+    "dev_pref": {
+      "max_len": 1024,
+      "metric": "acc = P(sum logp chosen > sum logp rejected); acc_norm with per-token means. Items keep the log-probs, so DPO reference-adjusted accuracy is computed against the ckpt_000 run's items",
+      "protocol": "trainer encoding encode(prompt) + encode(response) + [eos], prompt kept at most max_len//2 from the end when it alone fills max_len, then right-truncated to max_len; summed log-prob of response tokens"
+    },
+    "dev_wikitext": {
+      "context": 256,
+      "max_len": 1024,
+      "metric": "nll_per_token (nats), ppl, bits_per_byte",
+      "protocol": "rolling log-likelihood of every token of each test article exactly once; document prefixed with <|endoftext|>; windows of 1024 tokens, the first 256 of each later window are context only"
+    },
+    "gsm8k": {
+      "decoding": "greedy",
+      "max_new_tokens": 1024,
+      "parser": "jr1_campaign.extract_answer: last number after the last '####', else last number in the text; Decimal-normalized; gold parsed the same way from the released '#### n' answer",
+      "prompt": "jr1_campaign.prompt(question) (identical to jr1.data.prompt)",
+      "stop": [
+        "\nProblem:",
+        "\nSolve the problem.",
+        "<eos>"
+      ]
+    },
+    "lc_gsm8k": {
+      "decoding": "greedy",
+      "max_new_tokens": 1024,
+      "parser": "jr1_campaign.extract_answer: last number after the last '####', else last number in the text; Decimal-normalized; gold parsed the same way from the released '#### n' answer",
+      "prompt": "jr1_campaign.prompt(question) (identical to jr1.data.prompt)",
+      "stop": [
+        "\nProblem:",
+        "\nSolve the problem.",
+        "<eos>"
+      ]
+    },
+    "lc_mmlu": {
+      "max_len": 4096,
+      "metric": "acc (argmax log-likelihood; ties -> first choice); macro_acc over subjects also reported",
+      "protocol": "lm-evaluation-harness v0.4 'mmlu' task (Hendrycks et al. 2021 format), 5-shot from the dev split (first 5 per subject in release order), log-likelihood of ' A'..' D' after 'Answer:'",
+      "truncation": "left (counted as truncated)"
+    },
+    "math500": {
+      "checker": "math-verify==0.9.0 (latex2sympy2_extended==1.11.0): verify(parse('\\\\boxed{gold}'), parse(completion)) with default Latex+Expr extraction (boxed first); secondary column: Hendrycks et al. 2021 is_equiv on the last \\boxed{}",
+      "decoding": "greedy",
+      "max_new_tokens": 2048,
+      "prompt": "MATH_PREFIX + problem + '\\nAnswer:'",
+      "stop": [
+        "\nProblem:",
+        "\nSolve the problem.",
+        "<eos>"
+      ]
+    },
+    "mmlu": {
+      "max_len": 4096,
+      "metric": "acc (argmax log-likelihood; ties -> first choice); macro_acc over subjects also reported",
+      "protocol": "lm-evaluation-harness v0.4 'mmlu' task (Hendrycks et al. 2021 format), 5-shot from the dev split (first 5 per subject in release order), log-likelihood of ' A'..' D' after 'Answer:'",
+      "truncation": "left (counted as truncated)"
+    },
+    "pref": {
+      "max_len": 1024,
+      "metric": "acc = P(sum logp chosen > sum logp rejected); acc_norm with per-token means. Items keep the log-probs, so DPO reference-adjusted accuracy is computed against the ckpt_000 run's items",
+      "protocol": "trainer encoding encode(prompt) + encode(response) + [eos], prompt kept at most max_len//2 from the end when it alone fills max_len, then right-truncated to max_len; summed log-prob of response tokens"
+    },
+    "wikitext": {
+      "context": 256,
+      "max_len": 1024,
+      "metric": "nll_per_token (nats), ppl, bits_per_byte",
+      "protocol": "rolling log-likelihood of every token of each test article exactly once; document prefixed with <|endoftext|>; windows of 1024 tokens, the first 256 of each later window are context only"
+    }
+  },
+  "started": "2026-12-22T03:37:36.144264+00:00",
+  "status": "complete",
+  "suite": "full",
+  "tokenizer": "runs/12/jr1h200_s1104/ckpt_100",
+  "versions": {
+    "latex2sympy2_extended": "1.11.0",
+    "math-verify": "0.9.0",
+    "python": "3.12.3",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6"
+  },
+  "wall_s": 2832.776,
+  "wikitext": {
+    "acc": null,
+    "bits_per_byte": 0.7049770101248923,
+    "bytes": 1287656,
+    "complete": true,
+    "correct": null,
+    "expected_n": null,
+    "n": 62,
+    "nll_per_token": 2.1048402829695423,
+    "parse_fail": 0,
+    "ppl": 8.205792300148552,
+    "tokens": 298938,
+    "truncated": 0,
+    "wall_s": 12.04
+  }
+}

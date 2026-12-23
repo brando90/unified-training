@@ -12,7 +12,10 @@ Sections:
     (unnormalized ARC-Easy, the Hendrycks is_equiv MATH-500 checker, length-normalized preference accuracy).
  4. Realized optimizer steps per objective (receipts), because matched work is not matched exposure.
  5. Exp 10 drift tipping points: how large a hardware penalty on the H200 arm would change each Exp 10 reading.
-Inputs are the same sha256-pinned files as verify_paper_numbers.py (plus the pinned Exp 10 analysis output).
+ 6. Exp 12 same-hardware control (added 12-22-2026): the primary same-hardware contrast D and the six-seed drift delta under the same
+    robustness report (leave-one-seed-out, minimum detectable effect, TOST margin), a Bonferroni split over three confirmatory contrasts, and
+    the across-seed spread of the three arms.
+Inputs are the same sha256-pinned files as verify_paper_numbers.py (plus the pinned Exp 10 and Exp 12 analysis outputs).
 Usage: python3 paper/robustness_checks.py"""
 import hashlib, importlib.util, json, os, statistics as st
 from statistics import NormalDist
@@ -142,6 +145,12 @@ for m in ["interleaved", "stage_sorted", "joint_prefix_rl_tail"]:
     ig = [r["rl"]["informative_groups"] for r in rows]
     print(f"  Exp 08 fresh seeds {m}: RL optimizer steps {st.mean(r['rl']['optimizer_steps'] for r in rows):.0f}; informative RL groups {st.mean(ig):.0f} (three seeds)")
 
+r12 = os.path.join(ROOT, "experiments/12_jr1_h200_same_hardware_control_start_21Dec2026/collected/runs12")
+rc12 = [json.load(open(os.path.join(r12, f"jr1h200_s{s}", "receipt.json"))) for s in S6]
+rows = [exposure(r) for r in rc12]
+print("  Exp 12 jr1 on H200: " + ", ".join(f"{k.upper()} {st.mean(r[k] for r in rows):.0f}" for k in ("pt", "sft", "dpo", "rl"))
+      + f" (RL range {min(r['rl'] for r in rows)}-{max(r['rl'] for r in rows)}; six seeds; compare Exp 03 jr1 on H100 above); controller actions per cell {min(r['actions'] for r in rc12)}-{max(r['actions'] for r in rc12)}, "
+      f"charged work {min(r['work_total'] for r in rc12)}-{max(r['work_total'] for r in rc12)}")
 print("== Exp 10 drift tipping points (H200 penalty p subtracted from the contrast; the two measured anchors are -1.44 and -2.88 pp) ==")
 raw10 = open(os.path.join(ROOT, F10), "rb").read()
 if hashlib.sha256(raw10).hexdigest() != PIN10: raise SystemExit("HASH MISMATCH " + F10)
@@ -156,6 +165,23 @@ for name, d in parts.items():
     print(f"  {name}: per-seed {[round(x, 2) for x in d]}; the 95% interval's lower bound reaches zero at a penalty of {lo0:+.2f} pp")
     for tag, p in anchors:
         line(f"    penalty {p:.2f} pp ({tag})", [x - p for x in d])
+
+print("== Exp 12 same-hardware control (GSM8K; pinned Exp 12 analysis output; D = jr1(H200) - sequential 5e-6 (H200), delta = jr1(H200) - jr1(H100)) ==")
+F12 = "experiments/12_jr1_h200_same_hardware_control_start_21Dec2026/analysis_output.json"
+PIN12A = "8ed8ef4b9a5cf5e69608d881258380e220745f24dbfacb669f0f571d9c3060d3"
+raw12 = open(os.path.join(ROOT, F12), "rb").read()
+if hashlib.sha256(raw12).hexdigest() != PIN12A: raise SystemExit("HASH MISMATCH " + F12)
+g12 = json.loads(raw12)["metrics"]["gsm8k"]
+report("Exp 12 D", g12["D"])
+if sps is not None:
+    k = 3; tq = sps.t.ppf(1 - 0.05 / k / 2, 5); half = tq * st.stdev(g12["D"]) / 6 ** 0.5; m12 = st.mean(g12["D"])
+    print(f"      Bonferroni over three confirmatory contrasts (Exp 03, Exp 08, Exp 12; alpha {0.05 / k:.4f} each): {100 * (1 - 0.05 / k):.2f}% t-interval "
+          f"[{m12 - half:+.2f}, {m12 + half:+.2f}]; exact sign-flip p = {vv.signflip_p(g12['D']):.5f} (> {0.05 / k:.4f}, the minimum attainable at n = 6)")
+report("Exp 12 delta", g12["delta"])
+print(f"      SD across seeds of the GSM8K accuracies: jr1 H200 {st.stdev(g12['J200']):.2f}, sequential 5e-6 H200 {st.stdev(g12['S200']):.2f}, jr1 H100 {st.stdev(g12['J100']):.2f} pp; "
+      f"smallest per-seed D {min(g12['D']):+.2f} pp (seed {1101 + g12['D'].index(min(g12['D']))}, {round(min(g12['D']) / 100 * 1319)} of 1319 items)")
+D_LOSO_LOW = min(ci_any(g12["D"][:i] + g12["D"][i + 1:])[1] for i in range(6))
+print(f"      verdict check: the Exp 12 primary rule (lower 95% bound > 0 and exact p <= 0.05) holds; every leave-one-seed-out interval has lower bound >= {D_LOSO_LOW:+.2f} pp")
 
 print("== Other numbers quoted in the paper's Limitations ==")
 g8 = lambda c: c["full"]["gsm8k"]

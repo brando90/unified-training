@@ -1,0 +1,63 @@
+%% title: J-R1 Same-Hardware Control: the Advantage over Learning-Rate-Matched Sequential on One GPU Type (12-22-2026)
+%% result-date: 12-22-2026
+%% result-time: 22:55
+%% experiment: 12_jr1_h200_same_hardware_control_start_21Dec2026
+%% headline: 6/6 SNAP H200 cells complete; H12-1 SAME-HARDWARE CONFIRMED: J-R1 beats the lr-matched sequential baseline on the same H200 stack by +4.51 pp [+1.66, +7.36] GSM8K ($n=6$, 6/6 seeds, exact sign-flip $p=0.03125$); H12-2 six-seed J-R1 drift (H200 minus H100) +0.80 pp [$-$0.32, +1.91], within 2.0 pp.
+% Links: results.md, the commit and the paper are named in the Appendix below.
+
+\subsection*{Bottom line}
+Exp 12 asks whether J-R1's advantage over the learning-rate-matched sequential baseline survives when both arms run on the same GPU type. Exp 10 had found \texttt{+3.71 pp} $[+0.43, +7.00]$ GSM8K ($5/6$ seeds, $p=0.094$), but it subtracted H200 sequential cells from H100 J-R1 cells and its one-seed hardware-drift check failed. Exp 12 re-ran J-R1 itself (Exp 03 protocol and configuration, learning rate \texttt{5e-6}, seeds 1101--1106) on the same Stanford Network Analysis Project (SNAP) \texttt{skampere2} H200 stack, with the analysis pre-registered before the first cell started. All $6/6$ cells completed with no failures, resumes or reruns. \textbf{H12-1 SAME-HARDWARE CONFIRMED:} J-R1 minus sequential on the same hardware is \texttt{+4.51 pp} $[+1.66, +7.36]$ GSM8K ($6/6$ seeds positive, exact sign-flip $p=0.03125$), which meets both pre-registered criteria (lower bound above 0 and $p\le0.05$). \textbf{H12-2 drift:} J-R1 on H200 minus J-R1 on H100 over the same six seeds is \texttt{+0.80 pp} $[-0.32, +1.91]$ ($5/6$ positive; its 90\% interval $[-0.08,+1.67]$ lies inside $\pm2.0$ pp), labelled WITHIN 2.0 PP and EQUIVALENT WITHIN $\pm2.0$ PP. The Exp 10 cross-hardware \texttt{+3.71 pp} equals the same-hardware \texttt{+4.51 pp} minus \texttt{0.80 pp} of drift, seed by seed. The closest seed (1105) has a margin of only \texttt{+0.53 pp} (7 of 1,319 items), and J-R1 still ends with slightly worse WikiText language-modeling loss; the paper's headline (no joint method beats staged replay) is unchanged.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+GSM8K (\%) by seed & 1101 & 1102 & 1103 & 1104 & 1105 & 1106 \\ \midrule
+J200: J-R1 on H200 (Exp 12) & 63.99 & 64.06 & 63.91 & 63.99 & 64.14 & 63.84 \\
+S200: sequential\_lr5e-6 on H200 (Exp 10) & 62.17 & 57.92 & 57.09 & 59.14 & 63.61 & 56.94 \\
+J100: J-R1 on H100 (Exp 03) & 62.40 & 62.40 & 63.15 & 65.20 & 62.93 & 63.08 \\ \midrule
+D = J200 $-$ S200 & +1.82 & +6.14 & +6.82 & +4.85 & +0.53 & +6.90 \\
+$\delta$ = J200 $-$ J100 & +1.59 & +1.67 & +0.76 & $-$1.21 & +1.21 & +0.76 \\
+C = J100 $-$ S200 (Exp 10) & +0.23 & +4.47 & +6.07 & +6.07 & $-$0.68 & +6.14 \\
+\bottomrule
+\end{tabular}}
+
+\medskip
+\FitWidth{\begin{tabular}{@{}l r r r@{}}
+\toprule
+Contrast (GSM8K, $n=6$, paired by seed) & mean [95\% $t$-CI] & exact sign-flip $p$ & seeds positive \\ \midrule
+\textbf{H12-1 D: J-R1 $-$ sequential\_lr5e-6, both H200} & \textbf{+4.51 [+1.66, +7.36]} & 0.03125 & 6/6 \\
+H12-2 $\delta$: J-R1 H200 $-$ J-R1 H100 & +0.80 [$-$0.32, +1.91] & 0.15625 & 5/6 \\
+C (Exp 10, cross-hardware; reproduced) & +3.71 [+0.43, +7.00] & 0.09375 & 5/6 \\
+\bottomrule
+\end{tabular}}
+
+\medskip
+\FitWidth{\begin{tabular}{@{}l r r@{}}
+\toprule
+H12-3 (descriptive, no multiplicity correction) & D same-hardware [95\% $t$-CI], seeds positive & $\delta$ drift [95\% $t$-CI], seeds positive \\ \midrule
+MATH-500 (pp) & +2.27 [$-$0.36, +4.90], 5/6 & +1.47 [$-$0.91, +3.84], 4/6 \\
+MMLU (pp) & +0.15 [+0.01, +0.30], 6/6 & +0.07 [$-$0.09, +0.23], 4/6 \\
+ARC-Easy (pp) & $-$1.15 [$-$3.35, +1.05], 2/6 & +1.79 [$-$1.35, +4.93], 4/6 \\
+WikiText NLL per token (positive = J-R1 worse) & +0.0017 [+0.0005, +0.0029], 6/6 & +0.0000 [$-$0.0002, +0.0002], 4/6 \\
+\bottomrule
+\end{tabular}}
+
+\medskip
+Arm means on H200, mean [95\% one-sample $t$-CI], $n=6$: J-R1 GSM8K 63.99 [63.88, 64.10], MATH-500 37.43 [35.49, 39.37], MMLU 60.95 [60.79, 61.12], ARC-Easy 72.33 [70.51, 74.15]; sequential\_lr5e-6 (Exp 10) 59.48 [56.55, 62.41], 35.17 [33.07, 37.27], 60.80 [60.68, 60.91], 73.48 [72.11, 74.85]. Untouched base: 60.58, 45.20, 60.77, 71.59. Post hoc robustness: every leave-one-seed-out interval for D excludes zero (lowest lower bound $+0.58$ pp); the 98.33\% interval after a Bonferroni split over three confirmatory contrasts is $[+0.59,+8.43]$ although $p=0.03125$ (the minimum at $n=6$) cannot pass $0.05/3$; the 80\%-power minimum detectable difference at the observed spread is $3.90$ pp for a $t$ test and $4.87$ pp for the sign-flip gate.
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item $n=6$ seeds, one task (GSM8K, in-distribution for the SFT and RL stages), one model scale (Qwen2.5-1.5B), one hardware pair. The sign-flip criterion is at its minimum attainable $p$ and the closest seed has a margin of $0.53$ pp.
+  \item ``Same stack'' is not ``same everything'': the Exp 10 sequential cells ran on 12-13/14-2026 on GPU 4 beside other jobs, the Exp 12 cells on 12-21-2026 on GPU 1, three at a time. GPU-index and co-tenant effects are not estimated separately, and $\delta$ bundles hardware, driver, environment, the trainer commit (Exp 03 receipts cite \texttt{22e2a426}, Exp 12 runs \texttt{7556ea4}) and run-to-run nondeterminism.
+  \item J-R1's H200 accuracies are nearly seed-independent (SD $0.11$ pp against $1.04$ pp on H100 and $2.79$ pp for sequential), so most of D's spread comes from the sequential arm; the six cells are distinct runs (1,214 to 1,315 controller actions, 379 to 403 RL optimizer steps).
+  \item The ARC-Easy and WikiText NLL results still disfavor J-R1, and J-R1 still loses to staged replay (Exp 03); Exp 10 Part B keeps its cross-hardware caveat.
+  \item Matched work is not matched exposure (J-R1 realizes 393 RL optimizer steps, sequential about 138 in Exp 03); Exp 12 does not address this confound.
+  \item The 28-hour loss of the Mac's route to SNAP (from 18:37 PST on 12-21-2026 to 22:28 PST on 12-22-2026; one watcher stop notice reported the 16 h bound as passed with cell status unverified) did not touch the cells, which finished by 21:09:56 PST on 12-21-2026, inside the 16 h bound.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Model \texttt{Qwen/Qwen2.5-1.5B}; $6$ cells on SNAP \texttt{skampere2} (NVIDIA H200, GPU 1, three cells at a time), code commit \texttt{7556ea4}, the Exp 10 harness unchanged; J-R1 configuration sha256 \texttt{00a61b20\ldots 8b05} equals Exp 03 \texttt{jr1.json}. Pre-registration commit \texttt{206853f} (12-21-2026 15:12 PST), first cell started 15:15 PST; cells collected 12-22-2026; no checkpoints copied.
+  \item Source of every number: \texttt{analyze\_exp12.py} (output sha256 \texttt{8ed8ef4b\ldots 60d3}; 33 tests pass), independently recomputed by \path{paper/verify_paper_numbers.py} (six summary files, sha256 \texttt{14f271a9\ldots 35dd}) and \path{paper/robustness_checks.py}.
+  \item Record: \url{https://github.com/brando90/unified-training/blob/main/experiments/12_jr1_h200_same_hardware_control_start_21Dec2026/results.md}; the paper (v3.5, \path{paper/main.pdf}) folds this result into its Exp 10 and Exp 12 subsection.
+\end{itemize}

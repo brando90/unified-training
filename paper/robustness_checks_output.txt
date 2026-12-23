@@ -87,6 +87,7 @@
   Exp 08 fresh seeds interleaved: RL optimizer steps 399; informative RL groups 1210 (three seeds)
   Exp 08 fresh seeds stage_sorted: RL optimizer steps 372; informative RL groups 788 (three seeds)
   Exp 08 fresh seeds joint_prefix_rl_tail: RL optimizer steps 381; informative RL groups 869 (three seeds)
+  Exp 12 jr1 on H200: PT 355, SFT 312, DPO 192, RL 393 (RL range 379-403; six seeds; compare Exp 03 jr1 on H100 above); controller actions per cell 1214-1315, charged work 32000464-32044840
 == Exp 10 drift tipping points (H200 penalty p subtracted from the contrast; the two measured anchors are -1.44 and -2.88 pp) ==
   A1 J-R1 (H100) - sequential 5e-6 (H200), n=6: per-seed [0.23, 4.47, 6.07, 6.07, -0.68, 6.14]; the 95% interval's lower bound reaches zero at a penalty of +0.43 pp
       penalty 0.00 pp (none): n=6 +3.71 [+0.43, +7.00]; 5/6 seeds positive
@@ -96,6 +97,16 @@
       penalty 0.00 pp (none): n=3 +7.51 [+3.90, +11.11]; 3/3 seeds positive
       penalty 1.44 pp (sequential anchor): n=3 +6.07 [+2.46, +9.67]; 3/3 seeds positive
       penalty 2.88 pp (replay anchor): n=3 +4.62 [+1.02, +8.23]; 3/3 seeds positive
+== Exp 12 same-hardware control (GSM8K; pinned Exp 12 analysis output; D = jr1(H200) - sequential 5e-6 (H200), delta = jr1(H200) - jr1(H100)) ==
+  Exp 12 D: n=6 mean +4.51 [+1.66, +7.36] p=0.03125; SD of paired diffs 2.72; leave-one-seed-out mean in [+4.03, +5.31] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound +0.58, highest upper bound +8.35; exclude zero in 6/6 subsets
+      80%-power MDE of the t-test 3.90 pp (95% range from the SD estimate alone 2.43 to 9.56); MDE of the sign-flip gate 4.87 pp; 90% CI [+2.28, +6.75] so |diff| <= 6.75 pp at 5% (TOST)
+      Bonferroni over three confirmatory contrasts (Exp 03, Exp 08, Exp 12; alpha 0.0167 each): 98.33% t-interval [+0.59, +8.43]; exact sign-flip p = 0.03125 (> 0.0167, the minimum attainable at n = 6)
+  Exp 12 delta: n=6 mean +0.80 [-0.32, +1.91] p=0.15625; SD of paired diffs 1.06; leave-one-seed-out mean in [+0.62, +1.20] (sign kept in 6/6)
+      leave-one-seed-out 95% t-intervals (df=4): lowest lower bound -0.73, highest upper bound +2.27; exclude zero in 1/6 subsets
+      80%-power MDE of the t-test 1.52 pp (95% range from the SD estimate alone 0.95 to 3.73); MDE of the sign-flip gate 1.90 pp; 90% CI [-0.08, +1.67] so |diff| <= 1.67 pp at 5% (TOST)
+      SD across seeds of the GSM8K accuracies: jr1 H200 0.11, sequential 5e-6 H200 2.79, jr1 H100 1.04 pp; smallest per-seed D +0.53 pp (seed 1105, 7 of 1319 items)
+      verdict check: the Exp 12 primary rule (lower 95% bound > 0 and exact p <= 0.05) holds; every leave-one-seed-out interval has lower bound >= +0.58 pp
 == Other numbers quoted in the paper's Limitations ==
   GSM8K base level 60.58; base mean generated tokens 310.9, truncated 30 of 1319; trained Exp 03 arms' mean generated tokens jr1 98.8, aioli 97.7, fixed_joint 97.9, smooth_joint 103.3, sequential 96.9, replay 109.8
   Exp 04 stage_sorted - interleaved mean generated tokens (seeds 1101-1103): n=3 +46.03 [+27.52, +64.54]; 3/3 seeds positive

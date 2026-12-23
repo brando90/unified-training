@@ -48,4 +48,26 @@
   secondary stage_sorted-int1e6 math500: +5.47 [-0.82, +11.76]
   secondary stage_sorted-int1e6 mmlu: -0.00 [-0.30, +0.30]
   secondary stage_sorted-int1e6 arc_easy: -8.01 [-12.63, -3.39]
+== Exp 12: 6/6 cells CELL_DONE; sha256 of the 6 summary.json files concatenated in seed order ==
+   14f271a99ebaf0680480bfe1eb3fe33659403e075b846b839dcca8bdb0b835dd (matches pin)
+== Exp 12 arm mean [95% one-sample t-CI] ==
+  jr1h200  n=6 gsm8k +63.99 [+63.88, +64.10]  math500 +37.43 [+35.49, +39.37]  mmlu +60.95 [+60.79, +61.12]  arc_easy +72.33 [+70.51, +74.15]
+== Exp 12 GSM8K arms (%, n=6): jr1 on H200 (Exp 12), sequential 5e-6 on H200 (Exp 10), jr1 on H100 (Exp 03) ==
+  jr1 H200 (Exp 12)              per-seed [63.99, 64.06, 63.91, 63.99, 64.14, 63.84]; mean +63.99 [+63.88, +64.10]; SD 0.11
+  sequential 5e-6 H200 (Exp 10)  per-seed [62.17, 57.92, 57.09, 59.14, 63.61, 56.94]; mean +59.48 [+56.55, +62.41]; SD 2.79
+  jr1 H100 (Exp 03)              per-seed [62.4, 62.4, 63.15, 65.2, 62.93, 63.08]; mean +63.19 [+62.10, +64.28]; SD 1.04
+== Exp 12 H12-1 (primary): D = jr1(H200) - sequential_lr5e-6(H200), GSM8K, n=6 ==
+  +4.51 [+1.66, +7.36] p=0.03125 (6/6 positive); per-seed [1.82, 6.14, 6.82, 4.85, 0.53, 6.9]; smallest +0.53 pp
+== Exp 12 H12-2 (secondary): drift delta = jr1(H200) - jr1(H100), GSM8K, n=6 ==
+  +0.80 [-0.32, +1.91] p=0.15625 (5/6 positive); 90% interval [-0.08, +1.67]; per-seed [1.59, 1.67, 0.76, -1.21, 1.21, 0.76]
+  identity C = D - delta checked per seed; Exp 10 cross-hardware contrast C = +3.71 [+0.43, +7.00] p=0.09375 (5/6 positive)
+== Exp 12 secondary metrics: D = jr1(H200) - sequential_lr5e-6(H200); delta = jr1(H200) - jr1(H100) (WikiText: NLL per token, positive = jr1 worse) ==
+  math500  D     +2.27 [-0.36, +4.90] p=0.09375 (5/6 positive)
+  math500  delta +1.47 [-0.91, +3.84] p=0.18750 (4/6 positive)
+  mmlu     D     +0.15 [+0.01, +0.30] p=0.03125 (6/6 positive)
+  mmlu     delta +0.07 [-0.09, +0.23] p=0.34375 (4/6 positive)
+  arc_easy D     -1.15 [-3.35, +1.05] p=0.31250 (2/6 positive)
+  arc_easy delta +1.79 [-1.35, +4.93] p=0.34375 (4/6 positive)
+  nll      D     +0.0017 [+0.0005, +0.0029] p=0.03125 (6/6 positive)
+  nll      delta +0.0000 [-0.0002, +0.0002] p=0.71875 (4/6 positive)
 OK: hashes matched; numbers recomputed from raw cells

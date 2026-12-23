@@ -1,0 +1,263 @@
+{
+  "actions": 1253,
+  "config_sha256": "00a61b20bf7dfb5659902f6b8033030c346233aedeeae4136da8549412298b05",
+  "controller": {
+    "aioli_weights": {
+      "dpo": 0.2502268939162937,
+      "pt": 0.24696867835746664,
+      "rl": 0.26270131115393314,
+      "sft": 0.24010311657230643
+    },
+    "controller_updates": 5,
+    "last_update": {
+      "influence": [
+        0.3448792018317596,
+        0.18849118170664791,
+        0.2516264358710101,
+        0.2150031805905825
+      ],
+      "loss_drops": [
+        [
+          0.00011296596054501465,
+          0.00010151122069406349,
+          7.713428053875146e-05,
+          8.090978558919344e-05
+        ],
+        [
+          -5.017930251284793e-05,
+          0.002057275442835761,
+          0.001486297875277982,
+          0.0003081401128877898
+        ],
+        [
+          0.0081013618081819,
+          0.004089157018762893,
+          0.007410215863106029,
+          -0.009854655189390674
+        ],
+        [
+          0.31578947368421023,
+          -0.21052631578947348,
+          0.0,
+          -0.10526315789473674
+        ]
+      ],
+      "normalized": [
+        [
+          0.062352537842879,
+          0.06234914656006044,
+          0.0623419295390374,
+          0.06234304731260324
+        ],
+        [
+          0.062219637885914225,
+          0.06284356956500826,
+          0.06267452631829673,
+          0.06232572169862543
+        ],
+        [
+          0.06448631631795043,
+          0.06329846558157923,
+          0.06428169609966959,
+          0.05917026962235064
+        ],
+        [
+          0.15582070978501592,
+          0.0,
+          0.062328283914006355,
+          0.031164141957003177
+        ]
+      ],
+      "transfer": [
+        [
+          0.0001228837848966441,
+          0.00010570167512021736,
+          6.913626488724933e-05,
+          7.479952246291229e-05
+        ],
+        [
+          -0.0005504607198303576,
+          0.002610721398192556,
+          0.0017542550468558874,
+          -1.2981596729400881e-05
+        ],
+        [
+          0.01093378277469033,
+          0.0049154755905618215,
+          0.009897063857076525,
+          -0.016000242721668532
+        ],
+        [
+          0.4736842105263154,
+          -0.31578947368421023,
+          -1.734723475976807e-18,
+          -0.15789473684210512
+        ]
+      ],
+      "validation": {
+        "dpo": 0.6218406311818399,
+        "pt": 2.039570891627973,
+        "rl": 0.5,
+        "sft": 0.565532780411121
+      }
+    },
+    "prior": {
+      "dpo": 0.1,
+      "pt": 0.15,
+      "rl": 0.6,
+      "sft": 0.15
+    },
+    "pt_val_initial": 2.233438371873982,
+    "pt_val_latest": 2.039570891627973,
+    "retention_active": false,
+    "weights": {
+      "dpo": 0.13204772501153486,
+      "pt": 0.1783923969131031,
+      "rl": 0.5124204163250864,
+      "sft": 0.17713946175027573
+    }
+  },
+  "debug_stop": null,
+  "device": "NVIDIA H200",
+  "error": null,
+  "exposure": {
+    "dpo": {
+      "examples": 764,
+      "optimizer_steps": 191,
+      "target_tokens": 377762,
+      "tokens": 1144944,
+      "updates": 191
+    },
+    "pt": {
+      "examples": 2768,
+      "optimizer_steps": 346,
+      "target_tokens": 2741496,
+      "tokens": 2834432,
+      "updates": 346
+    },
+    "rl": {
+      "examples": 1600,
+      "generated_tokens": 1307722,
+      "informative_groups": 1210,
+      "optimizer_steps": 400,
+      "rollouts": 12800,
+      "target_tokens": 1008599,
+      "tokens": 3252856,
+      "updates": 400,
+      "zero_variance_groups": 390
+    },
+    "sft": {
+      "examples": 2480,
+      "optimizer_steps": 310,
+      "target_tokens": 226805,
+      "tokens": 646552,
+      "updates": 310
+    }
+  },
+  "initial_validation": {
+    "dpo": 0.691914351657033,
+    "pt": 2.233438371873982,
+    "rl": 0.2878787878787879,
+    "sft": 0.6571107614184658
+  },
+  "latest_validation": {
+    "dpo": 0.6083510657481384,
+    "pt": 2.0385134103128055,
+    "rl": 0.4393939393939394,
+    "sft": 0.5682004080670388
+  },
+  "max_action_charge": 165280,
+  "method": "jr1",
+  "milestones_done": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "optimizer_steps": 1247,
+  "overshoot_bounded": true,
+  "peak_memory_bytes": 34895152128,
+  "precision": {
+    "checkpoint": "bf16",
+    "compute": "bf16",
+    "master": "fp32",
+    "reference": "compute"
+  },
+  "protocol": "jr1-protocol-v1-FROZEN 2026-10-31T18:41:16.511229+00:00 method=jr1 candidate=jr1_lr5e-6_prior0.75",
+  "replay": null,
+  "resumes": 0,
+  "seed": 1103,
+  "status": "complete",
+  "streams": {
+    "dpo": {
+      "epoch": 0,
+      "pool": 59553,
+      "pos": 764,
+      "unique_seen": 764
+    },
+    "pt": {
+      "epoch": 0,
+      "pool": 29393,
+      "pos": 2768,
+      "unique_seen": 2768
+    },
+    "rl": {
+      "epoch": 0,
+      "pool": 3160,
+      "pos": 1600,
+      "unique_seen": 1600
+    },
+    "sft": {
+      "epoch": 0,
+      "pool": 3161,
+      "pos": 2480,
+      "unique_seen": 2480
+    }
+  },
+  "target": 32000000.0,
+  "timestamp": "2026-12-22T01:18:46.520885+00:00",
+  "updates": 1247,
+  "versions": {
+    "python": "3.12.3",
+    "repo_head": "7556ea4e3857d279fd0ae9854dafe17faa20deed",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.57.6"
+  },
+  "wall_s": 6203.688165862986,
+  "work": {
+    "charged": {
+      "probe/backward": 3485504,
+      "probe/forward": 1742752,
+      "probe/generation": 877632,
+      "probe/reference": 382504,
+      "train/backward": 12272064,
+      "train/forward": 6136032,
+      "train/generation": 3738336,
+      "train/reference": 762440,
+      "validation/forward": 2283840,
+      "validation/generation": 270160,
+      "validation/reference": 49200
+    },
+    "raw": {
+      "probe/backward": 1742752,
+      "probe/forward": 1742752,
+      "probe/generation": 877632,
+      "probe/reference": 382504,
+      "train/backward": 6136032,
+      "train/forward": 6136032,
+      "train/generation": 3738336,
+      "train/reference": 762440,
+      "validation/forward": 2283840,
+      "validation/generation": 270160,
+      "validation/reference": 49200
+    }
+  },
+  "work_by_purpose": {
+    "probe": 6488392,
+    "train": 22908872,
+    "validation": 2603200
+  },
+  "work_overshoot": 464.0,
+  "work_total": 32000464
+}

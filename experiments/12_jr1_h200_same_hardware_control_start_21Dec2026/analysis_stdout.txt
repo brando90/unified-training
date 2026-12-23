@@ -1,0 +1,43 @@
+== Denominator (all planned Exp 12 cells) ==
+  jr1h200_s1101: DONE gsm8k=63.99 (844/1319), train wall 1.39 h, eval wall 0.68 h, resumes=0, NVIDIA H200 (cuda:0)
+  jr1h200_s1102: DONE gsm8k=64.06 (845/1319), train wall 1.65 h, eval wall 0.70 h, resumes=0, NVIDIA H200 (cuda:0)
+  jr1h200_s1103: DONE gsm8k=63.91 (843/1319), train wall 1.72 h, eval wall 0.66 h, resumes=0, NVIDIA H200 (cuda:0)
+  jr1h200_s1104: DONE gsm8k=63.99 (844/1319), train wall 1.85 h, eval wall 0.79 h, resumes=0, NVIDIA H200 (cuda:0)
+  jr1h200_s1105: DONE gsm8k=64.14 (846/1319), train wall 1.75 h, eval wall 0.72 h, resumes=0, NVIDIA H200 (cuda:0)
+  jr1h200_s1106: DONE gsm8k=63.84 (842/1319), train wall 1.89 h, eval wall 0.86 h, resumes=0, NVIDIA H200 (cuda:0)
+== GSM8K per seed (%, full evaluation at ckpt_100) ==
+  seed   J200(H200 jr1)  S200(H200 seq)  J100(H100 jr1)     D=J200-S200   delta=J200-J100   C=J100-S200
+  1101           63.99           62.17           62.40         +1.82             +1.59         +0.23
+  1102           64.06           57.92           62.40         +6.14             +1.67         +4.47
+  1103           63.91           57.09           63.15         +6.82             +0.76         +6.07
+  1104           63.99           59.14           65.20         +4.85             -1.21         +6.07
+  1105           64.14           63.61           62.93         +0.53             +1.21         -0.68
+  1106           63.84           56.94           63.08         +6.90             +0.76         +6.14
+  mean           63.99           59.48           63.19         +4.51             +0.80         +3.71
+== Identity C = D - delta holds per seed (|error| < 1e-9); mean C = +3.7149 equals the committed Exp 10 H10_A1 mean ==
+== H12-1 (primary) same-hardware contrast D = jr1(H200) - sequential_lr5e-6(H200), GSM8K, n=6 ==
+  +4.51 pp [+1.66, +7.36], exact sign-flip p=0.03125, 6/6 seeds positive
+  VERDICT: SAME-HARDWARE CONFIRMED
+== H12-2 (secondary) drift delta = jr1(H200) - jr1(H100), GSM8K, n=6 ==
+  +0.80 pp [-0.32, +1.91], exact sign-flip p=0.15625, 5/6 seeds positive; seeds negative 1/6; 90% interval [-0.08, +1.67]
+  LABEL: WITHIN 2.0 PP; EQUIVALENT WITHIN ±2.0 PP (Exp 10 one-seed anchors: -1.44 pp sequential, -2.88 pp replay)
+== Reference: Exp 10 cross-hardware contrast C = jr1(H100) - sequential_lr5e-6(H200), GSM8K ==
+  +3.71 pp [+0.43, +7.00], exact sign-flip p=0.09375, 5/6 seeds positive
+== H12-3 (descriptive) secondary metrics: D = jr1(H200) - sequential_lr5e-6(H200); delta = jr1(H200) - jr1(H100); C = Exp 10 cross-hardware ==
+  math500 (positive = jr1 better):
+    same-hardware D   +2.2667 [-0.3638, +4.8971] pp, p=0.09375, 5/6 positive
+    drift delta       +1.4667 [-0.9067, +3.8400] pp, p=0.18750, 4/6 positive
+    cross-hardware C  +0.8000 [-1.7116, +3.3116] pp, p=0.53125, 3/6 positive
+  mmlu (positive = jr1 better):
+    same-hardware D   +0.1543 [+0.0128, +0.2958] pp, p=0.03125, 6/6 positive
+    drift delta       +0.0665 [-0.0935, +0.2265] pp, p=0.34375, 4/6 positive
+    cross-hardware C  +0.0878 [-0.1009, +0.2765] pp, p=0.43750, 3/6 positive
+  arc_easy (positive = jr1 better):
+    same-hardware D   -1.1504 [-3.3469, +1.0461] pp, p=0.31250, 2/6 positive
+    drift delta       +1.7887 [-1.3525, +4.9299] pp, p=0.34375, 4/6 positive
+    cross-hardware C  -2.9391 [-5.3509, -0.5273] pp, p=0.06250, 1/6 positive
+  wikitext_nll (positive = jr1 worse):
+    same-hardware D   +0.0017 [+0.0005, +0.0029] NLL, p=0.03125, 6/6 positive
+    drift delta       +0.0000 [-0.0002, +0.0002] NLL, p=0.71875, 4/6 positive
+    cross-hardware C  +0.0017 [+0.0006, +0.0028] NLL, p=0.03125, 6/6 positive
+== wrote /Users/brandomiranda/unified-training/experiments/12_jr1_h200_same_hardware_control_start_21Dec2026/analysis_output.json ==

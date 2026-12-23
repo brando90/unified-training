@@ -1,6 +1,7 @@
 """Independently recompute the paper numbers that experiments/09_*/verify_verdict.py does not cover:
 Exp 08 pooled n=6 (historical seeds 1101-1103 from Exp 04/07 + fresh 1104-1106), preference-accuracy ranges, and
-controller DPO-loss diagnostics, and Exp 10 arms, anchors and contrasts. Inputs are sha256-pinned; it aborts on mismatch. Usage: python3 paper/verify_paper_numbers.py"""
+controller DPO-loss diagnostics, Exp 10 arms, anchors and contrasts, and the Exp 12 same-hardware control (arms, D, drift delta, secondary
+metrics). Inputs are sha256-pinned; it aborts on mismatch. Usage: python3 paper/verify_paper_numbers.py"""
 import importlib.util, json, os, statistics as st
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 spec = importlib.util.spec_from_file_location("vv", os.path.join(ROOT, "experiments/09_hypothesis_verdict_and_publishability_start_13Dec2026/verify_verdict.py"))
@@ -55,7 +56,7 @@ h = hashlib.sha256(); e10 = {}
 for n, s in PLAN10:
     d = os.path.join(E10, "collected/runs10", f"{n}_s{s}"); assert os.path.exists(os.path.join(d, "CELL_DONE")), (n, s)
     raw = open(os.path.join(d, "eval/full_100/summary.json"), "rb").read(); h.update(raw)
-    j = json.loads(raw); e10[(n, s)] = {b: j[b]["acc"] * 100 for b in B}
+    j = json.loads(raw); e10[(n, s)] = {b: j[b]["acc"] * 100 for b in B}; e10[(n, s)]["nll"] = j["wikitext"]["nll_per_token"]
 print("== Exp 10: 11/11 cells CELL_DONE; sha256 of the 11 summary.json files concatenated in plan order ==")
 PIN10 = "4291b2d26e30d835b26f230b6231189e802068e652d8e02e0b264b438756d7d8"
 assert h.hexdigest() == PIN10, "Exp 10 summary hash mismatch"
@@ -79,4 +80,40 @@ for o in ["stage_sorted", "interleaved"]:
 for b in ["math500", "mmlu", "arc_easy"]:
     dd = [vv.acc(c04[f"stage_sorted_s{s}"], b) - e10[("int1e6", s)][b] for s in range(1101, 1104)]
     print(f"  secondary stage_sorted-int1e6 {b}: {vv.fmt(*vv.ci(dd))}")
+# ---- Exp 12 (J-R1 same-hardware control, SNAP H200): recomputed from the collected per-cell eval summaries ----
+E12 = os.path.join(ROOT, "experiments/12_jr1_h200_same_hardware_control_start_21Dec2026")
+PIN12 = "14f271a99ebaf0680480bfe1eb3fe33659403e075b846b839dcca8bdb0b835dd"
+T95_DF5 = 2.015048   # one-sided 5% critical value at df = 5 (90% two-sided interval; two one-sided tests)
+h = hashlib.sha256(); e12 = {}
+for s in S6:
+    d = os.path.join(E12, "collected/runs12", f"jr1h200_s{s}"); assert os.path.exists(os.path.join(d, "CELL_DONE")), ("jr1h200", s)
+    raw = open(os.path.join(d, "eval/full_100/summary.json"), "rb").read(); h.update(raw)
+    j = json.loads(raw); e12[s] = {b: j[b]["acc"] * 100 for b in B}; e12[s]["nll"] = j["wikitext"]["nll_per_token"]
+print("== Exp 12: 6/6 cells CELL_DONE; sha256 of the 6 summary.json files concatenated in seed order ==")
+assert h.hexdigest() == PIN12, "Exp 12 summary hash mismatch"
+print("  ", h.hexdigest(), "(matches pin)")
+print("== Exp 12 arm mean [95% one-sample t-CI] ==")
+print(f"  jr1h200  n=6", "  ".join(f"{b} {vv.fmt(*vv.ci([e12[s][b] for s in S6]))}" for b in B))
+def arms12(b):
+    """(J200, S200, J100) per seed: jr1 on H200 (Exp 12), sequential 5e-6 on H200 (Exp 10), jr1 on H100 (Exp 03)."""
+    j100 = [e3[f"jr1_s{s}"]["full"]["wikitext"]["nll_per_token"] if b == "nll" else vv.acc(e3[f"jr1_s{s}"], b) for s in S6]
+    return [e12[s][b] for s in S6], [e10[("seq5e6", s)][b] for s in S6], j100
+J200, S200, J100 = arms12("gsm8k")
+D12 = [a - c for a, c in zip(J200, S200)]; DL12 = [a - c for a, c in zip(J200, J100)]; C12 = [a - c for a, c in zip(J100, S200)]
+assert all(abs(c - (x - y)) < 1e-9 for c, x, y in zip(C12, D12, DL12)), "identity C = D - delta fails"
+print("== Exp 12 GSM8K arms (%, n=6): jr1 on H200 (Exp 12), sequential 5e-6 on H200 (Exp 10), jr1 on H100 (Exp 03) ==")
+for name, x in [("jr1 H200 (Exp 12)", J200), ("sequential 5e-6 H200 (Exp 10)", S200), ("jr1 H100 (Exp 03)", J100)]:
+    print(f"  {name:30s} per-seed {[round(v, 2) for v in x]}; mean {vv.fmt(*vv.ci(x))}; SD {st.stdev(x):.2f}")
+print("== Exp 12 H12-1 (primary): D = jr1(H200) - sequential_lr5e-6(H200), GSM8K, n=6 ==")
+print(f"  {vv.fmt(*vv.ci(D12))} p={vv.signflip_p(D12):.5f} ({sum(v > 0 for v in D12)}/6 positive); per-seed {[round(v, 2) for v in D12]}; smallest {min(D12):+.2f} pp")
+print("== Exp 12 H12-2 (secondary): drift delta = jr1(H200) - jr1(H100), GSM8K, n=6 ==")
+m12, lo12, hi12 = vv.ci(DL12); h90 = T95_DF5 * st.stdev(DL12) / 6 ** 0.5
+print(f"  {vv.fmt(m12, lo12, hi12)} p={vv.signflip_p(DL12):.5f} ({sum(v > 0 for v in DL12)}/6 positive); 90% interval [{m12 - h90:+.2f}, {m12 + h90:+.2f}]; per-seed {[round(v, 2) for v in DL12]}")
+print(f"  identity C = D - delta checked per seed; Exp 10 cross-hardware contrast C = {vv.fmt(*vv.ci(C12))} p={vv.signflip_p(C12):.5f} ({sum(v > 0 for v in C12)}/6 positive)")
+print("== Exp 12 secondary metrics: D = jr1(H200) - sequential_lr5e-6(H200); delta = jr1(H200) - jr1(H100) (WikiText: NLL per token, positive = jr1 worse) ==")
+for b in ["math500", "mmlu", "arc_easy", "nll"]:
+    Jb, Sb, J1b = arms12(b); Db = [a - c for a, c in zip(Jb, Sb)]; DLb = [a - c for a, c in zip(Jb, J1b)]
+    for tag, x in (("D", Db), ("delta", DLb)):
+        m, lo, hi = vv.ci(x); f = "{:+.4f}" if b == "nll" else "{:+.2f}"
+        print(f"  {b:8s} {tag:5s} {f.format(m)} [{f.format(lo)}, {f.format(hi)}] p={vv.signflip_p(x):.5f} ({sum(v > 0 for v in x)}/6 positive)")
 print("OK: hashes matched; numbers recomputed from raw cells")
