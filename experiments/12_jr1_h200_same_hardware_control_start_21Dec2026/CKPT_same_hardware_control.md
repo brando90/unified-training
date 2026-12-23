@@ -2,8 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/12_jr1_h200_same_hardware_control_start_21Dec2026/CKPT_same_hardware_control.md>
 Created: 12-21-2026 15:12 PST
-Last updated: 12-22-2026 22:45 PST
-Status: DONE (6/6 cells complete and collected; analysis, paper v3.5 and technical-report fragment written; light quality-assurance pass and push pending)
+Last updated: 12-22-2026 23:02 PST
+Status: DONE (6/6 cells complete and collected; results pushed in `2034b56`; light QA by `claude-opus-5-5` returned MERGE with two Major findings, fixed in the follow-up commit)
 
 ## Goal
 Does J-R1 beat the lr-matched `sequential` baseline on GSM8K when both arms run on the same SNAP `skampere2` H200 stack (Exp 10's +3.71 pp contrast mixed H100 and H200)?
@@ -23,9 +23,9 @@ H12-1 SAME-HARDWARE CONFIRMED: J-R1 minus lr-matched sequential, both on H200: +
 nothing
 
 ## Next steps
-1. One light quality-assurance pass by `claude-opus-5-5` at max effort ("1 model, 1 stage"), fix, retest, stop [p 9/10].
-2. Push to `main`, append the completion line to `~/agent-sync/coding/log.md`, send the `[RUN DONE]` mail once [p 9/10].
-3. Delete `ckpt_*` and `state*` (34 GB per cell) under `/lfs/skampere2/0/brando9/ut_exp10/runs/12/` once the results are on `main` [p 6/10].
+1. Done: light QA (`claude-opus-5-5`, max effort, 1 model, 1 stage) and its fixes; see `light_qa/TRIAGE.md`.
+2. Append the completion line to `~/agent-sync/coding/log.md` and send the `[RUN DONE]` mail once [p 9/10].
+3. Checkpoints (`ckpt_*`, `state*`, about 34 GB per cell, 204 GB in all) under `/lfs/skampere2/0/brando9/ut_exp10/runs/12/` are still on the host: the reviewer advised keeping them until the seed-spread question is settled; delete them when Brando agrees [p 5/10].
 
 ## Brando to-do
 - Decide whether to spend more compute: six more J-R1 and sequential seeds on one GPU type would tighten D (the all-seeds sign-flip gate is at its minimum p and the closest seed has a +0.53 pp margin) [p 4/10]. Nothing was launched.

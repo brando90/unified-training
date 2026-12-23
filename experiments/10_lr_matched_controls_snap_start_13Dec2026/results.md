@@ -2,6 +2,8 @@
 
 **Collected 12-14-2026 (PT).** All 11/11 planned cells have `CELL_DONE` (12-14 PT: seq5e6 s1104 01:18, s1101 01:25, s1102 03:45, s1105 04:23, s1103 05:36, s1106 06:05; int1e6 s1101 03:10, s1103 03:34, s1102 05:45; anchor_seq1e6 06:57; anchor_replay 07:12). No failures, OOMs, reruns or resumes. Source of every number: `analyze_exp10.py` output (`analysis_stdout.txt`, `analysis_output.json`), independently recomputed by `paper/verify_paper_numbers.py` (summary-file sha256 `4291b2d2…d7d8`, output in `paper/verify_paper_numbers_output.txt`). Per-cell evals are in `collected/runs10/<cell>/eval/full_100/summary.json` (+ receipts; the item files and `log.jsonl` were archived on 12-20-2026, see `collected/runs10/ARCHIVED.md`). No checkpoints were copied. All contrasts use Exp 03/04 cells run on H100 against Exp 10 cells run on H200 (see H10-A2).
 
+**Update 12-22-2026:** Exp 12 re-ran J-R1 on this H200 stack (`../12_jr1_h200_same_hardware_control_start_21Dec2026/results.md`): J-R1 minus lr-matched sequential, both on H200, is `+4.51 pp [+1.66, +7.36]` GSM8K (`6/6`, `p=0.03125`), SAME-HARDWARE CONFIRMED, and the six-seed J-R1 drift (H200 minus H100) is `+0.80 pp [-0.32, +1.91]`. The H10-A1 verdict below is the Exp 10 verdict as recorded on 12-14-2026 (direction holds); it is not edited.
+
 ## Arms (GSM8K terminal accuracy, %, mean [95% one-sample t-CI])
 | Arm | n | GSM8K | MATH-500 | MMLU | ARC-Easy |
 |---|---|---|---|---|---|

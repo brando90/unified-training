@@ -1,0 +1,24 @@
+{
+ "claude": [
+  {
+   "label": "Claude Code, model claude-opus-5-5, effort max, no MCP, project settings only; light QA under the user's model rule (1 model, 1 stage; same family as the author session by the user's explicit choice); subagent tools disabled; pinned commit 2034b56",
+   "cmd": [
+    "claude",
+    "--dangerously-skip-permissions",
+    "--strict-mcp-config",
+    "--setting-sources",
+    "project",
+    "--disable-slash-commands",
+    "--no-session-persistence",
+    "-p",
+    "--model",
+    "claude-opus-5-5",
+    "--effort",
+    "max",
+    "--disallowedTools",
+    "Agent,Task"
+   ],
+   "stdin": true
+  }
+ ]
+}

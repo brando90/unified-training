@@ -14,7 +14,7 @@
 
 The three pickers hold the host-wide GPU lock for 10 min each, so chains B and C start their first cells about 10 and 20 min after chain A. Chain A picked GPU 1 (idle, 143 GB free) and started `jr1h200_s1101` at 15:15:01 PST. Each chain stays on its GPU for both cells. The PID list is in `logs/chain12.pids`; launch time in `logs/chain12.start_time` and `logs/chain12.start_epoch`.
 
-**Watcher (Mac, plain bash, no model calls):** `~/Documents/agent-reports/12-21-2026-unified-training-exp12/watch.sh`, PID 23909, log `watch.log` in the same folder. It polls over the existing SSH connection every 20 min. It exits on six `CELL_DONE` (0), a chain failure (2), the 16 h bound (3) or three failed polls (4); exits 2 to 4 also send one stop notice. It restarts nothing.
+**Watcher (Mac, plain bash, no model calls):** `~/Documents/agent-reports/12-21-2026-unified-training-exp12/watch.sh`, PID 23909, log `watch.log` in the same folder. It polls over the existing SSH connection every 20 min. It exits on six `CELL_DONE` (0), a chain failure (2), the 16 h bound (3) or three failed polls (4); exits 2 to 4 also send one stop notice. It restarts nothing. (This is watcher v1. The link-aware v2, `watch2.sh`, exits 3 only when the bound passes with the link up, and 4 when the bound passes with the link down or the link stays down past its allowance.)
 
 **Stop (SIGTERM, keeps all files):**
 ```

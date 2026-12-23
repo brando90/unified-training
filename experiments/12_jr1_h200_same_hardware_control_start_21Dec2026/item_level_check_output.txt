@@ -1,0 +1,21 @@
+sha256 b58c88f07d163e8e1354fa9215e0aff0902e24d5cde3050a94102c6965e6d900  J200_s1101.jsonl
+sha256 3e6bc885ed5132a482a5803cdd257c7eb1fbfc6c22e3c97d2dcad3ceba90c056  J200_s1102.jsonl
+sha256 19aee938f1e4645525f811814bf37508f0e65c1e629c37df931374a86a5126f4  J200_s1103.jsonl
+sha256 8bc781a00df8be24ea0cfcf94272f53c0274342cc99de1a0c130fc514520e236  J200_s1104.jsonl
+sha256 e5fbaf3f725155f2f892f464a530346bcd9abfaba6da2e16267729ab73534432  J200_s1105.jsonl
+sha256 3eaa28dadcbf34d40115d16044778eb9825652033fcfed02681836a07eaa817b  J200_s1106.jsonl
+sha256 446053b6c95ed49a2265af1621b1d104a843ea12bab57e6f93bd9ea8f215ec28  S200_s1101.jsonl
+sha256 18fbd2def18ebaf04c3273795f302d0835866b672c6c021b07cc8016dfde868c  S200_s1102.jsonl
+sha256 51c113bf7d5481f8dbf72a3f325003bc8b0b2665ea3d54040821158f1ef279f2  S200_s1103.jsonl
+sha256 2beca59e9906e1c7cc169849d18ff5288b87075a465ac5f6577acfb2d7af8e04  S200_s1104.jsonl
+sha256 17013338e38f79449ea7907641fec2151af53ffe38f2c53232aa62fece537b0b  S200_s1105.jsonl
+sha256 c192cf174a0895b8dfe738b4bfe2c1dd5b3e73bf2c7a365e5abbee5e68fe0c54  S200_s1106.jsonl
+J-R1 on H200 (Exp 12): correct per seed [844, 845, 843, 844, 846, 842] (min 842, max 846, SD 1.41 items = 0.11 pp)
+  items correct in k of 6 seeds, k = 0..6: [183, 131, 92, 104, 123, 171, 515]; unstable items (1 to 5 of 6): 621
+  pairwise disagreeing items over the 15 seed pairs: min 235, mean 277.7 (21.1%), max 295
+  crude reference: SD of the total if every item were an independent draw at its empirical rate 10.76 items (observed 1.41)
+sequential lr 5e-6 on H200 (Exp 10): correct per seed [820, 764, 753, 780, 839, 751] (min 751, max 839, SD 36.84 items = 2.79 pp)
+  items correct in k of 6 seeds, k = 0..6: [221, 129, 102, 127, 135, 177, 428]; unstable items (1 to 5 of 6): 670
+  pairwise disagreeing items over the 15 seed pairs: min 283, mean 304.6 (23.1%), max 345
+  crude reference: SD of the total if every item were an independent draw at its empirical rate 11.27 items (observed 36.84)
+items solved by at least 5 of 6 J-R1 cells and at most 1 of 6 sequential cells: 23 ; the reverse: 6

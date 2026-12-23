@@ -88,6 +88,7 @@
   Exp 08 fresh seeds stage_sorted: RL optimizer steps 372; informative RL groups 788 (three seeds)
   Exp 08 fresh seeds joint_prefix_rl_tail: RL optimizer steps 381; informative RL groups 869 (three seeds)
   Exp 12 jr1 on H200: PT 355, SFT 312, DPO 192, RL 393 (RL range 379-403; six seeds; compare Exp 03 jr1 on H100 above); controller actions per cell 1214-1315, charged work 32000464-32044840
+  Exp 10 sequential at lr 5e-6 on H200 (the comparator of the Exp 12 contrast): PT 717, SFT 1018, DPO 133, RL 163 (RL range 157-168; six seeds; Exp 03 sequential at lr 1e-6 above has RL 138); Exp 12 jr1 RL steps / this RL mean = 2.41
 == Exp 10 drift tipping points (H200 penalty p subtracted from the contrast; the two measured anchors are -1.44 and -2.88 pp) ==
   A1 J-R1 (H100) - sequential 5e-6 (H200), n=6: per-seed [0.23, 4.47, 6.07, 6.07, -0.68, 6.14]; the 95% interval's lower bound reaches zero at a penalty of +0.43 pp
       penalty 0.00 pp (none): n=6 +3.71 [+0.43, +7.00]; 5/6 seeds positive

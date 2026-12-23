@@ -1,6 +1,6 @@
 %% title: J-R1 Same-Hardware Control: the Advantage over Learning-Rate-Matched Sequential on One GPU Type (12-22-2026)
 %% result-date: 12-22-2026
-%% result-time: 22:55
+%% result-time: 22:44
 %% experiment: 12_jr1_h200_same_hardware_control_start_21Dec2026
 %% headline: 6/6 SNAP H200 cells complete; H12-1 SAME-HARDWARE CONFIRMED: J-R1 beats the lr-matched sequential baseline on the same H200 stack by +4.51 pp [+1.66, +7.36] GSM8K ($n=6$, 6/6 seeds, exact sign-flip $p=0.03125$); H12-2 six-seed J-R1 drift (H200 minus H100) +0.80 pp [$-$0.32, +1.91], within 2.0 pp.
 % Links: results.md, the commit and the paper are named in the Appendix below.
@@ -49,9 +49,9 @@ Arm means on H200, mean [95\% one-sample $t$-CI], $n=6$: J-R1 GSM8K 63.99 [63.88
 \begin{itemize}
   \item $n=6$ seeds, one task (GSM8K, in-distribution for the SFT and RL stages), one model scale (Qwen2.5-1.5B), one hardware pair. The sign-flip criterion is at its minimum attainable $p$ and the closest seed has a margin of $0.53$ pp.
   \item ``Same stack'' is not ``same everything'': the Exp 10 sequential cells ran on 12-13/14-2026 on GPU 4 beside other jobs, the Exp 12 cells on 12-21-2026 on GPU 1, three at a time. GPU-index and co-tenant effects are not estimated separately, and $\delta$ bundles hardware, driver, environment, the trainer commit (Exp 03 receipts cite \texttt{22e2a426}, Exp 12 runs \texttt{7556ea4}) and run-to-run nondeterminism.
-  \item J-R1's H200 accuracies are nearly seed-independent (SD $0.11$ pp against $1.04$ pp on H100 and $2.79$ pp for sequential), so most of D's spread comes from the sequential arm; the six cells are distinct runs (1,214 to 1,315 controller actions, 379 to 403 RL optimizer steps).
+  \item J-R1's H200 accuracies are nearly seed-independent (SD $0.11$ pp against $1.04$ pp on H100 and $2.79$ pp for sequential), so most of D's spread comes from the sequential arm; the six cells are distinct runs (1,214 to 1,315 controller actions, 379 to 403 RL optimizer steps; they disagree pairwise on about 21\% of the GSM8K items), and why their totals agree so closely (842 to 846 correct) is not identified.
   \item The ARC-Easy and WikiText NLL results still disfavor J-R1, and J-R1 still loses to staged replay (Exp 03); Exp 10 Part B keeps its cross-hardware caveat.
-  \item Matched work is not matched exposure (J-R1 realizes 393 RL optimizer steps, sequential about 138 in Exp 03); Exp 12 does not address this confound.
+  \item Matched work is not matched exposure (J-R1 realizes 393 RL optimizer steps, the lr-matched sequential cells of Exp 10 about 163, i.e.\ 2.4 times fewer); Exp 12 does not address this confound.
   \item The 28-hour loss of the Mac's route to SNAP (from 18:37 PST on 12-21-2026 to 22:28 PST on 12-22-2026; one watcher stop notice reported the 16 h bound as passed with cell status unverified) did not touch the cells, which finished by 21:09:56 PST on 12-21-2026, inside the 16 h bound.
 \end{itemize}
 

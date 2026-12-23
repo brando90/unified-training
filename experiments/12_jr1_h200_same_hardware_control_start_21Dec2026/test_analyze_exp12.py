@@ -118,6 +118,26 @@ class VerdictRulesTest(unittest.TestCase):
         self.assertEqual(a.drift_label([4, -2, 3, -1, 2, 0]), "WITHIN 2.0 PP")
         self.assertEqual(a.drift_label([-3, -2.5, -3.5, -2.8, -3.2, -3]), "DRIFT PRESENT")
 
+    def test_drift_equivalence_uses_the_90_percent_interval(self):
+        # added after the light QA (12-22-2026): swapping the 90% t value for the 95% one used to pass every test.
+        # Here the 95% upper bound is 2.16 (> 2.0) but the 90% upper bound is 1.91 (< 2.0), so only the 90% interval is EQUIVALENT.
+        d = [-1.0, 0.5, 1.3, 1.5, 1.7, 2.0]
+        c = a.contrast(d)
+        m = sum(d) / 6
+        se = (sum((x - m) ** 2 for x in d) / 5) ** 0.5 / 6 ** 0.5
+        self.assertAlmostEqual(c["hi90"], m + 2.015048 * se, places=9)
+        self.assertAlmostEqual(c["lo90"], m - 2.015048 * se, places=9)
+        self.assertGreater(c["hi"], 2.0)
+        self.assertLess(c["hi90"], 2.0)
+        self.assertEqual(a.drift_label(d), "WITHIN 2.0 PP; EQUIVALENT WITHIN ±2.0 PP")
+
+    def test_drift_threshold_is_2_pp_on_both_sides(self):
+        # added after the light QA: any threshold between about 1.0 and 3.0 used to pass.
+        self.assertEqual(a.drift_label([2.1, 1.9, 2.2, 2.0, 2.3, 2.1]), "DRIFT PRESENT")
+        self.assertEqual(a.drift_label([-2.1, -1.9, -2.2, -2.0, -2.3, -2.1]), "DRIFT PRESENT")
+        self.assertTrue(a.drift_label([1.9, 1.7, 2.0, 1.8, 1.9, 1.8]).startswith("WITHIN 2.0 PP"))
+        self.assertTrue(a.drift_label([-1.9, -1.7, -2.0, -1.8, -1.9, -1.8]).startswith("WITHIN 2.0 PP"))
+
 
 class SyntheticRunTest(unittest.TestCase):
     def check(self, d_pp, verdict):

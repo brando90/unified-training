@@ -151,6 +151,10 @@ rows = [exposure(r) for r in rc12]
 print("  Exp 12 jr1 on H200: " + ", ".join(f"{k.upper()} {st.mean(r[k] for r in rows):.0f}" for k in ("pt", "sft", "dpo", "rl"))
       + f" (RL range {min(r['rl'] for r in rows)}-{max(r['rl'] for r in rows)}; six seeds; compare Exp 03 jr1 on H100 above); controller actions per cell {min(r['actions'] for r in rc12)}-{max(r['actions'] for r in rc12)}, "
       f"charged work {min(r['work_total'] for r in rc12)}-{max(r['work_total'] for r in rc12)}")
+r10 = os.path.join(ROOT, "experiments/10_lr_matched_controls_snap_start_13Dec2026/collected/runs10")
+rows10 = [exposure(json.load(open(os.path.join(r10, f"seq5e6_s{s}", "receipt.json")))) for s in S6]
+print("  Exp 10 sequential at lr 5e-6 on H200 (the comparator of the Exp 12 contrast): " + ", ".join(f"{k.upper()} {st.mean(r[k] for r in rows10):.0f}" for k in ("pt", "sft", "dpo", "rl"))
+      + f" (RL range {min(r['rl'] for r in rows10)}-{max(r['rl'] for r in rows10)}; six seeds; Exp 03 sequential at lr 1e-6 above has RL 138); Exp 12 jr1 RL steps / this RL mean = {st.mean(r['rl'] for r in rows) / st.mean(r['rl'] for r in rows10):.2f}")
 print("== Exp 10 drift tipping points (H200 penalty p subtracted from the contrast; the two measured anchors are -1.44 and -2.88 pp) ==")
 raw10 = open(os.path.join(ROOT, F10), "rb").read()
 if hashlib.sha256(raw10).hexdigest() != PIN10: raise SystemExit("HASH MISMATCH " + F10)
