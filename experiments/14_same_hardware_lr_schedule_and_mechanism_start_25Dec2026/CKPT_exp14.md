@@ -2,8 +2,8 @@
 
 **Status:** RUNNING on Sherlock (`H100_SXM5`)
 **Last updated:** 12-25-2026 (`America/Los_Angeles`)
-**Frozen PREREG / Amendment 01 commits:** `7b7b2d7` (`PREREG.md`), `8e1bec8` (`AMENDMENT_01.md`, frozen pre-execution while `57067819` was `PD` with `0` started cells)
-**Sherlock Slurm Array ID:** `57076513` (`--array=0-15`, `-p gpu -C GPU_SKU:H100_SXM5`, `-t 06:00:00`, 16 cells; replaces cancelled `PD` `57067819`)
+**Frozen PREREG / Amendment 01 commits:** `7b7b2d7` (`PREREG.md`), `a642f76` (`AMENDMENT_01.md` + QA-hardened `cells14.sbatch`, frozen pre-execution while prior `PD` arrays had `0` started cells)
+**Sherlock Slurm Array ID:** `57077523` (`--array=0-15`, `-p gpu -C GPU_SKU:H100_SXM5`, `-t 06:00:00`, 16 cells; replaces cancelled `PD` `57067819` / `57076513`)
 **Sherlock state directory:** `/scratch/users/brando9/ut_jr1/exp14/`
 **Notifier:** Antigravity (plus Slurm `--mail-type=END,FAIL` to `brando.science@gmail.com`)
 

@@ -1,7 +1,7 @@
 # Exp 14 Results: Same-Hardware H100 Equal-LR Controls & Second Microbatch Schedule
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/14_same_hardware_lr_schedule_and_mechanism_start_25Dec2026/results.md>
-**Status:** QUEUED / RUNNING — `0/16` cells complete so far (Sherlock Slurm Array `57076513`, `-p gpu -C GPU_SKU:H100_SXM5`, `-t 06:00:00`, submitted 12-25-2026 after freezing [`PREREG.md`](PREREG.md) at `7b7b2d7` and [`AMENDMENT_01.md`](AMENDMENT_01.md) at `8e1bec8`; replaces cancelled `PD` `57067819`).
+**Status:** QUEUED / RUNNING — `0/16` cells complete so far (Sherlock Slurm Array `57077523`, `-p gpu -C GPU_SKU:H100_SXM5`, `-t 06:00:00`, submitted 12-25-2026 after freezing [`PREREG.md`](PREREG.md) at `7b7b2d7` and QA-hardened [`AMENDMENT_01.md`](AMENDMENT_01.md) at `a642f76`; replaces cancelled `PD` `57067819` / `57076513`).
 **Last updated:** 12-25-2026 (`America/Los_Angeles`)
 
 ## Denominator & Live Tracking

@@ -1,7 +1,7 @@
 # Exp 16 Results: Causal Isolation of Within-RL Learning Rate, KL Regularization & Policy Entropy/KL Trajectory
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/16_rl_mechanism_lr_kl_entropy_start_25Dec2026/results.md>
-**Status:** Pre-registered (`PREREG.md` frozen 12-25-2026 at commit `8e1bec8` pre-execution); `0/9` Sherlock `H100_SXM5` cells complete (Slurm array `57076742`, `-p gpu -C GPU_SKU:H100_SXM5`, `-t 06:00:00`).
+**Status:** Pre-registered (`PREREG.md` + QA-hardened Schulman $k_3$ KL + `M1` NLL frozen 12-25-2026 at commit `a642f76` pre-execution); `0/9` Sherlock `H100_SXM5` cells complete (Slurm array `57077556`, `-p gpu -C GPU_SKU:H100_SXM5`, `-t 06:00:00`).
 **Last updated:** 12-25-2026 (`America/Los_Angeles`).
 
 ## Denominator & Cell Status (`0/9` complete)
