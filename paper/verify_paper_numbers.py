@@ -133,7 +133,14 @@ for k in ("C1_stage_sorted_minus_interleaved_pooled6", "C2_stage_sorted_minus_jo
     c = a13["contrasts"][k]; m = c["metrics"]
     print(f"  {k:44s} n={c['n']} {c['verdict']:8s} strict={m['strict_em']['mean']:+.2f} len={m['lenient']['mean']:+.2f} "
           f"ext={m['acc_extractable']['mean']:+.2f} pr={m['pass_rate']['mean']:+.2f}[{m['pass_rate']['lo']:+.2f},{m['pass_rate']['hi']:+.2f}] "
-          f"nll={m['nll_tok']['mean']:+.3f}[{m['nll_tok']['lo']:+.3f},{m['nll_tok']['hi']:+.3f}] p={m['strict_em']['p_signflip']:.5f}")
+          f"p8={m['pass8']['mean']:+.2f} m8={m['maj8']['mean']:+.2f} "
+          f"nll={m['nll_tok']['mean']:+.3f}[{m['nll_tok']['lo']:+.3f},{m['nll_tok']['hi']:+.3f}] "
+          f"nll_ans={m['nll_ans']['mean']:+.3f}[{m['nll_ans']['lo']:+.3f},{m['nll_ans']['hi']:+.3f}] p={m['strict_em']['p_signflip']:.5f}")
+print("  Exp 13 C7 (* - base) format-driven checks:")
+for meth in ("jr1", "replay", "sequential", "aioli", "fixed_joint", "smooth_joint"):
+    k = f"C7_{meth}_minus_base"; c = a13["contrasts"][k]; m = c["metrics"]; fmt = c.get("format") or {}
+    print(f"    {k:28s} {c['verdict']:8s} strict={m['strict_em']['mean']:+.2f} len={m['lenient']['mean']:+.2f} "
+          f"pr={m['pass_rate']['mean']:+.2f} fmt_driven={fmt.get('format_driven')} len/str={fmt.get('lenient_over_strict')}")
 ib = a13["item_bootstrap_C1"]
 print("  C1 item bootstrap (n=1319, 10k draws):",
       ", ".join(f"{k}={ib[k]['mean']:+.3f}[{ib[k]['lo']:+.3f},{ib[k]['hi']:+.3f}]" for k in ("strict_em", "lenient", "pass_rate", "nll_tok")))

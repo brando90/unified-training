@@ -54,3 +54,7 @@ def test_paired_stats_and_verdict():
     assert s["n_pos"] == 3
     assert abs(s["p_signflip"] - 0.25) < 1e-9
     assert s["lo"] > 0
+    assert len(A.EXPECTED_TAGS) == 16
+    s6 = A.paired_summary([8.0, 7.5, 9.0, 8.5, 7.0, 8.0])
+    assert abs(s6["p_signflip"] - 0.03125) < 1e-9
+    assert A._verdict_4pp(s6, require_p05=True) == "CONFIRMED"

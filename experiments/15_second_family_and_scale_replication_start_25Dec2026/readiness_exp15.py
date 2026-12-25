@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""Exp 15 H100 readiness gate for second-family and larger-scale base models.
-
-Probes ungated Apache-2.0 base models:
-  1. allenai/OLMo-2-0425-1B  (second model family, 1.5B, AI2 OLMo-2)
-  2. HuggingFaceTB/SmolLM2-1.7B (second model family, 1.7B, Llama-like)
-  3. Qwen/Qwen2.5-3B         (2x larger scale within Qwen)
-
-For each model, records:
-  - exact HF commit revision sha
-  - parameter count and tokenizer pad/eos tokens
-  - greedy GSM8K accuracy on 128 dev_gsm8k items (jr1 prompt + exact_reward)
-  - RL reward-variance informative-group fraction on 16 rl/train prompts (group_size=8, T=1.0)
-  - peak H100 VRAM during a 1-step fp32-AdamW + bf16-ref forward/backward smoke test
+"""Exp 15 H100 readiness gate (hardened per Stage 2 agy QA):
+  1. Realistic worst-case DPO (8x1024) and RL (16x1024, 32x1024, 32x1536) VRAM tests
+     using jr1.common.head_token_logps + fp32 AdamW + bf16 frozen reference.
+  2. Non-Qwen BOS tokenizer ablation: evaluates dev_gsm8k (n=128) and rl/train (16x8)
+     BOTH with add_special_tokens=False (jr1 default) AND with explicit BOS prefix
+     whenever tok.bos_token_id is not None.
+  3. Production-faithful generation (stop_strings matching jr1.evaluate, max_new_tokens=1024)
+     and explicit readiness thresholds: dev_gsm8k >= 10%, rl_informative >= 25%,
+     dpo_8x1024_ok, rl_32x1024_ok.
 """
 from __future__ import annotations
 
@@ -24,14 +20,30 @@ import time
 from pathlib import Path
 
 import torch
-from huggingface_hub import HfApi, snapshot_download
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 CANDIDATES = [
     "allenai/OLMo-2-0425-1B",
     "HuggingFaceTB/SmolLM2-1.7B",
     "Qwen/Qwen2.5-3B",
 ]
+STOP = ["\nProblem:", "\nSolve the problem."]
+THRESHOLDS = {
+    "min_dev_gsm8k_acc_pct": 10.0,
+    "min_rl_informative_frac": 0.25,
+}
+
+
+def evaluate_readiness_gate(report: dict) -> dict:
+    """Pure deterministic readiness gate check (unit-tested on CPU)."""
+    best_eval = max(report["eval_modes"].values(), key=lambda x: x["dev_gsm8k_acc_pct"])
+    vram = report["vram_tests"]
+    checks = {
+        "dev_gsm8k_ge_10pct": best_eval["dev_gsm8k_acc_pct"] >= THRESHOLDS["min_dev_gsm8k_acc_pct"],
+        "rl_informative_ge_25pct": best_eval["rl_informative_frac"] >= THRESHOLDS["min_rl_informative_frac"],
+        "dpo_8x1024_ok": bool(vram.get("dpo_8x1024", {}).get("ok")),
+        "rl_32x1024_ok": bool(vram.get("rl_32x1024", {}).get("ok")),
+    }
+    return {"passed": all(checks.values()), "checks": checks, "best_mode": best_eval["mode"]}
 
 
 def load_jsonl(path: Path, limit: int) -> list[dict]:
@@ -45,50 +57,45 @@ def load_jsonl(path: Path, limit: int) -> list[dict]:
     return rows
 
 
-def probe_model(model_id: str, data_root: Path, hf_home: Path, n_eval: int = 128, n_rl: int = 16) -> dict:
-    sys.path.insert(0, "/scratch/users/brando9/ut_jr1/code/experiments/03_qwen_joint_reasoning_retention/expt_v1")
-    from jr1 import common as C
+def encode_prompts(tok, prompts: list[str], prepend_bos: bool, device) -> dict:
+    ids_list = []
+    for p in prompts:
+        ids = tok.encode(p, add_special_tokens=False)
+        if prepend_bos and tok.bos_token_id is not None:
+            ids = [tok.bos_token_id] + ids
+        ids_list.append(ids)
+    max_len = max(len(x) for x in ids_list)
+    pad = tok.pad_token_id
+    padded = [[pad] * (max_len - len(x)) + x for x in ids_list]
+    attn = [[0] * (max_len - len(x)) + [1] * len(x) for x in ids_list]
+    return {
+        "input_ids": torch.tensor(padded, dtype=torch.long, device=device),
+        "attention_mask": torch.tensor(attn, dtype=torch.long, device=device),
+    }
 
-    t0 = time.monotonic()
-    api = HfApi()
-    info = api.model_info(model_id)
-    rev = info.sha
-    local_dir = snapshot_download(model_id, revision=rev, cache_dir=str(hf_home / "hub"))
 
-    tok = AutoTokenizer.from_pretrained(local_dir)
-    had_pad = tok.pad_token_id is not None
-    if tok.pad_token_id is None:
-        tok.pad_token = tok.eos_token
-    tok.padding_side = "left"
-
-    device = torch.device("cuda:0")
-    torch.cuda.reset_peak_memory_stats(device)
-    model = AutoModelForCausalLM.from_pretrained(
-        local_dir, dtype=torch.bfloat16, attn_implementation="sdpa"
-    ).to(device).eval()
-    n_params = sum(p.numel() for p in model.parameters())
-
-    # 1. Greedy GSM8K on dev_gsm8k (no test-set peeking!)
-    dev_rows = load_jsonl(data_root / "gsm8k_dev" / "tune.jsonl", n_eval)
+def eval_mode(model, tok, dev_rows, rl_rows, prepend_bos: bool, device, C) -> dict:
+    mode = "with_bos" if prepend_bos else "no_bos"
     correct = 0
     extractable = 0
     bs = 16
     with torch.no_grad():
         for i in range(0, len(dev_rows), bs):
             batch = dev_rows[i : i + bs]
-            prompts = [C.prompt(r["question"]) for r in batch]
-            enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(device)
+            enc = encode_prompts(tok, [C.prompt(r["question"]) for r in batch], prepend_bos, device)
             out = model.generate(
                 **enc,
-                max_new_tokens=512,
+                max_new_tokens=1024,
                 do_sample=False,
                 pad_token_id=tok.pad_token_id,
                 eos_token_id=tok.eos_token_id,
+                stop_strings=STOP,
+                tokenizer=tok,
             )
             gen_ids = out[:, enc["input_ids"].shape[1] :]
             for ids, row in zip(gen_ids, batch):
                 text = tok.decode(ids, skip_special_tokens=True)
-                for s in ("\nProblem:", "\nSolve the problem."):
+                for s in STOP:
                     if s in text:
                         text = text.split(s, 1)[0]
                 gold = C.extract_answer(row["answer"])
@@ -98,17 +105,14 @@ def probe_model(model_id: str, data_root: Path, hf_home: Path, n_eval: int = 128
                 if pred is not None and pred == gold:
                     correct += 1
 
-    # 2. RL reward-variance probe on rl/train (16 prompts x 8 rollouts)
-    rl_rows = load_jsonl(data_root / "rl" / "train.jsonl", n_rl)
     inf_groups = 0
     mean_pass = 0.0
     with torch.no_grad():
         for row in rl_rows:
-            p = C.prompt(row["question"])
-            enc = tok([p] * 8, return_tensors="pt", padding=True, add_special_tokens=False).to(device)
+            enc = encode_prompts(tok, [C.prompt(row["question"])] * 8, prepend_bos, device)
             out = model.generate(
                 **enc,
-                max_new_tokens=512,
+                max_new_tokens=1024,
                 do_sample=True,
                 temperature=1.0,
                 top_p=1.0,
@@ -121,7 +125,7 @@ def probe_model(model_id: str, data_root: Path, hf_home: Path, n_eval: int = 128
             rews = []
             for ids in gen_ids:
                 text = tok.decode(ids, skip_special_tokens=True)
-                for s in ("\nProblem:", "\nSolve the problem."):
+                for s in STOP:
                     if s in text:
                         text = text.split(s, 1)[0]
                 rews.append(1.0 if C.extract_answer(text) == gold else 0.0)
@@ -129,49 +133,8 @@ def probe_model(model_id: str, data_root: Path, hf_home: Path, n_eval: int = 128
             if len(set(rews)) > 1:
                 inf_groups += 1
     mean_pass /= len(rl_rows)
-
-    # 3. Peak VRAM smoke test with fp32 master + AdamW + bf16 frozen ref + grad checkpointing
-    del model
-    gc.collect()
-    torch.cuda.empty_cache()
-    torch.cuda.reset_peak_memory_stats(device)
-    vram_ok = True
-    vram_err = None
-    peak_gb = 0.0
-    try:
-        pol = AutoModelForCausalLM.from_pretrained(
-            local_dir, dtype=torch.float32, attn_implementation="sdpa"
-        ).to(device).train()
-        pol.config.use_cache = False
-        pol.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-        ref = AutoModelForCausalLM.from_pretrained(
-            local_dir, dtype=torch.bfloat16, attn_implementation="sdpa"
-        ).to(device).eval().requires_grad_(False)
-        opt = torch.optim.AdamW(pol.parameters(), lr=5e-6)
-        x = torch.randint(0, min(1000, tok.vocab_size), (4, 512), device=device)
-        with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-            loss = pol(input_ids=x, labels=x).loss
-            with torch.no_grad():
-                _ = ref(input_ids=x).logits
-        loss.backward()
-        opt.step()
-        opt.zero_grad(set_to_none=True)
-        peak_gb = torch.cuda.max_memory_allocated(device) / (1024 ** 3)
-        del pol, ref, opt, x, loss
-    except Exception as exc:
-        vram_ok = False
-        vram_err = f"{type(exc).__name__}: {exc}"
-        peak_gb = torch.cuda.max_memory_allocated(device) / (1024 ** 3)
-    gc.collect()
-    torch.cuda.empty_cache()
-
     return {
-        "model_id": model_id,
-        "revision": rev,
-        "local_dir": local_dir,
-        "n_params": n_params,
-        "had_pad_token": had_pad,
-        "eos_token": tok.eos_token,
+        "mode": mode,
         "dev_gsm8k_n": len(dev_rows),
         "dev_gsm8k_correct": correct,
         "dev_gsm8k_acc_pct": 100.0 * correct / len(dev_rows),
@@ -180,11 +143,107 @@ def probe_model(model_id: str, data_root: Path, hf_home: Path, n_eval: int = 128
         "rl_informative_groups": inf_groups,
         "rl_informative_frac": inf_groups / len(rl_rows),
         "rl_mean_pass_pct": 100.0 * mean_pass,
-        "fp32_adamw_bf16_ref_ok": vram_ok,
-        "fp32_adamw_peak_gb": round(peak_gb, 2),
-        "vram_err": vram_err,
+    }
+
+
+def run_vram_tests(local_dir: str, vocab_size: int, device, C) -> dict:
+    from transformers import AutoModelForCausalLM
+
+    out = {}
+    pol = AutoModelForCausalLM.from_pretrained(local_dir, dtype=torch.float32, attn_implementation="sdpa").to(device).train()
+    pol.config.use_cache = False
+    pol.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    ref = AutoModelForCausalLM.from_pretrained(local_dir, dtype=torch.bfloat16, attn_implementation="sdpa").to(device).eval().requires_grad_(False)
+    opt = torch.optim.AdamW(pol.parameters(), lr=5e-6)
+    decoder = getattr(pol, pol.base_model_prefix)
+    ref_dec = getattr(ref, ref.base_model_prefix)
+
+    shapes = [
+        ("dpo_8x1024", 8, 1024, True),
+        ("rl_16x1024", 16, 1024, False),
+        ("rl_32x1024", 32, 1024, False),
+        ("rl_32x1536", 32, 1536, False),
+    ]
+    for name, bsz, seqlen, with_ref in shapes:
+        gc.collect()
+        torch.cuda.empty_cache()
+        torch.cuda.reset_peak_memory_stats(device)
+        ok, err = True, None
+        try:
+            x = torch.randint(0, min(1000, vocab_size), (bsz, seqlen), device=device)
+            attn = torch.ones_like(x)
+            labels = x.clone()
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                hidden = decoder(input_ids=x, attention_mask=attn, use_cache=False).last_hidden_state
+            lp, valid = C.head_token_logps(hidden, pol.get_output_embeddings(), labels, torch.bfloat16)
+            loss = -lp.sum() / valid.sum().clamp_min(1)
+            if with_ref:
+                with torch.no_grad(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                    rh = ref_dec(input_ids=x, attention_mask=attn, use_cache=False).last_hidden_state
+                    _ = C.head_token_logps(rh, ref.get_output_embeddings(), labels, torch.bfloat16)
+            loss.backward()
+            opt.step()
+            opt.zero_grad(set_to_none=True)
+            del x, attn, labels, hidden, lp, valid, loss
+        except Exception as exc:
+            ok = False
+            err = f"{type(exc).__name__}: {exc}"
+            opt.zero_grad(set_to_none=True)
+        peak_gb = round(torch.cuda.max_memory_allocated(device) / (1024 ** 3), 2)
+        out[name] = {"ok": ok, "peak_gb": peak_gb, "err": err}
+    del pol, ref, opt
+    gc.collect()
+    torch.cuda.empty_cache()
+    return out
+
+
+def probe_model(model_id: str, data_root: Path, hf_home: Path, n_eval: int = 128, n_rl: int = 16) -> dict:
+    from huggingface_hub import HfApi, snapshot_download
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    sys.path.insert(0, "/scratch/users/brando9/ut_jr1/code/experiments/03_qwen_joint_reasoning_retention/expt_v1")
+    from jr1 import common as C
+
+    t0 = time.monotonic()
+    info = HfApi().model_info(model_id)
+    rev = info.sha
+    local_dir = snapshot_download(model_id, revision=rev, cache_dir=str(hf_home / "hub"))
+
+    tok = AutoTokenizer.from_pretrained(local_dir)
+    had_pad = tok.pad_token_id is not None
+    if tok.pad_token_id is None:
+        tok.pad_token = tok.eos_token
+
+    device = torch.device("cuda:0")
+    model = AutoModelForCausalLM.from_pretrained(local_dir, dtype=torch.bfloat16, attn_implementation="sdpa").to(device).eval()
+    n_params = sum(p.numel() for p in model.parameters())
+
+    dev_rows = load_jsonl(data_root / "gsm8k_dev" / "tune.jsonl", n_eval)
+    rl_rows = load_jsonl(data_root / "rl" / "train.jsonl", n_rl)
+
+    eval_modes = {"no_bos": eval_mode(model, tok, dev_rows, rl_rows, False, device, C)}
+    if tok.bos_token_id is not None and tok.bos_token_id != tok.eos_token_id:
+        eval_modes["with_bos"] = eval_mode(model, tok, dev_rows, rl_rows, True, device, C)
+
+    del model
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    vram_tests = run_vram_tests(local_dir, tok.vocab_size, device, C)
+    report = {
+        "model_id": model_id,
+        "revision": rev,
+        "local_dir": local_dir,
+        "n_params": n_params,
+        "had_pad_token": had_pad,
+        "bos_token": tok.bos_token,
+        "eos_token": tok.eos_token,
+        "eval_modes": eval_modes,
+        "vram_tests": vram_tests,
         "wall_s": round(time.monotonic() - t0, 1),
     }
+    report["gate"] = evaluate_readiness_gate(report)
+    return report
 
 
 def main() -> int:
