@@ -13,6 +13,7 @@
 9 & 12-14-2026 & 10 & 11/11 H200 cells complete; H10-A1 DIRECTION HOLDS (interval not interpreted because the hardware-drift check failed): J-R1 beats sequential re-run at 5e-6 by +3.71 pp [+0.43, +7.00] GSM8K ($n=6$, 5/6, p=0.094); H10-B1 WEAKENED: stage\_sorted beats interleaved at its own lower lr (1e-6) by +7.51 pp [+3.90, +11.11] ($n=3$, 3/3) but its lower bound misses the +4 pp threshold by 0.10 pp; both carry the cross-hardware UNRELIABLE flag (replay anchor $-$2.88 pp). \\
 10 & 12-20-2026 & 11 & CPU-only audit of the arXiv and SDR (Stanford Digital Repository) candidate: 0 credentials in 687 files, but 165 per-item dumps (46.7 MB) were tracked against repository policy (since archived outside Git and removed from main) and personal and cluster identifiers remain; four-seat mega QA of the pre-fix commit returned DO-NOT-MERGE from all four seats with no arithmetic error, every agent-fixable finding is fixed, and the author-only items (B5, licensing, scrub, title, tag) stay open. \\
 11 & 12-22-2026 & 12 & 6/6 SNAP H200 cells complete; H12-1 SAME-HARDWARE CONFIRMED: J-R1 beats the lr-matched sequential baseline on the same H200 stack by +4.51 pp [+1.66, +7.36] GSM8K ($n=6$, 6/6 seeds, exact sign-flip $p=0.03125$); H12-2 six-seed J-R1 drift (H200 minus H100) +0.80 pp [$-$0.32, +1.91], within 2.0 pp. \\
+12 & 12-25-2026 & 13 & 53/53 Sherlock cells verified PASS (Amendment 01 CPU rescore, 0/14 verdicts changed): C1 \texttt{stage\_sorted} $-$ \texttt{interleaved} (+10.12 pp strict EM) is NOT format-driven (lenient +10.02 pp, $k=8$ pass-rate +14.27 pp [+12.50, +16.04], $n=1{,}319$ item bootstrap confirms), while per-token gold NLL REVERSES ($-$0.464 nats [$-$0.571, $-$0.357], $p=0.03125$); same NLL reversal holds for staged replay in C4 and C6. \\
 \bottomrule
 \end{longtable}
 
@@ -70,3 +71,8 @@
 \section{J-R1 Same-Hardware Control: the Advantage over Learning-Rate-Matched Sequential on One GPU Type (12-22-2026)}
 \ResultMeta{11}{12}{12-22-2026 22:44}{12_jr1_h200_same_hardware_control_start_21Dec2026}
 \input{results/12_jr1_h200_same_hardware_control_start_21Dec2026}
+
+\clearpage
+\section{Continuous-Metric and Format-Robust Re-Evaluation of Retained Checkpoints (12-25-2026)}
+\ResultMeta{12}{13}{12-25-2026 15:20}{13_continuous_metric_reeval_of_retained_checkpoints_start_21Dec2026}
+\input{results/13_continuous_metric_reeval_of_retained_checkpoints_start_21Dec2026}

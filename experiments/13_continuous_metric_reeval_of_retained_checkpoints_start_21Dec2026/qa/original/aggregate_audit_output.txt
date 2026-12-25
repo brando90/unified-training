@@ -1,0 +1,109 @@
+DENOMINATOR expected 53 metrics 53 missing [] extra []
+DONE missing ['base_8shot']
+ENV separate mismatches ['exp03_smooth_joint_s1106']
+HASH evaluator_sha256 mismatches []
+HASH metrics_sha256 mismatches []
+ENV gsm8k_sha256 {'"153639f96ac7036a5b2f3e89da8b0ba097147774a6ec27f8ed3f2509b779f8c8"': 53}
+ENV torch {'"2.6.0+cu124"': 53}
+ENV transformers {'"4.57.6"': 53}
+ENV python {'"3.12.1"': 53}
+ENV sample_seeds {'[9100, 9101, 9102, 9103, 9104, 9105, 9106, 9107]': 53}
+ENV temperature {'0.7': 53}
+ENV top_p {'1.0': 53}
+ENV math_verify {'true': 53}
+MODEL hash missing []
+FULL metric cells 52 parity true 52
+FULL n values Counter({1319: 52})
+M4 n 1319 M4 keys ['env', 'm4', 'tag']
+
+M0(b) REGENERATION
+exp08_interleaved_s1104 NVIDIA GeForce RTX 3090 stored 883 rescored 883 regen 872 item_agree 1254 text_identical 813
+exp08_interleaved_s1105 NVIDIA GeForce RTX 3090 stored 831 rescored 831 regen 834 item_agree 1252 text_identical 824
+exp08_interleaved_s1106 NVIDIA GeForce RTX 3090 stored 820 rescored 820 regen 817 item_agree 1252 text_identical 830
+exp08_stage_sorted_s1104 Tesla V100S-PCIE-32GB stored 959 rescored 959 regen 956 item_agree 1276 text_identical 854
+exp08_stage_sorted_s1105 Tesla V100-PCIE-32GB stored 983 rescored 983 regen 985 item_agree 1251 text_identical 707
+exp08_stage_sorted_s1106 NVIDIA GeForce RTX 3090 stored 984 rescored 984 regen 986 item_agree 1243 text_identical 734
+exp08_joint_prefix_rl_tail_s1104 NVIDIA GeForce RTX 3090 stored 966 rescored 966 regen 970 item_agree 1279 text_identical 876
+exp08_joint_prefix_rl_tail_s1105 NVIDIA GeForce RTX 3090 stored 926 rescored 926 regen 930 item_agree 1255 text_identical 839
+exp08_joint_prefix_rl_tail_s1106 NVIDIA GeForce RTX 3090 stored 973 rescored 973 regen 976 item_agree 1270 text_identical 811
+exp04_interleaved_s1101 NVIDIA GeForce RTX 3090 stored 840 rescored 840 regen 844 item_agree 1271 text_identical 822
+exp04_interleaved_s1102 NVIDIA GeForce RTX 3090 stored 836 rescored 836 regen 840 item_agree 1237 text_identical 849
+exp04_interleaved_s1103 NVIDIA GeForce RTX 3090 stored 821 rescored 821 regen 834 item_agree 1242 text_identical 853
+exp04_stage_sorted_s1101 Tesla V100-PCIE-32GB stored 957 rescored 957 regen 958 item_agree 1258 text_identical 809
+exp04_stage_sorted_s1102 NVIDIA GeForce RTX 3090 stored 995 rescored 995 regen 990 item_agree 1284 text_identical 836
+exp04_stage_sorted_s1103 NVIDIA GeForce RTX 3090 stored 954 rescored 954 regen 958 item_agree 1271 text_identical 824
+exp03_base Tesla V100S-PCIE-32GB stored 799 rescored 799 regen 803 item_agree 1167 text_identical 462
+
+WALL TIME FROM metrics.json (M4 has no wall_s)
+NVIDIA GeForce RTX 3090 43 cells 23.0906 h
+Tesla V100-PCIE-32GB 5 cells 8.5738 h
+Tesla V100S-PCIE-32GB 4 cells 6.2509 h
+total measured wall 37.9152 h; missing wall_s ['base_8shot']
+
+CONTRASTS FROM ANALYSIS
+C1_stage_sorted_minus_interleaved_pooled6 n 6 verdict FAILS paper + strict 10.121304 [7.482139, 12.760469] p 0.03125 NLL_raw_diff 0.463908 required {'nll_tok': 'reverses', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format {'lenient_over_strict': 0.9900124843945073, 'acc_extractable_over_strict': 0.9815160393556787, 'format_driven': False}
+C1a_exp04_only n 3 verdict FAILS paper + strict 10.336113 [6.343886, 14.32834] p 0.25 NLL_raw_diff 0.445875 required {'nll_tok': 'reverses', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format {'lenient_over_strict': 0.9877750611246948, 'acc_extractable_over_strict': 0.966619741586695, 'format_driven': False}
+C1b_exp08_only n 3 verdict FAILS paper + strict 9.906495 [0.918885, 18.894104] p 0.25 NLL_raw_diff 0.48194 required {'nll_tok': 'reverses', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format {'lenient_over_strict': 0.9923469387755103, 'acc_extractable_over_strict': 0.997058350038113, 'format_driven': False}
+C2_stage_sorted_minus_joint_prefix_rl_tail n 3 verdict SURVIVES paper 0 strict 1.541572 [-4.674432, 7.757576] p 0.5 NLL_raw_diff 0.073782 required {'nll_tok': 'survives', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format None
+C3_jr1_minus_sequential n 6 verdict SURVIVES paper + strict 2.906242 [1.338495, 4.47399] p 0.03125 NLL_raw_diff -0.020433 required {'nll_tok': 'survives', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format {'lenient_over_strict': 1.0000000000000004, 'acc_extractable_over_strict': 1.013968422425627, 'format_driven': False}
+C4_jr1_minus_replay n 6 verdict FAILS paper - strict -2.135456 [-3.43252, -0.838392] p 0.03125 NLL_raw_diff -0.090237 required {'nll_tok': 'reverses', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format {'lenient_over_strict': 0.9763313609467452, 'acc_extractable_over_strict': 0.9842042988399241, 'format_driven': False}
+C5_aioli_minus_replay n 6 verdict PARTIAL paper 0 strict -0.60652 [-2.771452, 1.558412] p 0.625 NLL_raw_diff -0.08748 required {'nll_tok': 'new', 'pass_rate': 'new', 'lenient': 'survives', 'acc_extractable': 'survives'} format None
+C6_replay_minus_sequential n 6 verdict FAILS paper + strict 5.041698 [3.195049, 6.888348] p 0.03125 NLL_raw_diff 0.069804 required {'nll_tok': 'reverses', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format {'lenient_over_strict': 0.9899749373433584, 'acc_extractable_over_strict': 1.001361563062259, 'format_driven': False}
+C7_jr1_minus_base n 6 verdict PARTIAL paper + strict 2.615618 [1.526157, 3.705079] p 0.03125 NLL_raw_diff -0.098948 required {'nll_tok': 'survives', 'pass_rate': 'survives', 'lenient': 'attenuated', 'acc_extractable': 'survives'} format {'lenient_over_strict': 0.3043478260869584, 'acc_extractable_over_strict': 2.470481539954983, 'format_driven': True}
+C7_replay_minus_base n 6 verdict PARTIAL paper + strict 4.751074 [3.061289, 6.440859] p 0.03125 NLL_raw_diff -0.008711 required {'nll_tok': 'attenuated', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format {'lenient_over_strict': 0.6063829787234054, 'acc_extractable_over_strict': 1.8024473544537989, 'format_driven': False}
+C7_sequential_minus_base n 6 verdict FAILS paper 0 strict -0.290624 [-0.973971, 0.392723] p 0.3125 NLL_raw_diff -0.078515 required {'nll_tok': 'new', 'pass_rate': 'new', 'lenient': 'new', 'acc_extractable': 'new'} format None
+C7_aioli_minus_base n 6 verdict SURVIVES paper + strict 4.144554 [3.363917, 4.925191] p 0.03125 NLL_raw_diff -0.096191 required {'nll_tok': 'survives', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format {'lenient_over_strict': 0.5701219512195128, 'acc_extractable_over_strict': 1.9134991750489172, 'format_driven': False}
+C7_fixed_joint_minus_base n 6 verdict SURVIVES paper + strict 3.234774 [2.409975, 4.059572] p 0.03125 NLL_raw_diff -0.097761 required {'nll_tok': 'survives', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format {'lenient_over_strict': 0.44140624999999994, 'acc_extractable_over_strict': 2.188494786603104, 'format_driven': True}
+C7_smooth_joint_minus_base n 6 verdict SURVIVES paper + strict 4.018196 [3.152457, 4.883934] p 0.03125 NLL_raw_diff -0.088653 required {'nll_tok': 'survives', 'pass_rate': 'survives', 'lenient': 'survives', 'acc_extractable': 'survives'} format {'lenient_over_strict': 0.5566037735849059, 'acc_extractable_over_strict': 1.982345345682176, 'format_driven': False}
+
+C1 ITEM BOOTSTRAP (recorded; raw items not in aggregate archive)
+{
+ "lenient": {
+  "class": "+",
+  "hi": 11.498610058124843,
+  "lo": 8.554460449835734,
+  "mean": 10.020217336365935,
+  "n_items": 1319
+ },
+ "nll_tok": {
+  "class": "-",
+  "hi": -0.452691811809563,
+  "lo": -0.47487037080143596,
+  "mean": -0.4639078394545254,
+  "n_items": 1319
+ },
+ "pass_rate": {
+  "class": "+",
+  "hi": 15.271986353297953,
+  "lo": 13.28658074298711,
+  "mean": 14.27691432903715,
+  "n_items": 1319
+ },
+ "strict_em": {
+  "class": "+",
+  "hi": 11.599696739954512,
+  "lo": 8.642911296436694,
+  "mean": 10.121304018195604,
+  "n_items": 1319
+ }
+}
+C1 token correlation Pearson 0.5892787058185058 token gaps [53.52539802880972, 45.94844579226687, 38.624715693707344, 38.90295678544352, 73.72403335860498, 66.77179681576952]
+
+DUPLICATE DIFF
+{'gpu': ('Tesla V100-SXM2-32GB', 'Tesla V100-PCIE-32GB')}
+
+GPU PAIRS BY CONTRAST
+C1_stage_sorted_minus_interleaved_pooled6 same GPU 3 / 6
+C1a_exp04_only same GPU 2 / 3
+C1b_exp08_only same GPU 1 / 3
+C2_stage_sorted_minus_joint_prefix_rl_tail same GPU 1 / 3
+C3_jr1_minus_sequential same GPU 6 / 6
+C4_jr1_minus_replay same GPU 4 / 6
+C5_aioli_minus_replay same GPU 4 / 6
+C6_replay_minus_sequential same GPU 4 / 6
+C7_jr1_minus_base same GPU 0 / 6
+C7_replay_minus_base same GPU 1 / 6
+C7_sequential_minus_base same GPU 0 / 6
+C7_aioli_minus_base same GPU 0 / 6
+C7_fixed_joint_minus_base same GPU 1 / 6
+C7_smooth_joint_minus_base same GPU 0 / 6

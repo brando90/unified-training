@@ -116,4 +116,28 @@ for b in ["math500", "mmlu", "arc_easy", "nll"]:
     for tag, x in (("D", Db), ("delta", DLb)):
         m, lo, hi = vv.ci(x); f = "{:+.4f}" if b == "nll" else "{:+.2f}"
         print(f"  {b:8s} {tag:5s} {f.format(m)} [{f.format(lo)}, {f.format(hi)}] p={vv.signflip_p(x):.5f} ({sum(v > 0 for v in x)}/6 positive)")
+# ---- Exp 13 (Continuous-metric & format-robust re-evaluation, Amendment 01 corrected_v1): hash-pinned ----
+E13 = os.path.join(ROOT, "experiments/13_continuous_metric_reeval_of_retained_checkpoints_start_21Dec2026")
+F13A = os.path.join(E13, "qa/corrected_v1/analysis_exp13_corrected_v1.json")
+F13V = os.path.join(E13, "qa/corrected_v1/verify_exp13_corrected_v1.json")
+PIN13A = "aa0036e46155280945475d5360d724ab613a1546716e148b13dc2b331558d1ec"
+PIN13V = "16732784acfdf4e5d541c5f5f7ba8b4d0da31547eacf747d68a0321da2510140"
+raw13a, raw13v = open(F13A, "rb").read(), open(F13V, "rb").read()
+assert hashlib.sha256(raw13a).hexdigest() == PIN13A, "Exp 13 analysis hash mismatch"
+assert hashlib.sha256(raw13v).hexdigest() == PIN13V, "Exp 13 verify hash mismatch"
+a13, v13 = json.loads(raw13a), json.loads(raw13v)
+assert v13["status"] == "PASS" and v13["failures"] == [] and v13["denominator"] == {"total": 53, "full": 52, "parity_ok": 52}
+print("== Exp 13 (Amendment 01 corrected_v1): 53/53 cells, 52/52 parity PASS; hashes matched ==")
+for k in ("C1_stage_sorted_minus_interleaved_pooled6", "C2_stage_sorted_minus_joint_prefix_rl_tail",
+          "C3_jr1_minus_sequential", "C4_jr1_minus_replay", "C5_aioli_minus_replay", "C6_replay_minus_sequential"):
+    c = a13["contrasts"][k]; m = c["metrics"]
+    print(f"  {k:44s} n={c['n']} {c['verdict']:8s} strict={m['strict_em']['mean']:+.2f} len={m['lenient']['mean']:+.2f} "
+          f"ext={m['acc_extractable']['mean']:+.2f} pr={m['pass_rate']['mean']:+.2f}[{m['pass_rate']['lo']:+.2f},{m['pass_rate']['hi']:+.2f}] "
+          f"nll={m['nll_tok']['mean']:+.3f}[{m['nll_tok']['lo']:+.3f},{m['nll_tok']['hi']:+.3f}] p={m['strict_em']['p_signflip']:.5f}")
+ib = a13["item_bootstrap_C1"]
+print("  C1 item bootstrap (n=1319, 10k draws):",
+      ", ".join(f"{k}={ib[k]['mean']:+.3f}[{ib[k]['lo']:+.3f},{ib[k]['hi']:+.3f}]" for k in ("strict_em", "lenient", "pass_rate", "nll_tok")))
+m4 = json.load(open(os.path.join(E13, "collected/corrected_v1/out/base_8shot/metrics.json")))["m4"]
+print(f"  M4 base_8shot (disclosed extra-stop deviation): strict {m4['strict']}/{m4['n']} ({100*m4['strict']/m4['n']:.2f}%), "
+      f"lenient {m4['lenient']}/{m4['n']} ({100*m4['lenient']/m4['n']:.2f}%), extractable {m4['extractable']}/{m4['n']}")
 print("OK: hashes matched; numbers recomputed from raw cells")

@@ -1,0 +1,67 @@
+{
+ "tag": "exp03_smooth_joint_s1103",
+ "env": {
+  "tag": "exp03_smooth_joint_s1103",
+  "ckpt": "/scratch/users/brando9/ut_jr1/runs/03/smooth_joint_s1103/ckpt_100",
+  "evaluator_sha256": "2bf3bfd5e63454de18584b3692f6ad1f30bf9588b9f24e997c3fca54116c22c5",
+  "metrics_sha256": "3f3b2e723d9e21052517df522d45571aca0252d8db22dc59c8b407a31e029387",
+  "gsm8k_sha256": "153639f96ac7036a5b2f3e89da8b0ba097147774a6ec27f8ed3f2509b779f8c8",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.6",
+  "python": "3.12.1",
+  "sample_seeds": [
+   9100,
+   9101,
+   9102,
+   9103,
+   9104,
+   9105,
+   9106,
+   9107
+  ],
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "math_verify": true,
+  "model_sha256": "f12634013dc35e5301b0c28b537d3976240a01f6c0a4be3b6d88905ca05bb0f4"
+ },
+ "m0": {
+  "stored_summary_correct": 836,
+  "rescored_correct": 836,
+  "rescore_matches": true,
+  "stored_items_sha256": "5a775cc6ef6a5a3996436eeeb6cbcc32df2701634b3cc4ef977d07930c4f23f4"
+ },
+ "m1": {
+  "nll_tok_item_mean": 0.5768365188632506,
+  "nll_ans_item_mean": 0.06283332218851988
+ },
+ "m2": {
+  "mean_pass_rate": 0.5850075815011372,
+  "pass8": 0.8642911296436695,
+  "maj8": 0.7172100075815011,
+  "mean_pass_rate_lenient": 0.5863343442001516,
+  "pass8_lenient": 0.8642911296436695,
+  "truncated_per_round": [
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   2,
+   1
+  ],
+  "mean_gen_tokens_sampled": 97.60851023502653,
+  "max_new_sampled": 512
+ },
+ "m3": {
+  "strict_acc": 0.6338134950720242,
+  "extractable_frac": 0.9954510993176648,
+  "acc_among_extractable": 0.6367098248286367,
+  "lenient_acc": 0.6345716451857468,
+  "mean_gen_tokens_greedy": 99.47156937073541,
+  "n": 1319,
+  "n_extractable": 1313
+ },
+ "wall_s": 1435.1110620498657
+}

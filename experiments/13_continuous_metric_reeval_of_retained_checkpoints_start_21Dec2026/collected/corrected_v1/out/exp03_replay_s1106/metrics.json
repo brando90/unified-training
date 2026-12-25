@@ -1,0 +1,103 @@
+{
+ "env": {
+  "ckpt": "/scratch/users/brando9/ut_jr1/runs/03/replay_s1106/ckpt_100",
+  "evaluator_sha256": "2bf3bfd5e63454de18584b3692f6ad1f30bf9588b9f24e997c3fca54116c22c5",
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "gsm8k_sha256": "153639f96ac7036a5b2f3e89da8b0ba097147774a6ec27f8ed3f2509b779f8c8",
+  "math_verify": true,
+  "metrics_sha256": "3f3b2e723d9e21052517df522d45571aca0252d8db22dc59c8b407a31e029387",
+  "model_sha256": "6e7541bb843be270cf77ada9c6377bbd172979f0edfcc73623929553fa628fff",
+  "python": "3.12.1",
+  "sample_seeds": [
+   9100,
+   9101,
+   9102,
+   9103,
+   9104,
+   9105,
+   9106,
+   9107
+  ],
+  "tag": "exp03_replay_s1106",
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.6"
+ },
+ "m0": {
+  "cached_item_arrays_match_independent_rescore": true,
+  "item_rescore_all": true,
+  "item_rescore_matches": 1319,
+  "item_rescore_total": 1319,
+  "rescore_matches": true,
+  "rescored_correct": 837,
+  "stored_item_correct_available": true,
+  "stored_items_sha256": "e1c84597736810b615df344cf2cb763177d28abf2990e773145b9661867598ef",
+  "stored_summary_correct": 837
+ },
+ "m1": {
+  "nll_ans_item_mean": 0.042631449862949734,
+  "nll_tok_item_mean": 0.6535698333493176
+ },
+ "m2": {
+  "maj8": 0.7543593631539045,
+  "max_new_sampled": 512,
+  "mean_gen_tokens_sampled": 110.68233510235027,
+  "mean_pass_rate": 0.6034874905231236,
+  "mean_pass_rate_lenient": 0.6051933282789992,
+  "pass8": 0.8938589840788476,
+  "pass8_lenient": 0.8946171341925702,
+  "truncated_per_round": [
+   1,
+   0,
+   2,
+   2,
+   1,
+   1,
+   2,
+   1
+  ]
+ },
+ "m3": {
+  "acc_among_extractable": 0.6360182370820668,
+  "extractable_frac": 0.9977255496588324,
+  "lenient_acc": 0.6345716451857468,
+  "mean_gen_tokens_greedy": 112.16224412433662,
+  "n": 1319,
+  "n_extractable": 1316,
+  "stored_truncated_available": true,
+  "strict_acc": 0.6345716451857468,
+  "truncated": 3
+ },
+ "rescoring": {
+  "counts": {
+   "lenient_credited_truncated": 0,
+   "strict_credited_truncated": 0,
+   "truncated": 10
+  },
+  "original_items_sha256": "79cf6b264b6a889244418b8013327a5e48efe6c8993a5e12d695ee510827b3fc",
+  "original_metrics_sha256": "dcfa204168b2f4ee2cd98c120c296ec3f330cd10e0c9310ebd43eea59622d0e2",
+  "per_round_gpu": "unavailable in cached files",
+  "sample_alignment": "positional; cached samples contain no item ids",
+  "sample_sha256": [
+   "9176c6bca5a1b4efc23eb0d28341ceda84b28d1cd0d09f22bcfc8b83f4b54a30",
+   "efcf5cdbf85dff1edf9a09b9ec3a85a4c65e0bccb24c496d9077bd9805e87187",
+   "7a098306d5c7cb64a97d724f2399100bbaf8119aba5ce1217c1cd550d6c5099c",
+   "e4696ce488cbd9f31491f6cd00b7b05e837aa777b2a306fa5950d26737ac4f92",
+   "933c5cb865b3fdd6501a477fd7f3319191fb7917c1a5de14963d96d0678d3cdf",
+   "5df168b39498c21cd5fb0737ac8d9385f5355912321eb21ca9d04ecba364628b",
+   "25c13c1519e792bd881a5c1d9d27e409b2892b6b0ebb3a93bc1d029e4f725818",
+   "efb44e7993ca43f2cceac11c5c665079588f1ea8adb94b3bb4576d58f9ec7a7e"
+  ],
+  "scorer_versions": {
+   "latex2sympy2_extended": "1.11.0",
+   "math-verify": "0.9.0"
+  },
+  "script_sha256": "fae0808cebf35c31d7a99240316bd8c2560cd0e17697f625b353659049a6b8e9",
+  "separate_env_matches_metrics": true,
+  "separate_env_sha256": "7ed885a80e0365955db61a6294b370b7d85c105570505bfeb5489eb097a96b2a",
+  "version": "1.0.0"
+ },
+ "tag": "exp03_replay_s1106",
+ "wall_s": 4602.804237127304
+}

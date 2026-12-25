@@ -1,0 +1,50 @@
+{
+ "env": {
+  "ckpt": "/scratch/users/brando9/ut_jr1/models/base",
+  "evaluator_sha256": "2bf3bfd5e63454de18584b3692f6ad1f30bf9588b9f24e997c3fca54116c22c5",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "gsm8k_sha256": "153639f96ac7036a5b2f3e89da8b0ba097147774a6ec27f8ed3f2509b779f8c8",
+  "math_verify": true,
+  "metrics_sha256": "3f3b2e723d9e21052517df522d45571aca0252d8db22dc59c8b407a31e029387",
+  "model_sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796",
+  "python": "3.12.1",
+  "sample_seeds": [
+   9100,
+   9101,
+   9102,
+   9103,
+   9104,
+   9105,
+   9106,
+   9107
+  ],
+  "tag": "base_8shot",
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.6"
+ },
+ "m4": {
+  "extractable": 1241,
+  "lenient": 887,
+  "mean_gen_tokens": 130.30856709628506,
+  "n": 1319,
+  "strict": 864,
+  "truncated": 49
+ },
+ "rescoring": {
+  "generation_deviations": [
+   "cached generation used the extra stop '\\nQ:'; rescoring cannot undo that deviation"
+  ],
+  "original_items_sha256": "6ce559d4fd8abd7f314ca2f9fcfd6aca0ca696eed04f2bc81b1f74d6a571ad61",
+  "original_metrics_sha256": "ed07632631b6cfb6abb269ed19095ebf12a3e8a05bde65d8268086a46384e549",
+  "protocol_status": "DEVIATION_DISCLOSED_NOT_FROZEN_COMPLIANT",
+  "scorer_versions": {
+   "latex2sympy2_extended": "1.11.0",
+   "math-verify": "0.9.0"
+  },
+  "script_sha256": "fae0808cebf35c31d7a99240316bd8c2560cd0e17697f625b353659049a6b8e9",
+  "version": "1.0.0"
+ },
+ "tag": "base_8shot"
+}

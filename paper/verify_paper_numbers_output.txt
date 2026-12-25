@@ -70,4 +70,13 @@
   arc_easy delta +1.79 [-1.35, +4.93] p=0.34375 (4/6 positive)
   nll      D     +0.0017 [+0.0005, +0.0029] p=0.03125 (6/6 positive)
   nll      delta +0.0000 [-0.0002, +0.0002] p=0.71875 (4/6 positive)
+== Exp 13 (Amendment 01 corrected_v1): 53/53 cells, 52/52 parity PASS; hashes matched ==
+  C1_stage_sorted_minus_interleaved_pooled6    n=6 FAILS    strict=+10.12 len=+10.02 ext=+9.93 pr=+14.27[+12.50,+16.04] nll=-0.464[-0.571,-0.357] p=0.03125
+  C2_stage_sorted_minus_joint_prefix_rl_tail   n=3 SURVIVES strict=+1.54 len=+1.54 ext=+1.56 pr=+1.70[-6.08,+9.47] nll=-0.074[-0.193,+0.045] p=0.50000
+  C3_jr1_minus_sequential                      n=6 SURVIVES strict=+2.91 len=+2.91 ext=+2.95 pr=+4.46[+3.74,+5.18] nll=+0.020[+0.016,+0.025] p=0.03125
+  C4_jr1_minus_replay                          n=6 FAILS    strict=-2.14 len=-2.08 ext=-2.10 pr=-3.05[-4.65,-1.46] nll=+0.090[+0.058,+0.122] p=0.03125
+  C5_aioli_minus_replay                        n=6 PARTIAL  strict=-0.61 len=-0.52 ext=-0.63 pr=-4.98[-6.26,-3.71] nll=+0.087[+0.057,+0.118] p=0.62500
+  C6_replay_minus_sequential                   n=6 FAILS    strict=+5.04 len=+4.99 ext=+5.05 pr=+7.51[+6.31,+8.71] nll=-0.070[-0.101,-0.038] p=0.03125
+  C1 item bootstrap (n=1319, 10k draws): strict_em=+10.121[+8.643,+11.600], lenient=+10.020[+8.554,+11.499], pass_rate=+14.272[+13.283,+15.270], nll_tok=-0.464[-0.475,-0.453]
+  M4 base_8shot (disclosed extra-stop deviation): strict 864/1319 (65.50%), lenient 887/1319 (67.25%), extractable 1241/1319
 OK: hashes matched; numbers recomputed from raw cells

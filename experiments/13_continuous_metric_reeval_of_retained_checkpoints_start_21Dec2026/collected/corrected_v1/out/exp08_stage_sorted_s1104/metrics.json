@@ -1,0 +1,106 @@
+{
+ "env": {
+  "ckpt": "/scratch/users/brando9/ut_jr1/exp08/runs/stage_sorted_s1104/ckpt_100",
+  "evaluator_sha256": "2bf3bfd5e63454de18584b3692f6ad1f30bf9588b9f24e997c3fca54116c22c5",
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "gsm8k_sha256": "153639f96ac7036a5b2f3e89da8b0ba097147774a6ec27f8ed3f2509b779f8c8",
+  "math_verify": true,
+  "metrics_sha256": "3f3b2e723d9e21052517df522d45571aca0252d8db22dc59c8b407a31e029387",
+  "model_sha256": "29eeef0ec152b5b82d373bd09eec31cbf6b587745a310854e52976ee623912e3",
+  "python": "3.12.1",
+  "sample_seeds": [
+   9100,
+   9101,
+   9102,
+   9103,
+   9104,
+   9105,
+   9106,
+   9107
+  ],
+  "tag": "exp08_stage_sorted_s1104",
+  "temperature": 0.7,
+  "top_p": 1.0,
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.6"
+ },
+ "m0": {
+  "cached_item_arrays_match_independent_rescore": true,
+  "item_rescore_all": true,
+  "item_rescore_matches": 1319,
+  "item_rescore_total": 1319,
+  "regen_correct": 956,
+  "regen_item_agreement": 1276,
+  "regen_text_identical": 854,
+  "rescore_matches": true,
+  "rescored_correct": 959,
+  "stored_item_correct_available": true,
+  "stored_items_sha256": "3bfa721d5ca591c78be8f15a454b5e9383223714af94b971edd49e4f32e02f11",
+  "stored_summary_correct": 959
+ },
+ "m1": {
+  "nll_ans_item_mean": 0.04384203599582575,
+  "nll_tok_item_mean": 0.9529306510447493
+ },
+ "m2": {
+  "maj8": 0.7763457164518575,
+  "max_new_sampled": 512,
+  "mean_gen_tokens_sampled": 141.36590219863533,
+  "mean_pass_rate": 0.7041319181197877,
+  "mean_pass_rate_lenient": 0.7047952994692949,
+  "pass8": 0.8953752843062927,
+  "pass8_lenient": 0.8961334344200151,
+  "truncated_per_round": [
+   3,
+   4,
+   2,
+   1,
+   2,
+   4,
+   3,
+   3
+  ]
+ },
+ "m3": {
+  "acc_among_extractable": 0.7292775665399239,
+  "extractable_frac": 0.9969673995451099,
+  "lenient_acc": 0.7270659590598939,
+  "mean_gen_tokens_greedy": 139.72175890826384,
+  "n": 1319,
+  "n_extractable": 1315,
+  "stored_truncated_available": true,
+  "strict_acc": 0.7270659590598939,
+  "truncated": 4
+ },
+ "rescoring": {
+  "counts": {
+   "lenient_credited_truncated": 1,
+   "strict_credited_truncated": 1,
+   "truncated": 22
+  },
+  "original_items_sha256": "886b1bf9593bf9729845812a06a174fa456bbc159a94dfe0372bd8bfecdb45c0",
+  "original_metrics_sha256": "9e9e65b93ed89e30440e3bb4de94ee14d1c5dcfd7bc8075705d0e36ef7cab8f3",
+  "per_round_gpu": "unavailable in cached files",
+  "sample_alignment": "positional; cached samples contain no item ids",
+  "sample_sha256": [
+   "ed7f9a1cf476e3512512d76d91f0c24bf53a84555c628ad2e3326709d2fd1fda",
+   "a734c829eca037fd843ddcee1efe06bb67550806bcd744c900e45577d365d051",
+   "7f0c329c43c54ccc98537954b03285150f12bdf63520d8c04f5e10054e451fb5",
+   "da1d6efd8ff6ca1fc107767f16372321785bbb2bdc098048f4cfa0236275777e",
+   "5dca6e5bd36823561a8fc3ceb295dc1060af916bdacf5971fb210e3426cb064a",
+   "9af4d4562217b609529fc12ddc47d17ea6ed4b06761694aade28d880a4ba1b88",
+   "b1b13a3d97c1e7dc3057994d7b003f5817bf5e8d0075d7fd646799f868389e65",
+   "afa1ca604acc8fa3d9ccd127755dec091a62072809f4a4d7a84b218d5cf345f2"
+  ],
+  "scorer_versions": {
+   "latex2sympy2_extended": "1.11.0",
+   "math-verify": "0.9.0"
+  },
+  "script_sha256": "fae0808cebf35c31d7a99240316bd8c2560cd0e17697f625b353659049a6b8e9",
+  "separate_env_matches_metrics": true,
+  "separate_env_sha256": "119b674aabd444b421c2eef21183c4edc1a6b12945cf03b9b6167bf561a1fdf3",
+  "version": "1.0.0"
+ },
+ "tag": "exp08_stage_sorted_s1104",
+ "wall_s": 3244.5315265655518
+}

@@ -50,14 +50,34 @@ def load_exp14_runs(runs_dir: Path) -> dict[str, dict]:
                 continue
             j = json.loads(summary_p.read_text(encoding="utf-8"))
             env = json.loads((d / "env.json").read_text(encoding="utf-8")) if (d / "env.json").exists() else {}
+            rec = json.loads((d / "receipt.json").read_text(encoding="utf-8")) if (d / "receipt.json").exists() else {}
             cells[tag] = {
                 "arm": arm,
                 "seed": s,
                 "gpu": env.get("gpu", j.get("device")),
                 "metrics": {b: j[b]["acc"] * 100.0 for b in BENCHES},
                 "wikitext_nll": j["wikitext"]["nll_per_token"],
+                "work_total": rec.get("work_total"),
+                "wall_s": rec.get("wall_s"),
+                "exposure": rec.get("exposure"),
             }
     return cells
+
+
+def _verdict_4pp(s: dict) -> str:
+    if s["n_pos"] == s["n"] and s["lo"] >= 4.0:
+        return "CONFIRMED"
+    if s["n_pos"] == s["n"] and s["lo"] > 0.0:
+        return "WEAKENED"
+    return "REFUTED_OR_NULL"
+
+
+def _verdict_gt0(s: dict) -> str:
+    if s["n_pos"] == s["n"] and s["lo"] >= 4.0:
+        return "PASS_STRONG"
+    if s["n_pos"] == s["n"] and s["lo"] > 0.0:
+        return "PASS"
+    return "WEAKENED_OR_NULL"
 
 
 def analyze(runs_dir: Path, exp04_summaries: Path | None = None) -> dict:
@@ -68,26 +88,36 @@ def analyze(runs_dir: Path, exp04_summaries: Path | None = None) -> dict:
         "denominator": {"expected": len(expected), "complete": len(cells), "missing": missing},
         "cells": cells,
         "contrasts": {},
+        "verdicts": {},
     }
     if not missing:
-        for name, a, b in [
-            ("H14_A1_stage_sorted_lr1e6_minus_interleaved_lr1e6", "stage_sorted_lr1e-6", "interleaved_lr1e-6"),
-            ("H14_B_stage_sorted_sched2_minus_interleaved_sched2", "stage_sorted_sched2", "interleaved_sched2"),
+        for name, a, b, vfn in [
+            ("H14_A1_stage_sorted_lr1e6_minus_interleaved_lr1e6", "stage_sorted_lr1e-6", "interleaved_lr1e-6", _verdict_gt0),
+            ("H14_B_stage_sorted_sched2_minus_interleaved_sched2", "stage_sorted_sched2", "interleaved_sched2", _verdict_4pp),
         ]:
-            out["contrasts"][name] = {
+            c = {
                 bench: paired_summary([cells[f"{a}_s{s}"]["metrics"][bench] - cells[f"{b}_s{s}"]["metrics"][bench] for s in SEEDS])
                 for bench in BENCHES
             }
+            c["wikitext_nll"] = paired_summary([cells[f"{a}_s{s}"]["wikitext_nll"] - cells[f"{b}_s{s}"]["wikitext_nll"] for s in SEEDS])
+            out["contrasts"][name] = c
+            out["verdicts"][name] = vfn(c["gsm8k"])
     if exp04_summaries and exp04_summaries.exists() and all(f"interleaved_lr1e-6_s{s}" in cells for s in SEEDS):
         d03 = json.loads(exp04_summaries.read_text(encoding="utf-8"))
         c04 = d03["exp04"]
-        out["contrasts"]["H14_A2_exp04_stage_sorted_lr5e6_minus_interleaved_lr1e6_same_h100"] = {
+        c_a2 = {
             bench: paired_summary([
                 c04[f"stage_sorted_s{s}"]["full"][bench]["acc"] * 100.0 - cells[f"interleaved_lr1e-6_s{s}"]["metrics"][bench]
                 for s in SEEDS
             ])
             for bench in BENCHES
         }
+        c_a2["wikitext_nll"] = paired_summary([
+            c04[f"stage_sorted_s{s}"]["full"]["wikitext"]["nll_per_token"] - cells[f"interleaved_lr1e-6_s{s}"]["wikitext_nll"]
+            for s in SEEDS
+        ])
+        out["contrasts"]["H14_A2_exp04_stage_sorted_lr5e6_minus_interleaved_lr1e6_same_h100"] = c_a2
+        out["verdicts"]["H14_A2_exp04_stage_sorted_lr5e6_minus_interleaved_lr1e6_same_h100"] = _verdict_4pp(c_a2["gsm8k"])
     return out
 
 
