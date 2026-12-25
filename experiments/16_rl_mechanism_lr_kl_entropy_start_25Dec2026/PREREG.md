@@ -26,9 +26,10 @@ Every cell logs per-update `rl_kl_to_ref_mean` and `rl_policy_nll_mean` (Monte C
 
 - **H16-1 (Within-RL LR isolation):** `stage_sorted_rl_const_lr - stage_sorted_logged` on GSM8K (`n = 1,319`).
   - **SUPPORTED (high RL LR alone drives collapse):** `3/3` seeds negative AND 95% CI upper bound `< -2.0 pp`.
-  - **REFUTED (Exp 07 collapse came from PT/SFT/DPO LR, not RL LR):** CI includes `0` or favors `rl_const_lr`.
-- **H16-2 (Causal KL anchoring test):** `stage_sorted_rl_kl002 - stage_sorted_logged` on (a) GSM8K gold-rationale `-NLL_tok` (nats, higher = better), (b) ARC-Easy (pp), and (c) GSM8K EM (pp).
-  - **CAUSAL NLL-DRIFT RESCUE:** `3/3` seeds improve gold `-NLL_tok` (CI `> 0`) AND final `rl_kl_to_ref_mean` is lower in `3/3` seeds.
+  - **WEAKENED / DIRECTION_ONLY:** `3/3` seeds negative AND 95% CI upper bound in `[-2.0, 0)`.
+  - **REFUTED (Exp 07 collapse came from PT/SFT/DPO LR, not RL LR):** 95% CI includes `0` or favors `rl_const_lr` (or `< 3/3` negative).
+- **H16-2 (Causal KL anchoring test):** `stage_sorted_rl_kl002 - stage_sorted_logged` using Schulman's non-negative $k_3$ KL estimator (`beta_KL = 0.02`, sequence-summed and divided by `len(rewards)` to match `pg_loss` units) on (a) GSM8K gold-rationale `-NLL_tok` (nats, higher = better), (b) ARC-Easy (pp), and (c) GSM8K EM (pp).
+  - **CAUSAL NLL-DRIFT RESCUE:** `3/3` seeds improve gold `-NLL_tok` (CI `> 0`) AND `kl_final_10` (mean `rl_kl_to_ref_mean` over the last `10` RL updates, computed over all generated rollouts) is lower in `3/3` seeds.
   - **PARETO IMPROVEMENT (bonus):** ARC-Easy improves by `>= +1.5 pp` (`3/3` seeds) while GSM8K stays within `2.0 pp` of `stage_sorted_logged`.
 
 ## 4. Compute Budget & Guardrails

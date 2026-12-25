@@ -71,8 +71,8 @@ fi
 
 jr1_require "$S" "run build_schedules_exp14.py first"
 jr1_require "$S.sha256" "missing schedule sha256 sidecar"
-ACTUAL_S_SHA="$(sha256sum "$S" | cut -d' ' -f1)"
-[ "$ACTUAL_S_SHA" = "$(tr -d '[:space:]' < "$S.sha256")" ] || {
+ACTUAL_S_SHA="$(sha256sum "$S" | awk '{print $1}')"
+[ "$ACTUAL_S_SHA" = "$(awk '{print $1}' "$S.sha256")" ] || {
   jr1_log "REFUSED: schedule $S sha256 differs from sidecar"; exit 8; }
 jr1_require "$CFG" "missing Exp 14 config"
 

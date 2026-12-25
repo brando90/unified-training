@@ -2,8 +2,8 @@
 
 **Status:** RUNNING on Sherlock (`H100_SXM5`)
 **Last updated:** 12-25-2026 (`America/Los_Angeles`)
-**Frozen PREREG commit:** `7b7b2d7b06680a943b969bf7035d167244b9af24`
-**Sherlock Slurm Array ID:** `57067819` (`--array=0-11`, `-p gpu -C GPU_SKU:H100_SXM5`, 12 cells)
+**Frozen PREREG / Amendment 01 commits:** `7b7b2d7` (`PREREG.md`), `8e1bec8` (`AMENDMENT_01.md`, frozen pre-execution while `57067819` was `PD` with `0` started cells)
+**Sherlock Slurm Array ID:** `57076513` (`--array=0-15`, `-p gpu -C GPU_SKU:H100_SXM5`, `-t 06:00:00`, 16 cells; replaces cancelled `PD` `57067819`)
 **Sherlock state directory:** `/scratch/users/brando9/ut_jr1/exp14/`
 **Notifier:** Antigravity (plus Slurm `--mail-type=END,FAIL` to `brando.science@gmail.com`)
 
@@ -13,7 +13,7 @@
 - `configs/exp14_lr1e-6.json`: `f1b5b43b2c041dac99265a97844783eef8036ab433f2d952af54c660226e03e9`
 - `configs/exp14_lr5e-6.json`: `ad04f3e08642697939c497a424dfb11ee2d7e787156c871d52aa57d0c6b7ff6d`
 
-## Collection Command (once `12/12` `CELL_DONE`)
+## Collection Command (once `16/16` `CELL_DONE`)
 ```bash
 /scratch/users/brando9/ut_jr1/venv/bin/python experiments/14_same_hardware_lr_schedule_and_mechanism_start_25Dec2026/analyze_exp14.py \
   --runs-dir /scratch/users/brando9/ut_jr1/exp14/runs \

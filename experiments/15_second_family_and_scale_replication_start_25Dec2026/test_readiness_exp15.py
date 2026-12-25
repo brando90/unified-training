@@ -13,10 +13,12 @@ def test_readiness_gate_passes_and_rejects():
         "vram_tests": {
             "dpo_8x1024": {"ok": True, "peak_gb": 48.0},
             "rl_32x1024": {"ok": True, "peak_gb": 62.0},
+            "rl_32x1536": {"ok": True, "peak_gb": 68.0},
         },
     }
     res = R.evaluate_readiness_gate(good)
     assert res["passed"] is True
+    assert res["no_bos_passed"] is False
     assert res["best_mode"] == "with_bos"
 
     oom = {

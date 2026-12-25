@@ -131,11 +131,11 @@ print("== Exp 13 (Amendment 01 corrected_v1): 53/53 cells, 52/52 parity PASS; ha
 for k in ("C1_stage_sorted_minus_interleaved_pooled6", "C2_stage_sorted_minus_joint_prefix_rl_tail",
           "C3_jr1_minus_sequential", "C4_jr1_minus_replay", "C5_aioli_minus_replay", "C6_replay_minus_sequential"):
     c = a13["contrasts"][k]; m = c["metrics"]
-    print(f"  {k:44s} n={c['n']} {c['verdict']:8s} strict={m['strict_em']['mean']:+.2f} len={m['lenient']['mean']:+.2f} "
+    print(f"  {k:44s} n={c['n']} {c['verdict']:8s} strict={m['strict_em']['mean']:+.2f}[{m['strict_em']['lo']:+.2f},{m['strict_em']['hi']:+.2f}] len={m['lenient']['mean']:+.2f} "
           f"ext={m['acc_extractable']['mean']:+.2f} pr={m['pass_rate']['mean']:+.2f}[{m['pass_rate']['lo']:+.2f},{m['pass_rate']['hi']:+.2f}] "
           f"p8={m['pass8']['mean']:+.2f} m8={m['maj8']['mean']:+.2f} "
           f"nll={m['nll_tok']['mean']:+.3f}[{m['nll_tok']['lo']:+.3f},{m['nll_tok']['hi']:+.3f}] "
-          f"nll_ans={m['nll_ans']['mean']:+.3f}[{m['nll_ans']['lo']:+.3f},{m['nll_ans']['hi']:+.3f}] p={m['strict_em']['p_signflip']:.5f}")
+          f"nll_ans={m['nll_ans']['mean']:+.3f}[{m['nll_ans']['lo']:+.3f},{m['nll_ans']['hi']:+.3f}](p={m['nll_ans']['p_signflip']:.3f}) p={m['strict_em']['p_signflip']:.5f}")
 print("  Exp 13 C7 (* - base) format-driven checks:")
 for meth in ("jr1", "replay", "sequential", "aioli", "fixed_joint", "smooth_joint"):
     k = f"C7_{meth}_minus_base"; c = a13["contrasts"][k]; m = c["metrics"]; fmt = c.get("format") or {}

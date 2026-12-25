@@ -62,5 +62,9 @@ jr1_py "$EXP16_ROOT/run_mech_exp16.py" \
   --replay-schedule "$S" --order stage_sorted --seed "$seed" --config "$CFG" --out "$D" --resume "${EXTRA_ARGS[@]}"
 jr1_status_is "$D/receipt.json" complete || { jr1_log "exp16 train did not complete"; exit 7; }
 jr1_eval_cell "$D"
+jr1_py "$EXP16_ROOT/run_mech_exp16.py" --eval-m1-only \
+  --ckpt "$D/ckpt_100" \
+  --gsm8k-jsonl "$JR1_STATE_ROOT/data/eval/gsm8k_test.jsonl" \
+  --m1-out "$D/eval/exp16_m1_nll.json"
 date -Iseconds > "$D/CELL_DONE"
 jr1_log "exp16 cell ${arm}_s${seed} done"

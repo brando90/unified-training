@@ -35,15 +35,29 @@ THRESHOLDS = {
 
 def evaluate_readiness_gate(report: dict) -> dict:
     """Pure deterministic readiness gate check (unit-tested on CPU)."""
-    best_eval = max(report["eval_modes"].values(), key=lambda x: x["dev_gsm8k_acc_pct"])
     vram = report["vram_tests"]
-    checks = {
-        "dev_gsm8k_ge_10pct": best_eval["dev_gsm8k_acc_pct"] >= THRESHOLDS["min_dev_gsm8k_acc_pct"],
-        "rl_informative_ge_25pct": best_eval["rl_informative_frac"] >= THRESHOLDS["min_rl_informative_frac"],
+    vram_checks = {
         "dpo_8x1024_ok": bool(vram.get("dpo_8x1024", {}).get("ok")),
         "rl_32x1024_ok": bool(vram.get("rl_32x1024", {}).get("ok")),
+        "rl_32x1536_ok": bool(vram.get("rl_32x1536", {}).get("ok")),
     }
-    return {"passed": all(checks.values()), "checks": checks, "best_mode": best_eval["mode"]}
+    mode_results = {}
+    for mname, m in report["eval_modes"].items():
+        m_checks = {
+            "dev_gsm8k_ge_10pct": m["dev_gsm8k_acc_pct"] >= THRESHOLDS["min_dev_gsm8k_acc_pct"],
+            "rl_informative_ge_25pct": m["rl_informative_frac"] >= THRESHOLDS["min_rl_informative_frac"],
+            **vram_checks,
+        }
+        mode_results[mname] = {"passed": all(m_checks.values()), "checks": m_checks, "dev_gsm8k_acc_pct": m["dev_gsm8k_acc_pct"]}
+    passing_modes = [k for k, v in mode_results.items() if v["passed"]]
+    best_mode = max(passing_modes or list(mode_results.keys()), key=lambda k: mode_results[k]["dev_gsm8k_acc_pct"])
+    return {
+        "passed": mode_results[best_mode]["passed"],
+        "no_bos_passed": mode_results.get("no_bos", {}).get("passed", False),
+        "checks": mode_results[best_mode]["checks"],
+        "best_mode": best_mode,
+        "by_mode": mode_results,
+    }
 
 
 def load_jsonl(path: Path, limit: int) -> list[dict]:
@@ -150,13 +164,25 @@ def run_vram_tests(local_dir: str, vocab_size: int, device, C) -> dict:
     from transformers import AutoModelForCausalLM
 
     out = {}
-    pol = AutoModelForCausalLM.from_pretrained(local_dir, dtype=torch.float32, attn_implementation="sdpa").to(device).train()
+    pol = AutoModelForCausalLM.from_pretrained(local_dir, torch_dtype=torch.float32, attn_implementation="sdpa").to(device).train()
     pol.config.use_cache = False
     pol.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-    ref = AutoModelForCausalLM.from_pretrained(local_dir, dtype=torch.bfloat16, attn_implementation="sdpa").to(device).eval().requires_grad_(False)
+    ref = AutoModelForCausalLM.from_pretrained(local_dir, torch_dtype=torch.bfloat16, attn_implementation="sdpa").to(device).eval().requires_grad_(False)
     opt = torch.optim.AdamW(pol.parameters(), lr=5e-6)
     decoder = getattr(pol, pol.base_model_prefix)
     ref_dec = getattr(ref, ref.base_model_prefix)
+
+    # Warm up lazy fp32 AdamW exp_avg / exp_avg_sq states BEFORE testing dpo_8x1024!
+    wx = torch.randint(0, min(1000, vocab_size), (1, 16), device=device)
+    with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+        wh = decoder(input_ids=wx, attention_mask=torch.ones_like(wx), use_cache=False).last_hidden_state
+    wlp, wv = C.head_token_logps(wh, pol.get_output_embeddings(), wx, torch.bfloat16)
+    (-wlp.sum() / wv.sum().clamp_min(1)).backward()
+    opt.step()
+    opt.zero_grad(set_to_none=True)
+    del wx, wh, wlp, wv
+    gc.collect()
+    torch.cuda.empty_cache()
 
     shapes = [
         ("dpo_8x1024", 8, 1024, True),
@@ -215,14 +241,14 @@ def probe_model(model_id: str, data_root: Path, hf_home: Path, n_eval: int = 128
         tok.pad_token = tok.eos_token
 
     device = torch.device("cuda:0")
-    model = AutoModelForCausalLM.from_pretrained(local_dir, dtype=torch.bfloat16, attn_implementation="sdpa").to(device).eval()
+    model = AutoModelForCausalLM.from_pretrained(local_dir, torch_dtype=torch.bfloat16, attn_implementation="sdpa").to(device).eval()
     n_params = sum(p.numel() for p in model.parameters())
 
     dev_rows = load_jsonl(data_root / "gsm8k_dev" / "tune.jsonl", n_eval)
     rl_rows = load_jsonl(data_root / "rl" / "train.jsonl", n_rl)
 
     eval_modes = {"no_bos": eval_mode(model, tok, dev_rows, rl_rows, False, device, C)}
-    if tok.bos_token_id is not None and tok.bos_token_id != tok.eos_token_id:
+    if tok.bos_token_id is not None:
         eval_modes["with_bos"] = eval_mode(model, tok, dev_rows, rl_rows, True, device, C)
 
     del model
@@ -257,7 +283,10 @@ def main() -> int:
     results = []
     for mid in CANDIDATES:
         print(f"=== Probing {mid} ===", flush=True)
-        res = probe_model(mid, a.data_root, a.hf_home)
+        try:
+            res = probe_model(mid, a.data_root, a.hf_home)
+        except Exception as exc:
+            res = {"model_id": mid, "error": f"{type(exc).__name__}: {exc}", "gate": {"passed": False}}
         print(json.dumps(res, indent=2), flush=True)
         results.append(res)
     a.out.parent.mkdir(parents=True, exist_ok=True)

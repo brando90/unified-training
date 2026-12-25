@@ -77,3 +77,38 @@ def test_rl_lr_override_changes_only_rl_and_logs_kl_and_nll(tmp_path: Path):
     assert by_obj["rl"]["rl_kl_to_ref_mean"] is not None
     trace = [json.loads(l) for l in (tmp_path / "run_lr" / "mech_trace.jsonl").read_text().splitlines()]
     assert len(trace) == 1 and trace[0]["rl_kl_beta"] == 0.02
+    assert trace[0]["rl_kl_k3_mean"] is not None and trace[0]["rl_kl_k3_mean"] >= 0.0
+
+
+def test_schulman_k3_gradient_depends_on_ref_lp():
+    """Verify ref_lp actively enters d(loss)/d(lp) (prevents the linear no_grad bug)."""
+    lp1 = torch.tensor([[-1.0, -2.0]], requires_grad=True)
+    ref1 = torch.tensor([[-1.5, -1.5]])
+    M.schulman_k3_kl(lp1, ref1).sum().backward()
+    g1 = lp1.grad.clone()
+
+    lp2 = torch.tensor([[-1.0, -2.0]], requires_grad=True)
+    ref2 = torch.tensor([[-0.5, -2.5]])
+    M.schulman_k3_kl(lp2, ref2).sum().backward()
+    g2 = lp2.grad.clone()
+
+    assert not torch.allclose(g1, g2), "Gradient w.r.t. lp MUST depend on ref_lp"
+    # Analytical check: d/d(lp) [exp(ref-lp) - (ref-lp) - 1] = 1 - exp(ref-lp)
+    expected = 1.0 - torch.exp(ref1 - lp1.detach())
+    assert torch.allclose(g1, expected, atol=1e-6)
+
+
+def test_zero_beta_charges_no_reference_work(tmp_path: Path):
+    """When rl_kl_beta == 0.0, diagnostic KL logging must NOT charge 'reference' work."""
+    calls = {"n": 0}
+    def alt_reward(text, ans):
+        calls["n"] += 1
+        return float(calls["n"] % 2)
+
+    T.REWARDS["alt_test"] = alt_reward
+    cfg, sched = _make_tiny_env(tmp_path)
+    tr = M.MechTrainer(cfg=cfg, out=tmp_path / "run_zero_beta", seed=7, replay=sched, order="stage_sorted", rl_kl_beta=0.0)
+    rec = tr.run()
+    assert rec["status"] == "complete"
+    ref_work = sum(v for k, v in tr.work.charged.items() if "reference" in k)
+    assert ref_work == 0, f"Expected 0 reference work when beta=0, got {tr.work.charged}"

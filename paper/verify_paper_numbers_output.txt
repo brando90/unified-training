@@ -71,12 +71,12 @@
   nll      D     +0.0017 [+0.0005, +0.0029] p=0.03125 (6/6 positive)
   nll      delta +0.0000 [-0.0002, +0.0002] p=0.71875 (4/6 positive)
 == Exp 13 (Amendment 01 corrected_v1): 53/53 cells, 52/52 parity PASS; hashes matched ==
-  C1_stage_sorted_minus_interleaved_pooled6    n=6 FAILS    strict=+10.12 len=+10.02 ext=+9.93 pr=+14.27[+12.50,+16.04] p8=+3.23 m8=+7.10 nll=-0.464[-0.571,-0.357] nll_ans=-0.007[-0.026,+0.012] p=0.03125
-  C2_stage_sorted_minus_joint_prefix_rl_tail   n=3 SURVIVES strict=+1.54 len=+1.54 ext=+1.56 pr=+1.70[-6.08,+9.47] p8=+1.59 m8=+0.91 nll=-0.074[-0.193,+0.045] nll_ans=+0.007[-0.078,+0.093] p=0.50000
-  C3_jr1_minus_sequential                      n=6 SURVIVES strict=+2.91 len=+2.91 ext=+2.95 pr=+4.46[+3.74,+5.18] p8=+1.31 m8=+1.44 nll=+0.020[+0.016,+0.025] nll_ans=+0.001[-0.002,+0.004] p=0.03125
-  C4_jr1_minus_replay                          n=6 FAILS    strict=-2.14 len=-2.08 ext=-2.10 pr=-3.05[-4.65,-1.46] p8=-0.97 m8=-2.97 nll=+0.090[+0.058,+0.122] nll_ans=-0.001[-0.007,+0.006] p=0.03125
-  C5_aioli_minus_replay                        n=6 PARTIAL  strict=-0.61 len=-0.52 ext=-0.63 pr=-4.98[-6.26,-3.71] p8=-0.87 m8=-2.55 nll=+0.087[+0.057,+0.118] nll_ans=-0.005[-0.009,-0.002] p=0.62500
-  C6_replay_minus_sequential                   n=6 FAILS    strict=+5.04 len=+4.99 ext=+5.05 pr=+7.51[+6.31,+8.71] p8=+2.29 m8=+4.41 nll=-0.070[-0.101,-0.038] nll_ans=+0.002[-0.002,+0.005] p=0.03125
+  C1_stage_sorted_minus_interleaved_pooled6    n=6 FAILS    strict=+10.12[+7.48,+12.76] len=+10.02 ext=+9.93 pr=+14.27[+12.50,+16.04] p8=+3.23 m8=+7.10 nll=-0.464[-0.571,-0.357] nll_ans=-0.007[-0.026,+0.012](p=0.375) p=0.03125
+  C2_stage_sorted_minus_joint_prefix_rl_tail   n=3 SURVIVES strict=+1.54[-4.67,+7.76] len=+1.54 ext=+1.56 pr=+1.70[-6.08,+9.47] p8=+1.59 m8=+0.91 nll=-0.074[-0.193,+0.045] nll_ans=+0.007[-0.078,+0.093](p=0.750) p=0.50000
+  C3_jr1_minus_sequential                      n=6 SURVIVES strict=+2.91[+1.34,+4.47] len=+2.91 ext=+2.95 pr=+4.46[+3.74,+5.18] p8=+1.31 m8=+1.44 nll=+0.020[+0.016,+0.025] nll_ans=+0.001[-0.002,+0.004](p=0.625) p=0.03125
+  C4_jr1_minus_replay                          n=6 FAILS    strict=-2.14[-3.43,-0.84] len=-2.08 ext=-2.10 pr=-3.05[-4.65,-1.46] p8=-0.97 m8=-2.97 nll=+0.090[+0.058,+0.122] nll_ans=-0.001[-0.007,+0.006](p=0.781) p=0.03125
+  C5_aioli_minus_replay                        n=6 PARTIAL  strict=-0.61[-2.77,+1.56] len=-0.52 ext=-0.63 pr=-4.98[-6.26,-3.71] p8=-0.87 m8=-2.55 nll=+0.087[+0.057,+0.118] nll_ans=-0.005[-0.009,-0.002](p=0.031) p=0.62500
+  C6_replay_minus_sequential                   n=6 FAILS    strict=+5.04[+3.20,+6.89] len=+4.99 ext=+5.05 pr=+7.51[+6.31,+8.71] p8=+2.29 m8=+4.41 nll=-0.070[-0.101,-0.038] nll_ans=+0.002[-0.002,+0.005](p=0.438) p=0.03125
   Exp 13 C7 (* - base) format-driven checks:
     C7_jr1_minus_base            PARTIAL  strict=+2.62 len=+0.80 pr=+13.36 fmt_driven=True len/str=0.3043478260869584
     C7_replay_minus_base         PARTIAL  strict=+4.75 len=+2.88 pr=+16.42 fmt_driven=False len/str=0.6063829787234054
