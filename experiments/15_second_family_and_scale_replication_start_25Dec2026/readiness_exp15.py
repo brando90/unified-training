@@ -279,16 +279,17 @@ def probe_model(model_id: str, data_root: Path, hf_home: Path, n_eval: int = 128
     return report
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-root", type=Path, default=Path("/scratch/users/brando9/ut_jr1/data"))
     ap.add_argument("--hf-home", type=Path, default=Path("/scratch/users/brando9/ut_jr1/hf"))
     ap.add_argument("--out", type=Path, required=True)
-    a = ap.parse_args()
+    ap.add_argument("--candidates", nargs="+", default=list(CANDIDATES))
+    a = ap.parse_args(argv)
     os.environ["HF_HOME"] = str(a.hf_home)
     os.environ["HF_HUB_OFFLINE"] = "0"
     results = []
-    for mid in CANDIDATES:
+    for mid in a.candidates:
         print(f"=== Probing {mid} ===", flush=True)
         try:
             res = probe_model(mid, a.data_root, a.hf_home)
