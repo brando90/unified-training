@@ -12,6 +12,7 @@
 | `HuggingFaceTB/SmolLM2-1.7B` | 1.71B | `0.78%` / `0.00%` | `1.56%` / `6.25%` | `35.22 GB` / `40.01 GB` | **FAIL** (dev `< 10%`, RL inf `< 25%`) |
 | **`Qwen/Qwen2.5-3B`** | **3.09B** | **`76.56%` / `81.25%`** | *(no BOS token)* | **`63.50 GB` / `64.57 GB`** | **PASS (`5/5`, `no_bos_passed: true`)** |
 
-## 2. Part A (`Qwen/Qwen2.5-3B`, `0/7` cells complete — pending Sherlock execution)
+## 2. Part A (`Qwen/Qwen2.5-3B`, `0/7` cells complete — Sherlock Slurm array `57105555`, `-t 02:30:00`)
 - `base_3b` (`1` cell), `interleaved_3b_s{1101..1103}` (`3` cells), `stage_sorted_3b_s{1101..1103}` (`3` cells).
+- Wave-2 non-Qwen readiness (`Falcon3-3B-Base`, `SmolLM3-3B-Base`, `granite-3.3-2b-base`, `phi-2`): Sherlock Slurm job `57105580` (`-t 01:00:00`).
 - Results will be populated by [`analyze_exp15.py`](analyze_exp15.py) once all `7/7` `CELL_DONE` markers land.

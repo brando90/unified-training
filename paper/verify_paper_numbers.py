@@ -166,4 +166,28 @@ for arm in ("exp03_sequential", "exp03_replay", "exp03_fixed_joint", "exp03_smoo
 c17 = a17["exp04_stage_sorted_minus_interleaved"]
 print("  Exp 04 stage_sorted - interleaved:",
       ", ".join(f"{k}={c17[k]['mean']:+.2f}[{c17[k]['lo']:+.2f},{c17[k]['hi']:+.2f}]" for k in ("math_verify_acc", "lenient_hash4_acc", "has_boxed_rate", "hash4_without_boxed_rate", "truncated_rate", "mean_gen_tokens")))
+# ---- Exp 13 C1-C6 n=1,319 paired item bootstraps: hash-pinned ----
+F13B = os.path.join(E13, "qa/corrected_v1/item_bootstrap_all_C1_C6.json")
+PIN13B = "6a92c968a6290eabe0e6484d3effac34d739e8c9a4789c657c6a01ac820d47aa"
+raw13b = open(F13B, "rb").read()
+assert hashlib.sha256(raw13b).hexdigest() == PIN13B, "Exp 13 C1-C6 bootstrap hash mismatch"
+b13 = json.loads(raw13b)
+print("== Exp 13 C1-C6 n=1,319 paired item bootstraps (10k draws): hash matched ==")
+for k, v in b13["contrasts"].items():
+    ib = v["item_bootstrap"]
+    print(f"  {k:44s} strict={ib['strict_em']['mean']:+.2f}[{ib['strict_em']['lo']:+.2f},{ib['strict_em']['hi']:+.2f}] "
+          f"pr={ib['pass_rate']['mean']:+.2f}[{ib['pass_rate']['lo']:+.2f},{ib['pass_rate']['hi']:+.2f}] "
+          f"nll={ib['nll_tok']['mean']:+.3f}[{ib['nll_tok']['lo']:+.3f},{ib['nll_tok']['hi']:+.3f}]")
+# ---- Exp 15 Wave-1 H100 readiness gate: hash-pinned ----
+F15W1 = os.path.join(ROOT, "experiments/15_second_family_and_scale_replication_start_25Dec2026/readiness_wave1_summary.json")
+PIN15W1 = "640f4e2b1f07e97b35f02816a81447058b036926780048f729db9b2150fdfa59"
+raw15 = open(F15W1, "rb").read()
+assert hashlib.sha256(raw15).hexdigest() == PIN15W1, "Exp 15 Wave-1 readiness hash mismatch"
+r15 = json.loads(raw15)
+print("== Exp 15 Wave-1 H100 readiness gate: hash matched ==")
+for c in r15["candidates"]:
+    bm = c["eval_modes"][c["gate"]["best_mode"]]
+    vt = c["vram_tests"]
+    print(f"  {c['model_id']:28s} passed={c['gate']['passed']} mode={c['gate']['best_mode']:8s} dev={bm['dev_gsm8k_acc_pct']:.2f}% "
+          f"rl_inf={100*bm['rl_informative_frac']:.2f}% dpo_gb={vt['dpo_8x1024']['peak_gb']} rl1536_gb={vt['rl_32x1536']['peak_gb']}")
 print("OK: hashes matched; numbers recomputed from raw cells")

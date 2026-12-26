@@ -1,0 +1,259 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "candidates": [
+    {
+      "model_id": "allenai/OLMo-2-0425-1B",
+      "revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+      "local_dir": "/scratch/users/brando9/ut_jr1/hf/hub/models--allenai--OLMo-2-0425-1B/snapshots/a1847dff35000b4271fa70afc5db10fd29fedbdf",
+      "n_params": 1484916736,
+      "had_pad_token": true,
+      "bos_token": "<|endoftext|>",
+      "eos_token": "<|endoftext|>",
+      "eval_modes": {
+        "no_bos": {
+          "mode": "no_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 3,
+          "dev_gsm8k_acc_pct": 2.34375,
+          "dev_gsm8k_extractable_pct": 3.90625,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 1,
+          "rl_informative_frac": 0.0625,
+          "rl_mean_pass_pct": 0.78125
+        },
+        "with_bos": {
+          "mode": "with_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 15,
+          "dev_gsm8k_acc_pct": 11.71875,
+          "dev_gsm8k_extractable_pct": 28.90625,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 3,
+          "rl_informative_frac": 0.1875,
+          "rl_mean_pass_pct": 2.34375
+        }
+      },
+      "vram_tests": {
+        "dpo_8x1024": {
+          "ok": true,
+          "peak_gb": 30.58,
+          "err": null
+        },
+        "rl_16x1024": {
+          "ok": true,
+          "peak_gb": 30.64,
+          "err": null
+        },
+        "rl_32x1024": {
+          "ok": true,
+          "peak_gb": 30.98,
+          "err": null
+        },
+        "rl_32x1536": {
+          "ok": true,
+          "peak_gb": 36.29,
+          "err": null
+        }
+      },
+      "wall_s": 332.2,
+      "gate": {
+        "passed": false,
+        "no_bos_passed": false,
+        "checks": {
+          "dev_gsm8k_ge_10pct": true,
+          "rl_informative_ge_25pct": false,
+          "dpo_8x1024_ok": true,
+          "rl_32x1024_ok": true,
+          "rl_32x1536_ok": true
+        },
+        "best_mode": "with_bos",
+        "by_mode": {
+          "no_bos": {
+            "passed": false,
+            "checks": {
+              "dev_gsm8k_ge_10pct": false,
+              "rl_informative_ge_25pct": false,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 2.34375
+          },
+          "with_bos": {
+            "passed": false,
+            "checks": {
+              "dev_gsm8k_ge_10pct": true,
+              "rl_informative_ge_25pct": false,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 11.71875
+          }
+        }
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B",
+      "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+      "local_dir": "/scratch/users/brando9/ut_jr1/hf/hub/models--HuggingFaceTB--SmolLM2-1.7B/snapshots/effd688a12921b4cc83e3312b6feb579f70f9c71",
+      "n_params": 1711376384,
+      "had_pad_token": false,
+      "bos_token": "<|endoftext|>",
+      "eos_token": "<|endoftext|>",
+      "eval_modes": {
+        "no_bos": {
+          "mode": "no_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 1,
+          "dev_gsm8k_acc_pct": 0.78125,
+          "dev_gsm8k_extractable_pct": 34.375,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 1,
+          "rl_informative_frac": 0.0625,
+          "rl_mean_pass_pct": 0.78125
+        },
+        "with_bos": {
+          "mode": "with_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 2,
+          "dev_gsm8k_acc_pct": 1.5625,
+          "dev_gsm8k_extractable_pct": 39.84375,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 1,
+          "rl_informative_frac": 0.0625,
+          "rl_mean_pass_pct": 1.5625
+        }
+      },
+      "vram_tests": {
+        "dpo_8x1024": {
+          "ok": true,
+          "peak_gb": 35.22,
+          "err": null
+        },
+        "rl_16x1024": {
+          "ok": true,
+          "peak_gb": 35.28,
+          "err": null
+        },
+        "rl_32x1024": {
+          "ok": true,
+          "peak_gb": 35.41,
+          "err": null
+        },
+        "rl_32x1536": {
+          "ok": true,
+          "peak_gb": 40.01,
+          "err": null
+        }
+      },
+      "wall_s": 563.6,
+      "gate": {
+        "passed": false,
+        "no_bos_passed": false,
+        "checks": {
+          "dev_gsm8k_ge_10pct": false,
+          "rl_informative_ge_25pct": false,
+          "dpo_8x1024_ok": true,
+          "rl_32x1024_ok": true,
+          "rl_32x1536_ok": true
+        },
+        "best_mode": "with_bos",
+        "by_mode": {
+          "no_bos": {
+            "passed": false,
+            "checks": {
+              "dev_gsm8k_ge_10pct": false,
+              "rl_informative_ge_25pct": false,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 0.78125
+          },
+          "with_bos": {
+            "passed": false,
+            "checks": {
+              "dev_gsm8k_ge_10pct": false,
+              "rl_informative_ge_25pct": false,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 1.5625
+          }
+        }
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-3B",
+      "revision": "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+      "local_dir": "/scratch/users/brando9/ut_jr1/hf/hub/models--Qwen--Qwen2.5-3B/snapshots/3aab1f1954e9cc14eb9509a215f9e5ca08227a9b",
+      "n_params": 3085938688,
+      "had_pad_token": true,
+      "bos_token": null,
+      "eos_token": "<|endoftext|>",
+      "eval_modes": {
+        "no_bos": {
+          "mode": "no_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 98,
+          "dev_gsm8k_acc_pct": 76.5625,
+          "dev_gsm8k_extractable_pct": 12.5,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 13,
+          "rl_informative_frac": 0.8125,
+          "rl_mean_pass_pct": 50.0
+        }
+      },
+      "vram_tests": {
+        "dpo_8x1024": {
+          "ok": true,
+          "peak_gb": 63.5,
+          "err": null
+        },
+        "rl_16x1024": {
+          "ok": true,
+          "peak_gb": 63.56,
+          "err": null
+        },
+        "rl_32x1024": {
+          "ok": true,
+          "peak_gb": 63.68,
+          "err": null
+        },
+        "rl_32x1536": {
+          "ok": true,
+          "peak_gb": 64.57,
+          "err": null
+        }
+      },
+      "wall_s": 261.8,
+      "gate": {
+        "passed": true,
+        "no_bos_passed": true,
+        "checks": {
+          "dev_gsm8k_ge_10pct": true,
+          "rl_informative_ge_25pct": true,
+          "dpo_8x1024_ok": true,
+          "rl_32x1024_ok": true,
+          "rl_32x1536_ok": true
+        },
+        "best_mode": "no_bos",
+        "by_mode": {
+          "no_bos": {
+            "passed": true,
+            "checks": {
+              "dev_gsm8k_ge_10pct": true,
+              "rl_informative_ge_25pct": true,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 76.5625
+          }
+        }
+      }
+    }
+  ]
+}
