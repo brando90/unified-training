@@ -88,6 +88,13 @@ def encode_prompts(tok, prompts: list[str], prepend_bos: bool, device) -> dict:
     }
 
 
+def _row_prompt(row: dict, C) -> str:
+    """Return pre-formatted prompt if present (rl/train.jsonl), else format question."""
+    if "prompt" in row and row["prompt"]:
+        return str(row["prompt"])
+    return C.prompt(row["question"])
+
+
 def eval_mode(model, tok, dev_rows, rl_rows, prepend_bos: bool, device, C) -> dict:
     mode = "with_bos" if prepend_bos else "no_bos"
     correct = 0
@@ -96,7 +103,7 @@ def eval_mode(model, tok, dev_rows, rl_rows, prepend_bos: bool, device, C) -> di
     with torch.no_grad():
         for i in range(0, len(dev_rows), bs):
             batch = dev_rows[i : i + bs]
-            enc = encode_prompts(tok, [C.prompt(r["question"]) for r in batch], prepend_bos, device)
+            enc = encode_prompts(tok, [_row_prompt(r, C) for r in batch], prepend_bos, device)
             out = model.generate(
                 **enc,
                 max_new_tokens=1024,
@@ -123,7 +130,7 @@ def eval_mode(model, tok, dev_rows, rl_rows, prepend_bos: bool, device, C) -> di
     mean_pass = 0.0
     with torch.no_grad():
         for row in rl_rows:
-            enc = encode_prompts(tok, [C.prompt(row["question"])] * 8, prepend_bos, device)
+            enc = encode_prompts(tok, [_row_prompt(row, C)] * 8, prepend_bos, device)
             out = model.generate(
                 **enc,
                 max_new_tokens=1024,

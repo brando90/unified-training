@@ -31,3 +31,13 @@ def test_readiness_gate_passes_and_rejects():
     res_oom = R.evaluate_readiness_gate(oom)
     assert res_oom["passed"] is False
     assert res_oom["checks"]["rl_32x1024_ok"] is False
+
+
+def test_row_prompt_handles_prompt_only_and_question_only():
+    class _DummyC:
+        @staticmethod
+        def prompt(q: str) -> str:
+            return f"PROMPT:{q}"
+
+    assert R._row_prompt({"id": "rl:0", "prompt": "PREFORMATTED", "answer": "#### 4"}, _DummyC) == "PREFORMATTED"
+    assert R._row_prompt({"id": "ev:0", "question": "2+2", "answer": "#### 4"}, _DummyC) == "PROMPT:2+2"
