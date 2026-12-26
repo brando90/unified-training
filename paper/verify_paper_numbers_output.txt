@@ -87,14 +87,14 @@
   C1 item bootstrap (n=1319, 10k draws): strict_em=+10.121[+8.643,+11.600], lenient=+10.020[+8.554,+11.499], pass_rate=+14.272[+13.283,+15.270], nll_tok=-0.464[-0.475,-0.453]
   M4 base_8shot (disclosed extra-stop deviation): strict 864/1319 (65.50%), lenient 887/1319 (67.25%), extractable 1241/1319
 == Exp 17 (MATH-500 drop-mechanism audit, 43/43 retained cells, math_verify=True): hash matched ==
-  exp03_base         mv=45.20 hy=40.40 len#=45.20(+0.00) boxed=88.20 hash4=0.20 h4_nobox=0.00 trunc=9.80 tok=698.1
-  exp03_sequential   mv=37.73 hy=30.43 len#=37.73(+0.00) boxed=77.13 hash4=0.27 h4_nobox=0.07 trunc=7.57 tok=397 lost=91.8(boxed_wrong=64.5,nobox=27.0)
-  exp03_replay       mv=38.30 hy=28.63 len#=38.37(+0.07) boxed=71.63 hash4=5.63 h4_nobox=5.63 trunc=7.60 tok=379 lost=93.5(boxed_wrong=59.8,nobox=33.5)
-  exp03_fixed_joint  mv=38.53 hy=32.00 len#=38.53(+0.00) boxed=76.87 hash4=1.17 h4_nobox=1.13 trunc=7.47 tok=386 lost=88.7(boxed_wrong=61.8,nobox=26.8)
-  exp03_smooth_joint mv=38.03 hy=27.63 len#=38.23(+0.20) boxed=70.07 hash4=17.70 h4_nobox=16.77 trunc=8.87 tok=391 lost=91.8(boxed_wrong=59.2,nobox=31.7)
-  exp03_aioli        mv=38.93 hy=32.20 len#=38.93(+0.00) boxed=77.07 hash4=1.30 h4_nobox=1.30 trunc=7.73 tok=395 lost=86.8(boxed_wrong=61.0,nobox=25.8)
-  exp03_jr1          mv=35.97 hy=24.37 len#=36.50(+0.53) boxed=66.50 hash4=25.93 h4_nobox=20.57 trunc=9.20 tok=396 lost=96.5(boxed_wrong=58.3,nobox=37.8)
-  exp04_interleaved  mv=36.07 hy=26.00 len#=36.40(+0.33) boxed=69.87 hash4=19.33 h4_nobox=17.93 trunc=9.67 tok=387 lost=99.3(boxed_wrong=67.7,nobox=31.7)
-  exp04_stage_sorted mv=43.60 hy=32.67 len#=43.73(+0.13) boxed=77.47 hash4=10.20 h4_nobox=10.07 trunc=5.07 tok=419 lost=70.3(boxed_wrong=51.0,nobox=19.3)
-  Exp 04 stage_sorted - interleaved: math_verify_acc=+7.53[+3.05,+12.01], lenient_hash4_acc=+7.33[+2.85,+11.81], has_boxed_rate=+7.60[+3.63,+11.57], hash4_without_boxed_rate=-7.87[-13.79,-1.94], truncated_rate=-4.60[-7.18,-2.02], mean_gen_tokens=+31.72[+13.71,+49.72]
+  exp03_base         mv=45.20 hy=40.40 boxed=88.20 cond_vbn=49.77 plain=3.40 h4_nobox=0.00 mv_pre=0.00 trunc=9.80 tok=698.1
+  exp03_sequential   mv=37.73 hy=30.43 boxed=77.13 cond_vbn=41.10 plain=15.30 h4_nobox=0.07 mv_pre=0.03 trunc=7.57 tok=397 net_vbn=-18.2
+  exp03_replay       mv=38.30 hy=28.63 boxed=71.63 cond_vbn=42.21 plain=15.33 h4_nobox=5.63 mv_pre=3.40 trunc=7.60 tok=379 net_vbn=-11.2
+  exp03_fixed_joint  mv=38.53 hy=32.00 boxed=76.87 cond_vbn=42.70 plain=14.57 h4_nobox=1.13 mv_pre=0.37 trunc=7.47 tok=386 net_vbn=-13.3
+  exp03_smooth_joint mv=38.03 hy=27.63 boxed=70.07 cond_vbn=41.26 plain=4.77 h4_nobox=16.77 mv_pre=7.87 trunc=8.87 tok=391 net_vbn=-15.2
+  exp03_aioli        mv=38.93 hy=32.20 boxed=77.07 cond_vbn=43.04 plain=13.90 h4_nobox=1.30 mv_pre=0.47 trunc=7.73 tok=395 net_vbn=-13.8
+  exp03_jr1          mv=35.97 hy=24.37 boxed=66.50 cond_vbn=38.27 plain=4.07 h4_nobox=20.57 mv_pre=8.93 trunc=9.20 tok=396 net_vbn=-20.0
+  exp04_interleaved  mv=36.07 hy=26.00 boxed=69.80 cond_vbn=38.75 plain=2.67 h4_nobox=17.93 mv_pre=8.20 trunc=9.67 tok=387 net_vbn=-24.0
+  exp04_stage_sorted mv=43.60 hy=32.67 boxed=77.47 cond_vbn=44.94 plain=7.40 h4_nobox=10.07 mv_pre=6.13 trunc=5.07 tok=419 net_vbn=+2.0
+  Exp 04 stage_sorted - interleaved: math_verify_acc=+7.53[+3.05,+12.01], lenient_hash4_acc=+7.33[+2.85,+11.81], has_boxed_rate=+7.67[+3.44,+11.89], hash4_without_boxed_rate=-7.87[-13.79,-1.94], truncated_rate=-4.60[-7.18,-2.02], mean_gen_tokens=+31.72[+13.71,+49.72]
 OK: hashes matched; numbers recomputed from raw cells

@@ -52,11 +52,14 @@
       "hendrycks_acc": 40.4,
       "lenient_hash4_acc": 45.2,
       "hash4_rescue_gain_pp": 0.0,
+      "mv_prerescued_hash4_nobox_pp": 0.0,
       "has_boxed_rate": 88.2,
       "has_hash4_rate": 0.2,
       "hash4_without_boxed_rate": 0.0,
       "truncated_rate": 9.8,
+      "nontrunc_no_box_plain_rate": 3.4,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 49.76958525345622,
       "mean_gen_tokens": 698.118
     },
     "exp03_sequential": {
@@ -88,6 +91,13 @@
         "lo": 0.0,
         "hi": 0.0
       },
+      "mv_prerescued_hash4_nobox_pp": {
+        "n": 6,
+        "mean": 0.03333333333333333,
+        "sd": 0.08164965809277261,
+        "lo": -0.052352727887157995,
+        "hi": 0.11901939455382465
+      },
       "has_boxed_rate": {
         "n": 6,
         "mean": 77.13333333333334,
@@ -116,12 +126,26 @@
         "lo": 6.662282864763143,
         "hi": 8.47105046857019
       },
+      "nontrunc_no_box_plain_rate": {
+        "n": 6,
+        "mean": 15.299999999999999,
+        "sd": 1.4071247279470294,
+        "lo": 13.823313160151383,
+        "hi": 16.776686839848615
+      },
       "parse_fail_rate": {
         "n": 6,
         "mean": 0.06666666666666667,
         "sd": 0.10327955589886445,
         "lo": -0.041718580207485256,
         "hi": 0.1750519135408186
+      },
+      "cond_acc_valid_boxed_nontrunc": {
+        "n": 6,
+        "mean": 41.101837540819304,
+        "sd": 1.8146288718505004,
+        "lo": 39.19750132879031,
+        "hi": 43.0061737528483
       },
       "mean_gen_tokens": {
         "n": 6,
@@ -134,11 +158,14 @@
         "base_ok_trained_bad": 91.83333333333333,
         "base_bad_trained_ok": 54.5,
         "net_items": -37.333333333333336,
-        "lost_no_boxed": 27.0,
-        "lost_has_hash4": 0.16666666666666666,
-        "lost_hash4_rescued": 0.0,
         "lost_truncated": 4.0,
-        "lost_boxed_nontrunc_wrong": 64.5
+        "lost_nontrunc_no_box_hash4": 0.16666666666666666,
+        "lost_nontrunc_no_box_plain": 23.166666666666668,
+        "lost_valid_boxed_nontrunc": 64.5,
+        "gained_valid_boxed_nontrunc": 46.333333333333336,
+        "net_valid_boxed_nontrunc": -18.166666666666668,
+        "lost_mean_len_delta": -259.23438751011787,
+        "gained_mean_len_delta": -453.6429117605334
       }
     },
     "exp03_replay": {
@@ -170,6 +197,13 @@
         "lo": -0.041718580207485256,
         "hi": 0.1750519135408186
       },
+      "mv_prerescued_hash4_nobox_pp": {
+        "n": 6,
+        "mean": 3.4,
+        "sd": 0.737563556583431,
+        "lo": 2.6259745167382964,
+        "hi": 4.174025483261704
+      },
       "has_boxed_rate": {
         "n": 6,
         "mean": 71.63333333333334,
@@ -198,12 +232,26 @@
         "lo": 6.420143073848975,
         "hi": 8.779856926151027
       },
+      "nontrunc_no_box_plain_rate": {
+        "n": 6,
+        "mean": 15.333333333333334,
+        "sd": 2.2366641828103444,
+        "lo": 12.986098224519917,
+        "hi": 17.68056844214675
+      },
       "parse_fail_rate": {
         "n": 6,
         "mean": 0.03333333333333333,
         "sd": 0.08164965809277261,
         "lo": -0.052352727887157995,
         "hi": 0.11901939455382465
+      },
+      "cond_acc_valid_boxed_nontrunc": {
+        "n": 6,
+        "mean": 42.21364054635976,
+        "sd": 1.6293122662706425,
+        "lo": 40.50378218496484,
+        "hi": 43.923498907754684
       },
       "mean_gen_tokens": {
         "n": 6,
@@ -216,11 +264,14 @@
         "base_ok_trained_bad": 93.5,
         "base_bad_trained_ok": 59.0,
         "net_items": -34.5,
-        "lost_no_boxed": 33.5,
-        "lost_has_hash4": 6.0,
-        "lost_hash4_rescued": 0.3333333333333333,
         "lost_truncated": 4.166666666666667,
-        "lost_boxed_nontrunc_wrong": 59.833333333333336
+        "lost_nontrunc_no_box_hash4": 6.0,
+        "lost_nontrunc_no_box_plain": 23.5,
+        "lost_valid_boxed_nontrunc": 59.833333333333336,
+        "gained_valid_boxed_nontrunc": 48.666666666666664,
+        "net_valid_boxed_nontrunc": -11.166666666666666,
+        "lost_mean_len_delta": -251.56877634636564,
+        "gained_mean_len_delta": -458.61816116285337
       }
     },
     "exp03_fixed_joint": {
@@ -252,6 +303,13 @@
         "lo": 0.0,
         "hi": 0.0
       },
+      "mv_prerescued_hash4_nobox_pp": {
+        "n": 6,
+        "mean": 0.3666666666666667,
+        "sd": 0.26583202716502513,
+        "lo": 0.0876930630277078,
+        "hi": 0.6456402703056257
+      },
       "has_boxed_rate": {
         "n": 6,
         "mean": 76.86666666666666,
@@ -280,12 +338,26 @@
         "lo": 6.3586958629777985,
         "hi": 8.574637470355533
       },
+      "nontrunc_no_box_plain_rate": {
+        "n": 6,
+        "mean": 14.566666666666668,
+        "sd": 1.3411437904515184,
+        "lo": 13.159222574205947,
+        "hi": 15.97411075912739
+      },
       "parse_fail_rate": {
         "n": 6,
         "mean": 0.26666666666666666,
         "sd": 0.1632993161855452,
         "lo": 0.09529454422568404,
         "hi": 0.43803878910764926
+      },
+      "cond_acc_valid_boxed_nontrunc": {
+        "n": 6,
+        "mean": 42.70066590513583,
+        "sd": 1.093035779672643,
+        "lo": 41.55359520182926,
+        "hi": 43.847736608442396
       },
       "mean_gen_tokens": {
         "n": 6,
@@ -298,11 +370,14 @@
         "base_ok_trained_bad": 88.66666666666667,
         "base_bad_trained_ok": 55.333333333333336,
         "net_items": -33.333333333333336,
-        "lost_no_boxed": 26.833333333333332,
-        "lost_has_hash4": 3.0,
-        "lost_hash4_rescued": 0.0,
         "lost_truncated": 3.1666666666666665,
-        "lost_boxed_nontrunc_wrong": 61.833333333333336
+        "lost_nontrunc_no_box_hash4": 3.0,
+        "lost_nontrunc_no_box_plain": 20.666666666666668,
+        "lost_valid_boxed_nontrunc": 61.833333333333336,
+        "gained_valid_boxed_nontrunc": 48.5,
+        "net_valid_boxed_nontrunc": -13.333333333333334,
+        "lost_mean_len_delta": -290.3704694770428,
+        "gained_mean_len_delta": -500.4661606992747
       }
     },
     "exp03_smooth_joint": {
@@ -334,6 +409,13 @@
         "lo": 0.012271245623073052,
         "hi": 0.387728754376927
       },
+      "mv_prerescued_hash4_nobox_pp": {
+        "n": 6,
+        "mean": 7.866666666666667,
+        "sd": 1.3779211394948068,
+        "lo": 6.420627113364334,
+        "hi": 9.312706219969002
+      },
       "has_boxed_rate": {
         "n": 6,
         "mean": 70.06666666666668,
@@ -362,12 +444,26 @@
         "lo": 7.067667456171573,
         "hi": 10.66566587716176
       },
+      "nontrunc_no_box_plain_rate": {
+        "n": 6,
+        "mean": 4.766666666666667,
+        "sd": 1.4165686240583852,
+        "lo": 3.280069065655546,
+        "hi": 6.253264267677787
+      },
       "parse_fail_rate": {
         "n": 6,
         "mean": 0.16666666666666666,
         "sd": 0.19663841605003501,
         "lo": -0.039692695387479965,
         "hi": 0.37302602872081325
+      },
+      "cond_acc_valid_boxed_nontrunc": {
+        "n": 6,
+        "mean": 41.26325333447233,
+        "sd": 2.0339171198785126,
+        "lo": 39.128788219464795,
+        "hi": 43.39771844947987
       },
       "mean_gen_tokens": {
         "n": 6,
@@ -380,11 +476,14 @@
         "base_ok_trained_bad": 91.83333333333333,
         "base_bad_trained_ok": 56.0,
         "net_items": -35.833333333333336,
-        "lost_no_boxed": 31.666666666666668,
-        "lost_has_hash4": 20.666666666666668,
-        "lost_hash4_rescued": 0.6666666666666666,
         "lost_truncated": 6.833333333333333,
-        "lost_boxed_nontrunc_wrong": 59.166666666666664
+        "lost_nontrunc_no_box_hash4": 20.166666666666668,
+        "lost_nontrunc_no_box_plain": 5.666666666666667,
+        "lost_valid_boxed_nontrunc": 59.166666666666664,
+        "gained_valid_boxed_nontrunc": 44.0,
+        "net_valid_boxed_nontrunc": -15.166666666666666,
+        "lost_mean_len_delta": -197.6913598539035,
+        "gained_mean_len_delta": -462.7475132897034
       }
     },
     "exp03_aioli": {
@@ -416,6 +515,13 @@
         "lo": 0.0,
         "hi": 0.0
       },
+      "mv_prerescued_hash4_nobox_pp": {
+        "n": 6,
+        "mean": 0.4666666666666666,
+        "sd": 0.24221202832779934,
+        "lo": 0.212480731631229,
+        "hi": 0.7208526017021042
+      },
       "has_boxed_rate": {
         "n": 6,
         "mean": 77.06666666666666,
@@ -444,12 +550,26 @@
         "lo": 6.593998671231464,
         "hi": 8.872667995435203
       },
+      "nontrunc_no_box_plain_rate": {
+        "n": 6,
+        "mean": 13.9,
+        "sd": 1.4296852800529216,
+        "lo": 12.39963731270672,
+        "hi": 15.400362687293281
+      },
       "parse_fail_rate": {
         "n": 6,
         "mean": 0.20000000000000004,
         "sd": 0.17888543819998318,
         "lo": 0.012271245623073052,
         "hi": 0.387728754376927
+      },
+      "cond_acc_valid_boxed_nontrunc": {
+        "n": 6,
+        "mean": 43.04251680188946,
+        "sd": 1.2907926975051796,
+        "lo": 41.687912940894456,
+        "hi": 44.39712066288447
       },
       "mean_gen_tokens": {
         "n": 6,
@@ -462,11 +582,14 @@
         "base_ok_trained_bad": 86.83333333333333,
         "base_bad_trained_ok": 55.5,
         "net_items": -31.333333333333332,
-        "lost_no_boxed": 25.833333333333332,
-        "lost_has_hash4": 2.8333333333333335,
-        "lost_hash4_rescued": 0.0,
         "lost_truncated": 3.3333333333333335,
-        "lost_boxed_nontrunc_wrong": 61.0
+        "lost_nontrunc_no_box_hash4": 2.8333333333333335,
+        "lost_nontrunc_no_box_plain": 19.666666666666668,
+        "lost_valid_boxed_nontrunc": 61.0,
+        "gained_valid_boxed_nontrunc": 47.166666666666664,
+        "net_valid_boxed_nontrunc": -13.833333333333334,
+        "lost_mean_len_delta": -282.62617863152036,
+        "gained_mean_len_delta": -486.059779257615
       }
     },
     "exp03_jr1": {
@@ -498,6 +621,13 @@
         "lo": 0.16578107853183593,
         "hi": 0.9008855881348308
       },
+      "mv_prerescued_hash4_nobox_pp": {
+        "n": 6,
+        "mean": 8.933333333333334,
+        "sd": 3.163963758747351,
+        "lo": 5.6129570003007885,
+        "hi": 12.253709666365879
+      },
       "has_boxed_rate": {
         "n": 6,
         "mean": 66.5,
@@ -526,12 +656,26 @@
         "lo": 6.916181134032941,
         "hi": 11.483818865967057
       },
+      "nontrunc_no_box_plain_rate": {
+        "n": 6,
+        "mean": 4.066666666666666,
+        "sd": 1.093008081702357,
+        "lo": 2.9196250305972793,
+        "hi": 5.213708302736054
+      },
       "parse_fail_rate": {
         "n": 6,
         "mean": 0.13333333333333333,
         "sd": 0.24221202832779934,
         "lo": -0.1208526017021043,
         "hi": 0.38751926836877093
+      },
+      "cond_acc_valid_boxed_nontrunc": {
+        "n": 6,
+        "mean": 38.26554575008256,
+        "sd": 0.737977458007175,
+        "lo": 37.49108590391521,
+        "hi": 39.040005596249905
       },
       "mean_gen_tokens": {
         "n": 6,
@@ -544,11 +688,14 @@
         "base_ok_trained_bad": 96.5,
         "base_bad_trained_ok": 50.333333333333336,
         "net_items": -46.166666666666664,
-        "lost_no_boxed": 37.833333333333336,
-        "lost_has_hash4": 29.666666666666668,
-        "lost_hash4_rescued": 1.3333333333333333,
         "lost_truncated": 7.333333333333333,
-        "lost_boxed_nontrunc_wrong": 58.333333333333336
+        "lost_nontrunc_no_box_hash4": 25.166666666666668,
+        "lost_nontrunc_no_box_plain": 5.666666666666667,
+        "lost_valid_boxed_nontrunc": 58.333333333333336,
+        "gained_valid_boxed_nontrunc": 38.333333333333336,
+        "net_valid_boxed_nontrunc": -20.0,
+        "lost_mean_len_delta": -210.43408634875962,
+        "gained_mean_len_delta": -511.5747875599677
       }
     },
     "exp04_interleaved": {
@@ -580,12 +727,19 @@
         "lo": 0.04648981800591495,
         "hi": 0.6201768486607517
       },
+      "mv_prerescued_hash4_nobox_pp": {
+        "n": 3,
+        "mean": 8.200000000000001,
+        "sd": 0.5291502622129186,
+        "lo": 6.88551787840488,
+        "hi": 9.514482121595123
+      },
       "has_boxed_rate": {
         "n": 3,
-        "mean": 69.86666666666667,
-        "sd": 1.7473789896108163,
-        "lo": 65.52593662169102,
-        "hi": 74.20739671164233
+        "mean": 69.8,
+        "sd": 1.6370705543744837,
+        "lo": 65.73329129892939,
+        "hi": 73.8667087010706
       },
       "has_hash4_rate": {
         "n": 3,
@@ -608,12 +762,26 @@
         "lo": 8.632437664119317,
         "hi": 10.700895669214015
       },
+      "nontrunc_no_box_plain_rate": {
+        "n": 3,
+        "mean": 2.6666666666666665,
+        "sd": 1.7243356208503418,
+        "lo": -1.6168204769631784,
+        "hi": 6.950153810296511
+      },
       "parse_fail_rate": {
         "n": 3,
         "mean": 0.13333333333333333,
         "sd": 0.23094010767585033,
         "lo": -0.4403536973215034,
         "hi": 0.70702036398817
+      },
+      "cond_acc_valid_boxed_nontrunc": {
+        "n": 3,
+        "mean": 38.74761728679877,
+        "sd": 1.9789915911365312,
+        "lo": 33.83152964383484,
+        "hi": 43.6637049297627
       },
       "mean_gen_tokens": {
         "n": 3,
@@ -626,11 +794,14 @@
         "base_ok_trained_bad": 99.33333333333333,
         "base_bad_trained_ok": 53.666666666666664,
         "net_items": -45.666666666666664,
-        "lost_no_boxed": 31.666666666666668,
-        "lost_has_hash4": 22.333333333333332,
-        "lost_hash4_rescued": 1.0,
         "lost_truncated": 6.666666666666667,
-        "lost_boxed_nontrunc_wrong": 67.66666666666667
+        "lost_nontrunc_no_box_hash4": 20.333333333333332,
+        "lost_nontrunc_no_box_plain": 4.666666666666667,
+        "lost_valid_boxed_nontrunc": 67.66666666666667,
+        "gained_valid_boxed_nontrunc": 43.666666666666664,
+        "net_valid_boxed_nontrunc": -24.0,
+        "lost_mean_len_delta": -219.81492597038815,
+        "gained_mean_len_delta": -478.5536920568367
       }
     },
     "exp04_stage_sorted": {
@@ -662,6 +833,13 @@
         "lo": -0.15351018199408503,
         "hi": 0.42017684866075167
       },
+      "mv_prerescued_hash4_nobox_pp": {
+        "n": 3,
+        "mean": 6.133333333333333,
+        "sd": 0.8082903768654759,
+        "lo": 4.125428726041405,
+        "hi": 8.14123794062526
+      },
       "has_boxed_rate": {
         "n": 3,
         "mean": 77.46666666666667,
@@ -690,12 +868,26 @@
         "lo": 2.0310002396750937,
         "hi": 8.102333093658238
       },
+      "nontrunc_no_box_plain_rate": {
+        "n": 3,
+        "mean": 7.3999999999999995,
+        "sd": 0.529150262212918,
+        "lo": 6.085517878404879,
+        "hi": 8.71448212159512
+      },
       "parse_fail_rate": {
         "n": 3,
         "mean": 0.0,
         "sd": 0.0,
         "lo": 0.0,
         "hi": 0.0
+      },
+      "cond_acc_valid_boxed_nontrunc": {
+        "n": 3,
+        "mean": 44.9440384386621,
+        "sd": 2.7252080084282424,
+        "lo": 38.174246452306896,
+        "hi": 51.7138304250173
       },
       "mean_gen_tokens": {
         "n": 3,
@@ -708,11 +900,14 @@
         "base_ok_trained_bad": 70.33333333333333,
         "base_bad_trained_ok": 62.333333333333336,
         "net_items": -8.0,
-        "lost_no_boxed": 19.333333333333332,
-        "lost_has_hash4": 9.666666666666666,
-        "lost_hash4_rescued": 0.6666666666666666,
         "lost_truncated": 3.6666666666666665,
-        "lost_boxed_nontrunc_wrong": 51.0
+        "lost_nontrunc_no_box_hash4": 9.666666666666666,
+        "lost_nontrunc_no_box_plain": 6.0,
+        "lost_valid_boxed_nontrunc": 51.0,
+        "gained_valid_boxed_nontrunc": 53.0,
+        "net_valid_boxed_nontrunc": 2.0,
+        "lost_mean_len_delta": -161.85159546413502,
+        "gained_mean_len_delta": -439.5988835725678
       }
     }
   },
@@ -749,12 +944,20 @@
       "hi": -0.20000000000000004,
       "p_signflip": 0.25
     },
+    "mv_prerescued_hash4_nobox_pp": {
+      "n": 3,
+      "mean": -2.066666666666667,
+      "sd": 1.2220201853215575,
+      "lo": -5.10233309365824,
+      "hi": 0.9689997603249059,
+      "p_signflip": 0.25
+    },
     "has_boxed_rate": {
       "n": 3,
-      "mean": 7.599999999999999,
-      "sd": 1.6000000000000014,
-      "lo": 3.625379661049991,
-      "hi": 11.574620338950007,
+      "mean": 7.666666666666667,
+      "sd": 1.7009801096230794,
+      "lo": 3.441197829255855,
+      "hi": 11.89213550407748,
       "p_signflip": 0.25
     },
     "has_hash4_rate": {
@@ -781,6 +984,14 @@
       "hi": -2.0184083620532363,
       "p_signflip": 0.25
     },
+    "nontrunc_no_box_plain_rate": {
+      "n": 3,
+      "mean": 4.733333333333333,
+      "sd": 1.2858201014657276,
+      "lo": 1.539179128635559,
+      "hi": 7.927487538031108,
+      "p_signflip": 0.25
+    },
     "parse_fail_rate": {
       "n": 3,
       "mean": -0.13333333333333333,
@@ -788,6 +999,14 @@
       "lo": -0.70702036398817,
       "hi": 0.4403536973215034,
       "p_signflip": 1.0
+    },
+    "cond_acc_valid_boxed_nontrunc": {
+      "n": 3,
+      "mean": 6.196421151863326,
+      "sd": 2.9872081226145637,
+      "lo": -1.224215198649488,
+      "hi": 13.617057502376142,
+      "p_signflip": 0.25
     },
     "mean_gen_tokens": {
       "n": 3,
@@ -805,12 +1024,14 @@
       "hendrycks_acc": 40.4,
       "lenient_hash4_acc": 45.2,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.0,
       "has_boxed_rate": 88.2,
       "has_hash4_rate": 0.2,
       "hash4_without_boxed_rate": 0.0,
       "truncated_rate": 9.8,
+      "nontrunc_no_box_plain_rate": 3.4,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 49.76958525345622,
       "mean_gen_tokens": 698.118,
       "by_subject_acc": {
         "algebra": 60.48,
@@ -828,12 +1049,14 @@
       "hendrycks_acc": 29.8,
       "lenient_hash4_acc": 37.6,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.2,
       "has_boxed_rate": 77.4,
       "has_hash4_rate": 0.6,
       "hash4_without_boxed_rate": 0.4,
       "truncated_rate": 7.6,
+      "nontrunc_no_box_plain_rate": 14.6,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 40.310077519379846,
       "mean_gen_tokens": 400.602,
       "by_subject_acc": {
         "algebra": 55.65,
@@ -848,11 +1071,14 @@
         "base_ok_trained_bad": 91,
         "base_bad_trained_ok": 53,
         "net_items": -38,
-        "lost_no_boxed": 28,
-        "lost_has_hash4": 1,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 6,
-        "lost_boxed_nontrunc_wrong": 63
+        "lost_nontrunc_no_box_hash4": 1,
+        "lost_nontrunc_no_box_plain": 21,
+        "lost_valid_boxed_nontrunc": 63,
+        "gained_valid_boxed_nontrunc": 45,
+        "net_valid_boxed_nontrunc": -18,
+        "lost_mean_len_delta": -230.5934065934066,
+        "gained_mean_len_delta": -466.54716981132077
       }
     },
     "exp03_sequential_s1102": {
@@ -861,12 +1087,14 @@
       "hendrycks_acc": 30.6,
       "lenient_hash4_acc": 37.4,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.0,
       "has_boxed_rate": 78.0,
       "has_hash4_rate": 0.2,
       "hash4_without_boxed_rate": 0.0,
       "truncated_rate": 6.2,
+      "nontrunc_no_box_plain_rate": 15.8,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 40.76923076923077,
       "mean_gen_tokens": 348.594,
       "by_subject_acc": {
         "algebra": 57.26,
@@ -881,11 +1109,14 @@
         "base_ok_trained_bad": 96,
         "base_bad_trained_ok": 57,
         "net_items": -39,
-        "lost_no_boxed": 28,
-        "lost_has_hash4": 0,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 2,
-        "lost_boxed_nontrunc_wrong": 68
+        "lost_nontrunc_no_box_hash4": 0,
+        "lost_nontrunc_no_box_plain": 26,
+        "lost_valid_boxed_nontrunc": 68,
+        "gained_valid_boxed_nontrunc": 47,
+        "net_valid_boxed_nontrunc": -21,
+        "lost_mean_len_delta": -314.25,
+        "gained_mean_len_delta": -477.9298245614035
       }
     },
     "exp03_sequential_s1103": {
@@ -894,12 +1125,14 @@
       "hendrycks_acc": 32.4,
       "lenient_hash4_acc": 40.4,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.0,
       "has_boxed_rate": 78.0,
       "has_hash4_rate": 0.2,
       "hash4_without_boxed_rate": 0.0,
       "truncated_rate": 8.0,
+      "nontrunc_no_box_plain_rate": 14.2,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 43.44473007712082,
       "mean_gen_tokens": 419.404,
       "by_subject_acc": {
         "algebra": 56.45,
@@ -914,11 +1147,14 @@
         "base_ok_trained_bad": 84,
         "base_bad_trained_ok": 60,
         "net_items": -24,
-        "lost_no_boxed": 19,
-        "lost_has_hash4": 0,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 3,
-        "lost_boxed_nontrunc_wrong": 64
+        "lost_nontrunc_no_box_hash4": 0,
+        "lost_nontrunc_no_box_plain": 17,
+        "lost_valid_boxed_nontrunc": 64,
+        "gained_valid_boxed_nontrunc": 53,
+        "net_valid_boxed_nontrunc": -11,
+        "lost_mean_len_delta": -266.3690476190476,
+        "gained_mean_len_delta": -456.55
       }
     },
     "exp03_sequential_s1104": {
@@ -927,12 +1163,14 @@
       "hendrycks_acc": 29.8,
       "lenient_hash4_acc": 37.0,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.0,
       "has_boxed_rate": 76.0,
       "has_hash4_rate": 0.2,
       "hash4_without_boxed_rate": 0.0,
       "truncated_rate": 8.8,
+      "nontrunc_no_box_plain_rate": 15.4,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 40.63324538258575,
       "mean_gen_tokens": 414.644,
       "by_subject_acc": {
         "algebra": 54.84,
@@ -947,11 +1185,14 @@
         "base_ok_trained_bad": 91,
         "base_bad_trained_ok": 50,
         "net_items": -41,
-        "lost_no_boxed": 28,
-        "lost_has_hash4": 0,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 5,
-        "lost_boxed_nontrunc_wrong": 62
+        "lost_nontrunc_no_box_hash4": 0,
+        "lost_nontrunc_no_box_plain": 24,
+        "lost_valid_boxed_nontrunc": 62,
+        "gained_valid_boxed_nontrunc": 42,
+        "net_valid_boxed_nontrunc": -20,
+        "lost_mean_len_delta": -243.25274725274724,
+        "gained_mean_len_delta": -472.64
       }
     },
     "exp03_sequential_s1105": {
@@ -960,12 +1201,14 @@
       "hendrycks_acc": 30.8,
       "lenient_hash4_acc": 38.6,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.0,
       "has_boxed_rate": 75.0,
       "has_hash4_rate": 0.2,
       "hash4_without_boxed_rate": 0.0,
       "truncated_rate": 7.2,
+      "nontrunc_no_box_plain_rate": 17.8,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 42.93333333333333,
       "mean_gen_tokens": 391.496,
       "by_subject_acc": {
         "algebra": 58.06,
@@ -980,11 +1223,14 @@
         "base_ok_trained_bad": 89,
         "base_bad_trained_ok": 56,
         "net_items": -33,
-        "lost_no_boxed": 33,
-        "lost_has_hash4": 0,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 4,
-        "lost_boxed_nontrunc_wrong": 56
+        "lost_nontrunc_no_box_hash4": 0,
+        "lost_nontrunc_no_box_plain": 29,
+        "lost_valid_boxed_nontrunc": 56,
+        "gained_valid_boxed_nontrunc": 48,
+        "net_valid_boxed_nontrunc": -8,
+        "lost_mean_len_delta": -252.1011235955056,
+        "gained_mean_len_delta": -423.85714285714283
       }
     },
     "exp03_sequential_s1106": {
@@ -993,12 +1239,14 @@
       "hendrycks_acc": 29.2,
       "lenient_hash4_acc": 35.4,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.0,
       "has_boxed_rate": 78.4,
       "has_hash4_rate": 0.2,
       "hash4_without_boxed_rate": 0.0,
       "truncated_rate": 7.6,
+      "nontrunc_no_box_plain_rate": 14.0,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 38.52040816326531,
       "mean_gen_tokens": 404.7,
       "by_subject_acc": {
         "algebra": 58.06,
@@ -1013,11 +1261,14 @@
         "base_ok_trained_bad": 100,
         "base_bad_trained_ok": 51,
         "net_items": -49,
-        "lost_no_boxed": 26,
-        "lost_has_hash4": 0,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 4,
-        "lost_boxed_nontrunc_wrong": 74
+        "lost_nontrunc_no_box_hash4": 0,
+        "lost_nontrunc_no_box_plain": 22,
+        "lost_valid_boxed_nontrunc": 74,
+        "gained_valid_boxed_nontrunc": 43,
+        "net_valid_boxed_nontrunc": -31,
+        "lost_mean_len_delta": -248.84,
+        "gained_mean_len_delta": -424.3333333333333
       }
     },
     "exp03_replay_s1101": {
@@ -1026,12 +1277,14 @@
       "hendrycks_acc": 29.2,
       "lenient_hash4_acc": 37.6,
       "hash4_rescue_gain_pp": 0.2,
-      "rescued_by_hash4_count": 1,
+      "mv_prerescued_hash4_nobox_pp": 3.8,
       "has_boxed_rate": 70.2,
       "has_hash4_rate": 7.0,
       "hash4_without_boxed_rate": 7.0,
       "truncated_rate": 8.4,
+      "nontrunc_no_box_plain_rate": 14.6,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 42.857142857142854,
       "mean_gen_tokens": 391.608,
       "by_subject_acc": {
         "algebra": 58.87,
@@ -1046,11 +1299,14 @@
         "base_ok_trained_bad": 94,
         "base_bad_trained_ok": 55,
         "net_items": -39,
-        "lost_no_boxed": 37,
-        "lost_has_hash4": 8,
-        "lost_hash4_rescued": 1,
         "lost_truncated": 4,
-        "lost_boxed_nontrunc_wrong": 57
+        "lost_nontrunc_no_box_hash4": 8,
+        "lost_nontrunc_no_box_plain": 25,
+        "lost_valid_boxed_nontrunc": 57,
+        "gained_valid_boxed_nontrunc": 48,
+        "net_valid_boxed_nontrunc": -9,
+        "lost_mean_len_delta": -259.8723404255319,
+        "gained_mean_len_delta": -460.2
       }
     },
     "exp03_replay_s1102": {
@@ -1059,12 +1315,14 @@
       "hendrycks_acc": 29.2,
       "lenient_hash4_acc": 37.0,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 3.2,
       "has_boxed_rate": 74.6,
       "has_hash4_rate": 4.8,
       "hash4_without_boxed_rate": 4.8,
       "truncated_rate": 9.2,
+      "nontrunc_no_box_plain_rate": 11.8,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 41.509433962264154,
       "mean_gen_tokens": 393.16,
       "by_subject_acc": {
         "algebra": 58.06,
@@ -1079,11 +1337,14 @@
         "base_ok_trained_bad": 98,
         "base_bad_trained_ok": 57,
         "net_items": -41,
-        "lost_no_boxed": 29,
-        "lost_has_hash4": 4,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 6,
-        "lost_boxed_nontrunc_wrong": 68
+        "lost_nontrunc_no_box_hash4": 4,
+        "lost_nontrunc_no_box_plain": 20,
+        "lost_valid_boxed_nontrunc": 68,
+        "gained_valid_boxed_nontrunc": 50,
+        "net_valid_boxed_nontrunc": -18,
+        "lost_mean_len_delta": -247.1326530612245,
+        "gained_mean_len_delta": -496.7543859649123
       }
     },
     "exp03_replay_s1103": {
@@ -1092,12 +1353,14 @@
       "hendrycks_acc": 28.8,
       "lenient_hash4_acc": 39.0,
       "hash4_rescue_gain_pp": 0.2,
-      "rescued_by_hash4_count": 1,
+      "mv_prerescued_hash4_nobox_pp": 3.6,
       "has_boxed_rate": 71.2,
       "has_hash4_rate": 6.4,
       "hash4_without_boxed_rate": 6.4,
       "truncated_rate": 7.8,
+      "nontrunc_no_box_plain_rate": 14.6,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 42.69662921348315,
       "mean_gen_tokens": 373.854,
       "by_subject_acc": {
         "algebra": 57.26,
@@ -1112,11 +1375,14 @@
         "base_ok_trained_bad": 98,
         "base_bad_trained_ok": 66,
         "net_items": -32,
-        "lost_no_boxed": 36,
-        "lost_has_hash4": 5,
-        "lost_hash4_rescued": 1,
         "lost_truncated": 2,
-        "lost_boxed_nontrunc_wrong": 62
+        "lost_nontrunc_no_box_hash4": 5,
+        "lost_nontrunc_no_box_plain": 29,
+        "lost_valid_boxed_nontrunc": 62,
+        "gained_valid_boxed_nontrunc": 51,
+        "net_valid_boxed_nontrunc": -11,
+        "lost_mean_len_delta": -304.42857142857144,
+        "gained_mean_len_delta": -493.04545454545456
       }
     },
     "exp03_replay_s1104": {
@@ -1125,12 +1391,14 @@
       "hendrycks_acc": 29.2,
       "lenient_hash4_acc": 40.8,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 3.8,
       "has_boxed_rate": 70.0,
       "has_hash4_rate": 5.6,
       "hash4_without_boxed_rate": 5.6,
       "truncated_rate": 6.0,
+      "nontrunc_no_box_plain_rate": 18.4,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 43.42857142857143,
       "mean_gen_tokens": 385.362,
       "by_subject_acc": {
         "algebra": 60.48,
@@ -1145,11 +1413,14 @@
         "base_ok_trained_bad": 87,
         "base_bad_trained_ok": 65,
         "net_items": -22,
-        "lost_no_boxed": 30,
-        "lost_has_hash4": 5,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 2,
-        "lost_boxed_nontrunc_wrong": 57
+        "lost_nontrunc_no_box_hash4": 5,
+        "lost_nontrunc_no_box_plain": 23,
+        "lost_valid_boxed_nontrunc": 57,
+        "gained_valid_boxed_nontrunc": 53,
+        "net_valid_boxed_nontrunc": -4,
+        "lost_mean_len_delta": -248.08045977011494,
+        "gained_mean_len_delta": -400.96923076923076
       }
     },
     "exp03_replay_s1105": {
@@ -1158,12 +1429,14 @@
       "hendrycks_acc": 27.2,
       "lenient_hash4_acc": 35.8,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 2.0,
       "has_boxed_rate": 73.8,
       "has_hash4_rate": 3.0,
       "hash4_without_boxed_rate": 3.0,
       "truncated_rate": 7.0,
+      "nontrunc_no_box_plain_rate": 16.6,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 39.237057220708444,
       "mean_gen_tokens": 367.228,
       "by_subject_acc": {
         "algebra": 53.23,
@@ -1178,11 +1451,14 @@
         "base_ok_trained_bad": 99,
         "base_bad_trained_ok": 52,
         "net_items": -47,
-        "lost_no_boxed": 30,
-        "lost_has_hash4": 4,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 2,
-        "lost_boxed_nontrunc_wrong": 69
+        "lost_nontrunc_no_box_hash4": 4,
+        "lost_nontrunc_no_box_plain": 24,
+        "lost_valid_boxed_nontrunc": 69,
+        "gained_valid_boxed_nontrunc": 42,
+        "net_valid_boxed_nontrunc": -27,
+        "lost_mean_len_delta": -263.6868686868687,
+        "gained_mean_len_delta": -430.8076923076923
       }
     },
     "exp03_replay_s1106": {
@@ -1191,12 +1467,14 @@
       "hendrycks_acc": 28.2,
       "lenient_hash4_acc": 40.0,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 4.0,
       "has_boxed_rate": 70.0,
       "has_hash4_rate": 7.0,
       "hash4_without_boxed_rate": 7.0,
       "truncated_rate": 7.2,
+      "nontrunc_no_box_plain_rate": 16.0,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 43.55300859598854,
       "mean_gen_tokens": 363.882,
       "by_subject_acc": {
         "algebra": 58.87,
@@ -1211,11 +1489,14 @@
         "base_ok_trained_bad": 85,
         "base_bad_trained_ok": 59,
         "net_items": -26,
-        "lost_no_boxed": 39,
-        "lost_has_hash4": 10,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 9,
-        "lost_boxed_nontrunc_wrong": 46
+        "lost_nontrunc_no_box_hash4": 10,
+        "lost_nontrunc_no_box_plain": 20,
+        "lost_valid_boxed_nontrunc": 46,
+        "gained_valid_boxed_nontrunc": 48,
+        "net_valid_boxed_nontrunc": 2,
+        "lost_mean_len_delta": -186.21176470588236,
+        "gained_mean_len_delta": -469.93220338983053
       }
     },
     "exp03_fixed_joint_s1101": {
@@ -1224,12 +1505,14 @@
       "hendrycks_acc": 33.4,
       "lenient_hash4_acc": 39.0,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.2,
       "has_boxed_rate": 78.6,
       "has_hash4_rate": 0.8,
       "hash4_without_boxed_rate": 0.8,
       "truncated_rate": 7.0,
+      "nontrunc_no_box_plain_rate": 13.6,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 43.25699745547074,
       "mean_gen_tokens": 351.71,
       "by_subject_acc": {
         "algebra": 62.1,
@@ -1244,11 +1527,14 @@
         "base_ok_trained_bad": 87,
         "base_bad_trained_ok": 56,
         "net_items": -31,
-        "lost_no_boxed": 24,
-        "lost_has_hash4": 2,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 2,
-        "lost_boxed_nontrunc_wrong": 63
+        "lost_nontrunc_no_box_hash4": 2,
+        "lost_nontrunc_no_box_plain": 20,
+        "lost_valid_boxed_nontrunc": 63,
+        "gained_valid_boxed_nontrunc": 52,
+        "net_valid_boxed_nontrunc": -11,
+        "lost_mean_len_delta": -344.8390804597701,
+        "gained_mean_len_delta": -561.3035714285714
       }
     },
     "exp03_fixed_joint_s1102": {
@@ -1257,12 +1543,14 @@
       "hendrycks_acc": 32.2,
       "lenient_hash4_acc": 39.6,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.2,
       "has_boxed_rate": 75.8,
       "has_hash4_rate": 1.0,
       "hash4_without_boxed_rate": 1.0,
       "truncated_rate": 8.2,
+      "nontrunc_no_box_plain_rate": 15.0,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 44.06332453825858,
       "mean_gen_tokens": 406.99,
       "by_subject_acc": {
         "algebra": 58.06,
@@ -1277,11 +1565,14 @@
         "base_ok_trained_bad": 80,
         "base_bad_trained_ok": 52,
         "net_items": -28,
-        "lost_no_boxed": 22,
-        "lost_has_hash4": 4,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 1,
-        "lost_boxed_nontrunc_wrong": 58
+        "lost_nontrunc_no_box_hash4": 4,
+        "lost_nontrunc_no_box_plain": 17,
+        "lost_valid_boxed_nontrunc": 58,
+        "gained_valid_boxed_nontrunc": 45,
+        "net_valid_boxed_nontrunc": -13,
+        "lost_mean_len_delta": -323.5,
+        "gained_mean_len_delta": -480.11538461538464
       }
     },
     "exp03_fixed_joint_s1103": {
@@ -1290,12 +1581,14 @@
       "hendrycks_acc": 31.2,
       "lenient_hash4_acc": 37.0,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.2,
       "has_boxed_rate": 77.0,
       "has_hash4_rate": 1.6,
       "hash4_without_boxed_rate": 1.4,
       "truncated_rate": 7.8,
+      "nontrunc_no_box_plain_rate": 13.8,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 41.298701298701296,
       "mean_gen_tokens": 390.472,
       "by_subject_acc": {
         "algebra": 57.26,
@@ -1310,11 +1603,14 @@
         "base_ok_trained_bad": 96,
         "base_bad_trained_ok": 55,
         "net_items": -41,
-        "lost_no_boxed": 31,
-        "lost_has_hash4": 4,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 6,
-        "lost_boxed_nontrunc_wrong": 65
+        "lost_nontrunc_no_box_hash4": 4,
+        "lost_nontrunc_no_box_plain": 21,
+        "lost_valid_boxed_nontrunc": 65,
+        "gained_valid_boxed_nontrunc": 48,
+        "net_valid_boxed_nontrunc": -17,
+        "lost_mean_len_delta": -240.61458333333334,
+        "gained_mean_len_delta": -475.74545454545455
       }
     },
     "exp03_fixed_joint_s1104": {
@@ -1323,12 +1619,14 @@
       "hendrycks_acc": 32.2,
       "lenient_hash4_acc": 38.6,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.2,
       "has_boxed_rate": 79.8,
       "has_hash4_rate": 0.4,
       "hash4_without_boxed_rate": 0.4,
       "truncated_rate": 6.6,
+      "nontrunc_no_box_plain_rate": 13.4,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 41.70854271356784,
       "mean_gen_tokens": 379.68,
       "by_subject_acc": {
         "algebra": 58.87,
@@ -1343,11 +1641,14 @@
         "base_ok_trained_bad": 90,
         "base_bad_trained_ok": 57,
         "net_items": -33,
-        "lost_no_boxed": 23,
-        "lost_has_hash4": 1,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 4,
-        "lost_boxed_nontrunc_wrong": 67
+        "lost_nontrunc_no_box_hash4": 1,
+        "lost_nontrunc_no_box_plain": 18,
+        "lost_valid_boxed_nontrunc": 67,
+        "gained_valid_boxed_nontrunc": 51,
+        "net_valid_boxed_nontrunc": -16,
+        "lost_mean_len_delta": -271.81111111111113,
+        "gained_mean_len_delta": -531.6140350877193
       }
     },
     "exp03_fixed_joint_s1105": {
@@ -1356,12 +1657,14 @@
       "hendrycks_acc": 31.4,
       "lenient_hash4_acc": 39.2,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.6,
       "has_boxed_rate": 75.6,
       "has_hash4_rate": 1.2,
       "hash4_without_boxed_rate": 1.2,
       "truncated_rate": 6.2,
+      "nontrunc_no_box_plain_rate": 17.0,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 42.32804232804233,
       "mean_gen_tokens": 393.276,
       "by_subject_acc": {
         "algebra": 58.06,
@@ -1376,11 +1679,14 @@
         "base_ok_trained_bad": 88,
         "base_bad_trained_ok": 58,
         "net_items": -30,
-        "lost_no_boxed": 31,
-        "lost_has_hash4": 3,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 3,
-        "lost_boxed_nontrunc_wrong": 57
+        "lost_nontrunc_no_box_hash4": 3,
+        "lost_nontrunc_no_box_plain": 25,
+        "lost_valid_boxed_nontrunc": 57,
+        "gained_valid_boxed_nontrunc": 49,
+        "net_valid_boxed_nontrunc": -8,
+        "lost_mean_len_delta": -274.22727272727275,
+        "gained_mean_len_delta": -490.0
       }
     },
     "exp03_fixed_joint_s1106": {
@@ -1389,12 +1695,14 @@
       "hendrycks_acc": 31.6,
       "lenient_hash4_acc": 37.8,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.8,
       "has_boxed_rate": 74.4,
       "has_hash4_rate": 2.0,
       "hash4_without_boxed_rate": 2.0,
       "truncated_rate": 9.0,
+      "nontrunc_no_box_plain_rate": 14.6,
       "parse_fail_rate": 0.6,
+      "cond_acc_valid_boxed_nontrunc": 43.54838709677419,
       "mean_gen_tokens": 391.696,
       "by_subject_acc": {
         "algebra": 57.26,
@@ -1409,11 +1717,14 @@
         "base_ok_trained_bad": 91,
         "base_bad_trained_ok": 54,
         "net_items": -37,
-        "lost_no_boxed": 30,
-        "lost_has_hash4": 4,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 3,
-        "lost_boxed_nontrunc_wrong": 61
+        "lost_nontrunc_no_box_hash4": 4,
+        "lost_nontrunc_no_box_plain": 23,
+        "lost_valid_boxed_nontrunc": 61,
+        "gained_valid_boxed_nontrunc": 46,
+        "net_valid_boxed_nontrunc": -15,
+        "lost_mean_len_delta": -287.2307692307692,
+        "gained_mean_len_delta": -464.01851851851853
       }
     },
     "exp03_smooth_joint_s1101": {
@@ -1422,12 +1733,14 @@
       "hendrycks_acc": 26.0,
       "lenient_hash4_acc": 38.2,
       "hash4_rescue_gain_pp": 0.2,
-      "rescued_by_hash4_count": 1,
+      "mv_prerescued_hash4_nobox_pp": 8.4,
       "has_boxed_rate": 67.0,
       "has_hash4_rate": 18.6,
       "hash4_without_boxed_rate": 18.2,
       "truncated_rate": 7.8,
+      "nontrunc_no_box_plain_rate": 7.0,
       "parse_fail_rate": 0.4,
+      "cond_acc_valid_boxed_nontrunc": 41.19402985074627,
       "mean_gen_tokens": 363.83,
       "by_subject_acc": {
         "algebra": 57.26,
@@ -1442,11 +1755,14 @@
         "base_ok_trained_bad": 99,
         "base_bad_trained_ok": 63,
         "net_items": -36,
-        "lost_no_boxed": 39,
-        "lost_has_hash4": 23,
-        "lost_hash4_rescued": 1,
         "lost_truncated": 9,
-        "lost_boxed_nontrunc_wrong": 60
+        "lost_nontrunc_no_box_hash4": 23,
+        "lost_nontrunc_no_box_plain": 7,
+        "lost_valid_boxed_nontrunc": 60,
+        "gained_valid_boxed_nontrunc": 50,
+        "net_valid_boxed_nontrunc": -10,
+        "lost_mean_len_delta": -179.22222222222223,
+        "gained_mean_len_delta": -458.6666666666667
       }
     },
     "exp03_smooth_joint_s1102": {
@@ -1455,12 +1771,14 @@
       "hendrycks_acc": 30.4,
       "lenient_hash4_acc": 40.6,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 8.0,
       "has_boxed_rate": 70.4,
       "has_hash4_rate": 21.4,
       "hash4_without_boxed_rate": 17.6,
       "truncated_rate": 10.2,
+      "nontrunc_no_box_plain_rate": 3.2,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 45.21739130434783,
       "mean_gen_tokens": 431.896,
       "by_subject_acc": {
         "algebra": 62.1,
@@ -1475,11 +1793,14 @@
         "base_ok_trained_bad": 80,
         "base_bad_trained_ok": 57,
         "net_items": -23,
-        "lost_no_boxed": 32,
-        "lost_has_hash4": 22,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 12,
-        "lost_boxed_nontrunc_wrong": 44
+        "lost_nontrunc_no_box_hash4": 20,
+        "lost_nontrunc_no_box_plain": 4,
+        "lost_valid_boxed_nontrunc": 44,
+        "gained_valid_boxed_nontrunc": 42,
+        "net_valid_boxed_nontrunc": -2,
+        "lost_mean_len_delta": -57.4125,
+        "gained_mean_len_delta": -434.6666666666667
       }
     },
     "exp03_smooth_joint_s1103": {
@@ -1488,12 +1809,14 @@
       "hendrycks_acc": 29.0,
       "lenient_hash4_acc": 37.4,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 6.2,
       "has_boxed_rate": 76.2,
       "has_hash4_rate": 12.2,
       "hash4_without_boxed_rate": 12.2,
       "truncated_rate": 8.8,
+      "nontrunc_no_box_plain_rate": 3.4,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 39.41798941798942,
       "mean_gen_tokens": 386.582,
       "by_subject_acc": {
         "algebra": 59.68,
@@ -1508,11 +1831,14 @@
         "base_ok_trained_bad": 91,
         "base_bad_trained_ok": 52,
         "net_items": -39,
-        "lost_no_boxed": 20,
-        "lost_has_hash4": 12,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 5,
-        "lost_boxed_nontrunc_wrong": 70
+        "lost_nontrunc_no_box_hash4": 12,
+        "lost_nontrunc_no_box_plain": 4,
+        "lost_valid_boxed_nontrunc": 70,
+        "gained_valid_boxed_nontrunc": 41,
+        "net_valid_boxed_nontrunc": -29,
+        "lost_mean_len_delta": -256.0769230769231,
+        "gained_mean_len_delta": -457.7307692307692
       }
     },
     "exp03_smooth_joint_s1104": {
@@ -1521,12 +1847,14 @@
       "hendrycks_acc": 26.8,
       "lenient_hash4_acc": 39.2,
       "hash4_rescue_gain_pp": 0.2,
-      "rescued_by_hash4_count": 1,
+      "mv_prerescued_hash4_nobox_pp": 9.4,
       "has_boxed_rate": 69.4,
       "has_hash4_rate": 17.2,
       "hash4_without_boxed_rate": 17.0,
       "truncated_rate": 8.4,
+      "nontrunc_no_box_plain_rate": 5.4,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 40.17341040462428,
       "mean_gen_tokens": 377.27,
       "by_subject_acc": {
         "algebra": 56.45,
@@ -1541,11 +1869,14 @@
         "base_ok_trained_bad": 93,
         "base_bad_trained_ok": 62,
         "net_items": -31,
-        "lost_no_boxed": 29,
-        "lost_has_hash4": 19,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 3,
-        "lost_boxed_nontrunc_wrong": 64
+        "lost_nontrunc_no_box_hash4": 19,
+        "lost_nontrunc_no_box_plain": 7,
+        "lost_valid_boxed_nontrunc": 64,
+        "gained_valid_boxed_nontrunc": 49,
+        "net_valid_boxed_nontrunc": -15,
+        "lost_mean_len_delta": -271.23655913978496,
+        "gained_mean_len_delta": -525.7741935483871
       }
     },
     "exp03_smooth_joint_s1105": {
@@ -1554,12 +1885,14 @@
       "hendrycks_acc": 24.2,
       "lenient_hash4_acc": 35.2,
       "hash4_rescue_gain_pp": 0.4,
-      "rescued_by_hash4_count": 2,
+      "mv_prerescued_hash4_nobox_pp": 9.0,
       "has_boxed_rate": 62.4,
       "has_hash4_rate": 21.6,
       "hash4_without_boxed_rate": 21.6,
       "truncated_rate": 11.4,
+      "nontrunc_no_box_plain_rate": 5.2,
       "parse_fail_rate": 0.4,
+      "cond_acc_valid_boxed_nontrunc": 40.77669902912621,
       "mean_gen_tokens": 412.996,
       "by_subject_acc": {
         "algebra": 49.19,
@@ -1574,11 +1907,14 @@
         "base_ok_trained_bad": 97,
         "base_bad_trained_ok": 45,
         "net_items": -52,
-        "lost_no_boxed": 38,
-        "lost_has_hash4": 26,
-        "lost_hash4_rescued": 1,
         "lost_truncated": 7,
-        "lost_boxed_nontrunc_wrong": 58
+        "lost_nontrunc_no_box_hash4": 26,
+        "lost_nontrunc_no_box_plain": 6,
+        "lost_valid_boxed_nontrunc": 58,
+        "gained_valid_boxed_nontrunc": 35,
+        "net_valid_boxed_nontrunc": -23,
+        "lost_mean_len_delta": -202.1340206185567,
+        "gained_mean_len_delta": -492.8222222222222
       }
     },
     "exp03_smooth_joint_s1106": {
@@ -1587,12 +1923,14 @@
       "hendrycks_acc": 29.4,
       "lenient_hash4_acc": 38.8,
       "hash4_rescue_gain_pp": 0.4,
-      "rescued_by_hash4_count": 2,
+      "mv_prerescued_hash4_nobox_pp": 6.2,
       "has_boxed_rate": 75.0,
       "has_hash4_rate": 15.2,
       "hash4_without_boxed_rate": 14.0,
       "truncated_rate": 6.6,
+      "nontrunc_no_box_plain_rate": 4.4,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 40.8,
       "mean_gen_tokens": 374.464,
       "by_subject_acc": {
         "algebra": 56.45,
@@ -1607,11 +1945,14 @@
         "base_ok_trained_bad": 91,
         "base_bad_trained_ok": 57,
         "net_items": -34,
-        "lost_no_boxed": 32,
-        "lost_has_hash4": 22,
-        "lost_hash4_rescued": 2,
         "lost_truncated": 5,
-        "lost_boxed_nontrunc_wrong": 59
+        "lost_nontrunc_no_box_hash4": 21,
+        "lost_nontrunc_no_box_plain": 6,
+        "lost_valid_boxed_nontrunc": 59,
+        "gained_valid_boxed_nontrunc": 47,
+        "net_valid_boxed_nontrunc": -12,
+        "lost_mean_len_delta": -220.06593406593407,
+        "gained_mean_len_delta": -406.82456140350877
       }
     },
     "exp03_aioli_s1101": {
@@ -1620,12 +1961,14 @@
       "hendrycks_acc": 32.4,
       "lenient_hash4_acc": 38.4,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.4,
       "has_boxed_rate": 78.0,
       "has_hash4_rate": 1.6,
       "hash4_without_boxed_rate": 1.6,
       "truncated_rate": 7.0,
+      "nontrunc_no_box_plain_rate": 13.4,
       "parse_fail_rate": 0.4,
+      "cond_acc_valid_boxed_nontrunc": 42.05128205128205,
       "mean_gen_tokens": 389.63,
       "by_subject_acc": {
         "algebra": 60.48,
@@ -1640,11 +1983,14 @@
         "base_ok_trained_bad": 87,
         "base_bad_trained_ok": 53,
         "net_items": -34,
-        "lost_no_boxed": 26,
-        "lost_has_hash4": 4,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 2,
-        "lost_boxed_nontrunc_wrong": 61
+        "lost_nontrunc_no_box_hash4": 4,
+        "lost_nontrunc_no_box_plain": 20,
+        "lost_valid_boxed_nontrunc": 61,
+        "gained_valid_boxed_nontrunc": 46,
+        "net_valid_boxed_nontrunc": -15,
+        "lost_mean_len_delta": -305.35632183908046,
+        "gained_mean_len_delta": -460.41509433962267
       }
     },
     "exp03_aioli_s1102": {
@@ -1653,12 +1999,14 @@
       "hendrycks_acc": 31.2,
       "lenient_hash4_acc": 37.6,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.6,
       "has_boxed_rate": 77.8,
       "has_hash4_rate": 1.6,
       "hash4_without_boxed_rate": 1.6,
       "truncated_rate": 8.4,
+      "nontrunc_no_box_plain_rate": 12.2,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 41.38817480719794,
       "mean_gen_tokens": 400.138,
       "by_subject_acc": {
         "algebra": 56.45,
@@ -1673,11 +2021,14 @@
         "base_ok_trained_bad": 96,
         "base_bad_trained_ok": 58,
         "net_items": -38,
-        "lost_no_boxed": 28,
-        "lost_has_hash4": 4,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 4,
-        "lost_boxed_nontrunc_wrong": 68
+        "lost_nontrunc_no_box_hash4": 4,
+        "lost_nontrunc_no_box_plain": 20,
+        "lost_valid_boxed_nontrunc": 68,
+        "gained_valid_boxed_nontrunc": 50,
+        "net_valid_boxed_nontrunc": -18,
+        "lost_mean_len_delta": -269.8020833333333,
+        "gained_mean_len_delta": -447.1034482758621
       }
     },
     "exp03_aioli_s1103": {
@@ -1686,12 +2037,14 @@
       "hendrycks_acc": 31.6,
       "lenient_hash4_acc": 38.2,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.6,
       "has_boxed_rate": 76.6,
       "has_hash4_rate": 1.4,
       "hash4_without_boxed_rate": 1.4,
       "truncated_rate": 9.2,
+      "nontrunc_no_box_plain_rate": 12.8,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 42.819843342036556,
       "mean_gen_tokens": 409.16,
       "by_subject_acc": {
         "algebra": 58.87,
@@ -1706,11 +2059,14 @@
         "base_ok_trained_bad": 86,
         "base_bad_trained_ok": 51,
         "net_items": -35,
-        "lost_no_boxed": 25,
-        "lost_has_hash4": 3,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 6,
-        "lost_boxed_nontrunc_wrong": 61
+        "lost_nontrunc_no_box_hash4": 3,
+        "lost_nontrunc_no_box_plain": 16,
+        "lost_valid_boxed_nontrunc": 61,
+        "gained_valid_boxed_nontrunc": 42,
+        "net_valid_boxed_nontrunc": -19,
+        "lost_mean_len_delta": -242.13953488372093,
+        "gained_mean_len_delta": -494.921568627451
       }
     },
     "exp03_aioli_s1104": {
@@ -1719,12 +2075,14 @@
       "hendrycks_acc": 32.6,
       "lenient_hash4_acc": 39.2,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.2,
       "has_boxed_rate": 76.8,
       "has_hash4_rate": 1.0,
       "hash4_without_boxed_rate": 1.0,
       "truncated_rate": 8.4,
+      "nontrunc_no_box_plain_rate": 13.8,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 43.75,
       "mean_gen_tokens": 405.248,
       "by_subject_acc": {
         "algebra": 62.1,
@@ -1739,11 +2097,14 @@
         "base_ok_trained_bad": 83,
         "base_bad_trained_ok": 53,
         "net_items": -30,
-        "lost_no_boxed": 24,
-        "lost_has_hash4": 2,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 4,
-        "lost_boxed_nontrunc_wrong": 59
+        "lost_nontrunc_no_box_hash4": 2,
+        "lost_nontrunc_no_box_plain": 18,
+        "lost_valid_boxed_nontrunc": 59,
+        "gained_valid_boxed_nontrunc": 46,
+        "net_valid_boxed_nontrunc": -13,
+        "lost_mean_len_delta": -263.6385542168675,
+        "gained_mean_len_delta": -535.188679245283
       }
     },
     "exp03_aioli_s1105": {
@@ -1752,12 +2113,14 @@
       "hendrycks_acc": 33.4,
       "lenient_hash4_acc": 40.8,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.2,
       "has_boxed_rate": 76.8,
       "has_hash4_rate": 0.4,
       "hash4_without_boxed_rate": 0.4,
       "truncated_rate": 7.0,
+      "nontrunc_no_box_plain_rate": 15.8,
       "parse_fail_rate": 0.4,
+      "cond_acc_valid_boxed_nontrunc": 45.052083333333336,
       "mean_gen_tokens": 412.778,
       "by_subject_acc": {
         "algebra": 58.87,
@@ -1772,11 +2135,14 @@
         "base_ok_trained_bad": 82,
         "base_bad_trained_ok": 60,
         "net_items": -22,
-        "lost_no_boxed": 27,
-        "lost_has_hash4": 1,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 3,
-        "lost_boxed_nontrunc_wrong": 55
+        "lost_nontrunc_no_box_hash4": 1,
+        "lost_nontrunc_no_box_plain": 23,
+        "lost_valid_boxed_nontrunc": 55,
+        "gained_valid_boxed_nontrunc": 51,
+        "net_valid_boxed_nontrunc": -4,
+        "lost_mean_len_delta": -282.8780487804878,
+        "gained_mean_len_delta": -423.3333333333333
       }
     },
     "exp03_aioli_s1106": {
@@ -1785,12 +2151,14 @@
       "hendrycks_acc": 32.0,
       "lenient_hash4_acc": 39.4,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 0.8,
       "has_boxed_rate": 76.4,
       "has_hash4_rate": 1.8,
       "hash4_without_boxed_rate": 1.8,
       "truncated_rate": 6.4,
+      "nontrunc_no_box_plain_rate": 15.4,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 43.19371727748691,
       "mean_gen_tokens": 353.154,
       "by_subject_acc": {
         "algebra": 59.68,
@@ -1805,11 +2173,14 @@
         "base_ok_trained_bad": 87,
         "base_bad_trained_ok": 58,
         "net_items": -29,
-        "lost_no_boxed": 25,
-        "lost_has_hash4": 3,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 1,
-        "lost_boxed_nontrunc_wrong": 62
+        "lost_nontrunc_no_box_hash4": 3,
+        "lost_nontrunc_no_box_plain": 21,
+        "lost_valid_boxed_nontrunc": 62,
+        "gained_valid_boxed_nontrunc": 48,
+        "net_valid_boxed_nontrunc": -14,
+        "lost_mean_len_delta": -331.9425287356322,
+        "gained_mean_len_delta": -555.3965517241379
       }
     },
     "exp03_jr1_s1101": {
@@ -1818,12 +2189,14 @@
       "hendrycks_acc": 25.4,
       "lenient_hash4_acc": 36.0,
       "hash4_rescue_gain_pp": 0.8,
-      "rescued_by_hash4_count": 4,
+      "mv_prerescued_hash4_nobox_pp": 7.6,
       "has_boxed_rate": 68.8,
       "has_hash4_rate": 19.4,
       "hash4_without_boxed_rate": 17.8,
       "truncated_rate": 10.2,
+      "nontrunc_no_box_plain_rate": 3.2,
       "parse_fail_rate": 0.2,
+      "cond_acc_valid_boxed_nontrunc": 38.08139534883721,
       "mean_gen_tokens": 399.414,
       "by_subject_acc": {
         "algebra": 50.0,
@@ -1838,11 +2211,14 @@
         "base_ok_trained_bad": 98,
         "base_bad_trained_ok": 48,
         "net_items": -50,
-        "lost_no_boxed": 36,
-        "lost_has_hash4": 27,
-        "lost_hash4_rescued": 2,
         "lost_truncated": 5,
-        "lost_boxed_nontrunc_wrong": 62
+        "lost_nontrunc_no_box_hash4": 27,
+        "lost_nontrunc_no_box_plain": 4,
+        "lost_valid_boxed_nontrunc": 62,
+        "gained_valid_boxed_nontrunc": 38,
+        "net_valid_boxed_nontrunc": -24,
+        "lost_mean_len_delta": -285.3979591836735,
+        "gained_mean_len_delta": -525.375
       }
     },
     "exp03_jr1_s1102": {
@@ -1851,12 +2227,14 @@
       "hendrycks_acc": 23.0,
       "lenient_hash4_acc": 38.0,
       "hash4_rescue_gain_pp": 0.8,
-      "rescued_by_hash4_count": 4,
+      "mv_prerescued_hash4_nobox_pp": 10.6,
       "has_boxed_rate": 62.0,
       "has_hash4_rate": 34.4,
       "hash4_without_boxed_rate": 25.8,
       "truncated_rate": 8.0,
+      "nontrunc_no_box_plain_rate": 4.6,
       "parse_fail_rate": 0.6,
+      "cond_acc_valid_boxed_nontrunc": 39.61038961038961,
       "mean_gen_tokens": 408.484,
       "by_subject_acc": {
         "algebra": 51.61,
@@ -1871,11 +2249,14 @@
         "base_ok_trained_bad": 91,
         "base_bad_trained_ok": 51,
         "net_items": -40,
-        "lost_no_boxed": 40,
-        "lost_has_hash4": 33,
-        "lost_hash4_rescued": 2,
         "lost_truncated": 8,
-        "lost_boxed_nontrunc_wrong": 51
+        "lost_nontrunc_no_box_hash4": 27,
+        "lost_nontrunc_no_box_plain": 5,
+        "lost_valid_boxed_nontrunc": 51,
+        "gained_valid_boxed_nontrunc": 38,
+        "net_valid_boxed_nontrunc": -13,
+        "lost_mean_len_delta": -161.84615384615384,
+        "gained_mean_len_delta": -417.84313725490193
       }
     },
     "exp03_jr1_s1103": {
@@ -1884,12 +2265,14 @@
       "hendrycks_acc": 26.6,
       "lenient_hash4_acc": 36.4,
       "hash4_rescue_gain_pp": 0.2,
-      "rescued_by_hash4_count": 1,
+      "mv_prerescued_hash4_nobox_pp": 6.6,
       "has_boxed_rate": 72.4,
       "has_hash4_rate": 16.8,
       "hash4_without_boxed_rate": 16.4,
       "truncated_rate": 7.8,
+      "nontrunc_no_box_plain_rate": 3.4,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 38.12154696132597,
       "mean_gen_tokens": 351.988,
       "by_subject_acc": {
         "algebra": 53.23,
@@ -1904,11 +2287,14 @@
         "base_ok_trained_bad": 100,
         "base_bad_trained_ok": 55,
         "net_items": -45,
-        "lost_no_boxed": 34,
-        "lost_has_hash4": 26,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 5,
-        "lost_boxed_nontrunc_wrong": 66
+        "lost_nontrunc_no_box_hash4": 26,
+        "lost_nontrunc_no_box_plain": 3,
+        "lost_valid_boxed_nontrunc": 66,
+        "gained_valid_boxed_nontrunc": 45,
+        "net_valid_boxed_nontrunc": -21,
+        "lost_mean_len_delta": -262.6,
+        "gained_mean_len_delta": -569.4909090909091
       }
     },
     "exp03_jr1_s1104": {
@@ -1917,12 +2303,14 @@
       "hendrycks_acc": 27.4,
       "lenient_hash4_acc": 35.4,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 5.2,
       "has_boxed_rate": 75.2,
       "has_hash4_rate": 10.2,
       "hash4_without_boxed_rate": 10.2,
       "truncated_rate": 9.2,
+      "nontrunc_no_box_plain_rate": 5.6,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 37.86666666666667,
       "mean_gen_tokens": 379.298,
       "by_subject_acc": {
         "algebra": 55.65,
@@ -1937,11 +2325,14 @@
         "base_ok_trained_bad": 98,
         "base_bad_trained_ok": 49,
         "net_items": -49,
-        "lost_no_boxed": 30,
-        "lost_has_hash4": 12,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 7,
-        "lost_boxed_nontrunc_wrong": 68
+        "lost_nontrunc_no_box_hash4": 12,
+        "lost_nontrunc_no_box_plain": 11,
+        "lost_valid_boxed_nontrunc": 68,
+        "gained_valid_boxed_nontrunc": 39,
+        "net_valid_boxed_nontrunc": -29,
+        "lost_mean_len_delta": -232.37755102040816,
+        "gained_mean_len_delta": -639.204081632653
       }
     },
     "exp03_jr1_s1105": {
@@ -1950,12 +2341,14 @@
       "hendrycks_acc": 24.8,
       "lenient_hash4_acc": 37.2,
       "hash4_rescue_gain_pp": 0.6,
-      "rescued_by_hash4_count": 3,
+      "mv_prerescued_hash4_nobox_pp": 9.6,
       "has_boxed_rate": 67.8,
       "has_hash4_rate": 20.6,
       "hash4_without_boxed_rate": 20.6,
       "truncated_rate": 7.0,
+      "nontrunc_no_box_plain_rate": 4.8,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 38.46153846153846,
       "mean_gen_tokens": 363.83,
       "by_subject_acc": {
         "algebra": 58.06,
@@ -1970,11 +2363,14 @@
         "base_ok_trained_bad": 95,
         "base_bad_trained_ok": 52,
         "net_items": -43,
-        "lost_no_boxed": 37,
-        "lost_has_hash4": 22,
-        "lost_hash4_rescued": 1,
         "lost_truncated": 8,
-        "lost_boxed_nontrunc_wrong": 57
+        "lost_nontrunc_no_box_hash4": 22,
+        "lost_nontrunc_no_box_plain": 8,
+        "lost_valid_boxed_nontrunc": 57,
+        "gained_valid_boxed_nontrunc": 39,
+        "net_valid_boxed_nontrunc": -18,
+        "lost_mean_len_delta": -200.56842105263158,
+        "gained_mean_len_delta": -505.36538461538464
       }
     },
     "exp03_jr1_s1106": {
@@ -1983,12 +2379,14 @@
       "hendrycks_acc": 19.0,
       "lenient_hash4_acc": 36.0,
       "hash4_rescue_gain_pp": 0.8,
-      "rescued_by_hash4_count": 4,
+      "mv_prerescued_hash4_nobox_pp": 14.0,
       "has_boxed_rate": 52.8,
       "has_hash4_rate": 54.2,
       "hash4_without_boxed_rate": 32.6,
       "truncated_rate": 13.0,
+      "nontrunc_no_box_plain_rate": 2.8,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 37.45173745173745,
       "mean_gen_tokens": 474.17,
       "by_subject_acc": {
         "algebra": 53.23,
@@ -2003,11 +2401,14 @@
         "base_ok_trained_bad": 97,
         "base_bad_trained_ok": 47,
         "net_items": -50,
-        "lost_no_boxed": 50,
-        "lost_has_hash4": 58,
-        "lost_hash4_rescued": 3,
         "lost_truncated": 11,
-        "lost_boxed_nontrunc_wrong": 46
+        "lost_nontrunc_no_box_hash4": 37,
+        "lost_nontrunc_no_box_plain": 3,
+        "lost_valid_boxed_nontrunc": 46,
+        "gained_valid_boxed_nontrunc": 31,
+        "net_valid_boxed_nontrunc": -15,
+        "lost_mean_len_delta": -119.81443298969072,
+        "gained_mean_len_delta": -412.17021276595744
       }
     },
     "exp04_interleaved_s1101": {
@@ -2016,12 +2417,14 @@
       "hendrycks_acc": 25.6,
       "lenient_hash4_acc": 36.4,
       "hash4_rescue_gain_pp": 0.2,
-      "rescued_by_hash4_count": 1,
+      "mv_prerescued_hash4_nobox_pp": 7.8,
       "has_boxed_rate": 69.4,
       "has_hash4_rate": 16.4,
       "hash4_without_boxed_rate": 16.4,
       "truncated_rate": 10.0,
+      "nontrunc_no_box_plain_rate": 4.2,
       "parse_fail_rate": 0.4,
+      "cond_acc_valid_boxed_nontrunc": 38.90489913544668,
       "mean_gen_tokens": 396.92,
       "by_subject_acc": {
         "algebra": 55.65,
@@ -2036,11 +2439,14 @@
         "base_ok_trained_bad": 98,
         "base_bad_trained_ok": 53,
         "net_items": -45,
-        "lost_no_boxed": 33,
-        "lost_has_hash4": 20,
-        "lost_hash4_rescued": 1,
         "lost_truncated": 7,
-        "lost_boxed_nontrunc_wrong": 65
+        "lost_nontrunc_no_box_hash4": 20,
+        "lost_nontrunc_no_box_plain": 6,
+        "lost_valid_boxed_nontrunc": 65,
+        "gained_valid_boxed_nontrunc": 44,
+        "net_valid_boxed_nontrunc": -21,
+        "lost_mean_len_delta": -221.33673469387756,
+        "gained_mean_len_delta": -472.6981132075472
       }
     },
     "exp04_interleaved_s1102": {
@@ -2049,12 +2455,14 @@
       "hendrycks_acc": 25.4,
       "lenient_hash4_acc": 36.0,
       "hash4_rescue_gain_pp": 0.4,
-      "rescued_by_hash4_count": 2,
-      "has_boxed_rate": 71.8,
+      "mv_prerescued_hash4_nobox_pp": 8.8,
+      "has_boxed_rate": 71.6,
       "has_hash4_rate": 22.2,
       "hash4_without_boxed_rate": 18.6,
       "truncated_rate": 9.2,
+      "nontrunc_no_box_plain_rate": 0.8,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 36.69467787114846,
       "mean_gen_tokens": 375.486,
       "by_subject_acc": {
         "algebra": 48.39,
@@ -2069,11 +2477,14 @@
         "base_ok_trained_bad": 102,
         "base_bad_trained_ok": 54,
         "net_items": -48,
-        "lost_no_boxed": 30,
-        "lost_has_hash4": 26,
-        "lost_hash4_rescued": 1,
         "lost_truncated": 6,
-        "lost_boxed_nontrunc_wrong": 72
+        "lost_nontrunc_no_box_hash4": 21,
+        "lost_nontrunc_no_box_plain": 3,
+        "lost_valid_boxed_nontrunc": 72,
+        "gained_valid_boxed_nontrunc": 43,
+        "net_valid_boxed_nontrunc": -29,
+        "lost_mean_len_delta": -216.85294117647058,
+        "gained_mean_len_delta": -477.14814814814815
       }
     },
     "exp04_interleaved_s1103": {
@@ -2082,12 +2493,14 @@
       "hendrycks_acc": 27.0,
       "lenient_hash4_acc": 36.8,
       "hash4_rescue_gain_pp": 0.4,
-      "rescued_by_hash4_count": 2,
+      "mv_prerescued_hash4_nobox_pp": 8.0,
       "has_boxed_rate": 68.4,
       "has_hash4_rate": 19.4,
       "hash4_without_boxed_rate": 18.8,
       "truncated_rate": 9.8,
+      "nontrunc_no_box_plain_rate": 3.0,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 40.64327485380117,
       "mean_gen_tokens": 388.84,
       "by_subject_acc": {
         "algebra": 54.84,
@@ -2102,11 +2515,14 @@
         "base_ok_trained_bad": 98,
         "base_bad_trained_ok": 54,
         "net_items": -44,
-        "lost_no_boxed": 32,
-        "lost_has_hash4": 21,
-        "lost_hash4_rescued": 1,
         "lost_truncated": 7,
-        "lost_boxed_nontrunc_wrong": 66
+        "lost_nontrunc_no_box_hash4": 20,
+        "lost_nontrunc_no_box_plain": 5,
+        "lost_valid_boxed_nontrunc": 66,
+        "gained_valid_boxed_nontrunc": 44,
+        "net_valid_boxed_nontrunc": -22,
+        "lost_mean_len_delta": -221.25510204081633,
+        "gained_mean_len_delta": -485.81481481481484
       }
     },
     "exp04_stage_sorted_s1101": {
@@ -2115,12 +2531,14 @@
       "hendrycks_acc": 34.8,
       "lenient_hash4_acc": 45.6,
       "hash4_rescue_gain_pp": 0.0,
-      "rescued_by_hash4_count": 0,
+      "mv_prerescued_hash4_nobox_pp": 6.0,
       "has_boxed_rate": 77.0,
       "has_hash4_rate": 10.4,
       "hash4_without_boxed_rate": 10.2,
       "truncated_rate": 4.8,
+      "nontrunc_no_box_plain_rate": 8.0,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 48.05194805194805,
       "mean_gen_tokens": 436.688,
       "by_subject_acc": {
         "algebra": 62.9,
@@ -2135,11 +2553,14 @@
         "base_ok_trained_bad": 64,
         "base_bad_trained_ok": 66,
         "net_items": 2,
-        "lost_no_boxed": 23,
-        "lost_has_hash4": 11,
-        "lost_hash4_rescued": 0,
         "lost_truncated": 5,
-        "lost_boxed_nontrunc_wrong": 41
+        "lost_nontrunc_no_box_hash4": 11,
+        "lost_nontrunc_no_box_plain": 7,
+        "lost_valid_boxed_nontrunc": 41,
+        "gained_valid_boxed_nontrunc": 56,
+        "net_valid_boxed_nontrunc": 15,
+        "lost_mean_len_delta": -108.421875,
+        "gained_mean_len_delta": -394.95454545454544
       }
     },
     "exp04_stage_sorted_s1102": {
@@ -2148,12 +2569,14 @@
       "hendrycks_acc": 32.8,
       "lenient_hash4_acc": 43.2,
       "hash4_rescue_gain_pp": 0.2,
-      "rescued_by_hash4_count": 1,
+      "mv_prerescued_hash4_nobox_pp": 5.4,
       "has_boxed_rate": 81.0,
       "has_hash4_rate": 8.0,
       "hash4_without_boxed_rate": 8.0,
       "truncated_rate": 4.0,
+      "nontrunc_no_box_plain_rate": 7.0,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 42.96296296296296,
       "mean_gen_tokens": 401.202,
       "by_subject_acc": {
         "algebra": 58.87,
@@ -2168,11 +2591,14 @@
         "base_ok_trained_bad": 68,
         "base_bad_trained_ok": 57,
         "net_items": -11,
-        "lost_no_boxed": 15,
-        "lost_has_hash4": 8,
-        "lost_hash4_rescued": 1,
         "lost_truncated": 1,
-        "lost_boxed_nontrunc_wrong": 53
+        "lost_nontrunc_no_box_hash4": 8,
+        "lost_nontrunc_no_box_plain": 6,
+        "lost_valid_boxed_nontrunc": 53,
+        "gained_valid_boxed_nontrunc": 49,
+        "net_valid_boxed_nontrunc": -4,
+        "lost_mean_len_delta": -225.5,
+        "gained_mean_len_delta": -473.8421052631579
       }
     },
     "exp04_stage_sorted_s1103": {
@@ -2181,12 +2607,14 @@
       "hendrycks_acc": 30.4,
       "lenient_hash4_acc": 42.4,
       "hash4_rescue_gain_pp": 0.2,
-      "rescued_by_hash4_count": 1,
+      "mv_prerescued_hash4_nobox_pp": 7.0,
       "has_boxed_rate": 74.4,
       "has_hash4_rate": 12.2,
       "hash4_without_boxed_rate": 12.0,
       "truncated_rate": 6.4,
+      "nontrunc_no_box_plain_rate": 7.2,
       "parse_fail_rate": 0.0,
+      "cond_acc_valid_boxed_nontrunc": 43.81720430107527,
       "mean_gen_tokens": 418.506,
       "by_subject_acc": {
         "algebra": 58.87,
@@ -2201,11 +2629,14 @@
         "base_ok_trained_bad": 79,
         "base_bad_trained_ok": 64,
         "net_items": -15,
-        "lost_no_boxed": 20,
-        "lost_has_hash4": 10,
-        "lost_hash4_rescued": 1,
         "lost_truncated": 5,
-        "lost_boxed_nontrunc_wrong": 59
+        "lost_nontrunc_no_box_hash4": 10,
+        "lost_nontrunc_no_box_plain": 5,
+        "lost_valid_boxed_nontrunc": 59,
+        "gained_valid_boxed_nontrunc": 54,
+        "net_valid_boxed_nontrunc": -5,
+        "lost_mean_len_delta": -151.63291139240508,
+        "gained_mean_len_delta": -450.0
       }
     }
   }

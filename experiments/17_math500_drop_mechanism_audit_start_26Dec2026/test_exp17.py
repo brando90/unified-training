@@ -32,6 +32,18 @@ def test_hash4_extraction_and_rescue():
     flips = s["vs_base_flips"]
     assert flips["base_ok_trained_bad"] == 3
     assert flips["base_bad_trained_ok"] == 1
-    assert flips["lost_hash4_rescued"] == 1
     assert flips["lost_truncated"] == 1
-    assert flips["lost_boxed_nontrunc_wrong"] == 1
+    assert flips["lost_nontrunc_no_box_hash4"] == 1
+    assert flips["lost_nontrunc_no_box_plain"] == 0
+    assert flips["lost_valid_boxed_nontrunc"] == 1
+    # Disjoint partition sums exactly to base_ok_trained_bad
+    assert (
+        flips["lost_truncated"]
+        + flips["lost_nontrunc_no_box_hash4"]
+        + flips["lost_nontrunc_no_box_plain"]
+        + flips["lost_valid_boxed_nontrunc"]
+        == flips["base_ok_trained_bad"]
+    )
+    assert flips["gained_valid_boxed_nontrunc"] == 1
+    assert flips["net_valid_boxed_nontrunc"] == 0
+    assert s["cond_acc_valid_boxed_nontrunc"] == 50.0
