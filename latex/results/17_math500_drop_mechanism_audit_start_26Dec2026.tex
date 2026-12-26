@@ -1,0 +1,9 @@
+%% title: Exp 17 — Zero-GPU-Hour Mechanistic Audit of the MATH-500 Drop Below Base
+%% result-date: 12-26-2026
+%% experiment: 17_math500_drop_mechanism_audit_start_26Dec2026
+%% headline: 43/43 retained cells show the 6.27-9.23 pp Exp 03 MATH-500 drop is 43 pct length compression plus boxed-wrong errors (60-70 pct of regressions) and GSM8K hash-4 bleed-through on high-LR RL arms (not truncation or parser failure); staging reverses both.
+
+\subsection*{Exp 17: Zero-GPU-Hour Mechanistic Audit of the MATH-500 Drop Below Base}
+\textbf{Provenance:} \texttt{experiments/17\_math500\_drop\_mechanism\_audit\_start\_26Dec2026/results.md}, \texttt{analysis\_exp17.json} (\texttt{sha256: 23d831ae...}, \texttt{43/43} retained \texttt{items\_math500.jsonl} files, \texttt{21,500} completions, \texttt{math\_verify=True}, \texttt{0} GPU-hours).
+
+\textbf{Bottom line:} The 6.27--9.23\,pp Exp~03 MATH-500 drop below base (45.20\%) is \emph{not} a truncation artifact (truncation falls from 9.80\% to 7.47--9.20\% as mean length shrinks 43\%, from 698 to 379--397 tokens) and \emph{not} a parser-only artifact (lenient \texttt{\#\#\#\#}-fallback rescoring with \texttt{math-verify} recovers at most $+0.53$\,pp). Instead, 60\%--70\% of all \texttt{base ok $\to$ trained wrong} regressions (58.3--64.5 items/cell) are valid, non-truncated \texttt{\textbackslash boxed\{\}} wrong answers under compressed GSM8K-length reasoning, compounded on high-lr RL arms by severe GSM8K \texttt{\#\#\#\#} format bleed-through (\texttt{jr1}: \texttt{\textbackslash boxed\{\}} drops 88.20\% $\to$ 66.50\%, \texttt{\#\#\#\#} without \texttt{\textbackslash boxed\{\}} rises 0.00\% $\to$ 20.57\%). In Exp~04, \texttt{stage\_sorted} recovers $+7.53$\,pp [$+3.05$, $+12.01$] over \texttt{interleaved} by reversing both components ($+7.60$\,pp \texttt{\textbackslash boxed\{\}}, $-7.87$\,pp \texttt{\#\#\#\#}-only, $-4.60$\,pp truncation, $+31.7$ tokens, and 67.7 $\to$ 51.0 boxed-wrong items).

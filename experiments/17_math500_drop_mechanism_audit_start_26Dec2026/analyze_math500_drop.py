@@ -17,7 +17,14 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from scipy import stats
+T_CRIT_95 = {
+    1: 12.706204736432095,
+    2: 4.302652729911275,
+    3: 3.182446305284263,
+    4: 2.7764451051977987,
+    5: 2.5705818366147395,
+    6: 2.4469118487916806,
+}
 
 try:
     from math_verify import parse as mv_parse, verify as mv_verify  # type: ignore
@@ -203,7 +210,7 @@ def _ci95(vals: list[float]) -> dict[str, Any]:
     mean = statistics.fmean(vals)
     sd = statistics.stdev(vals) if n > 1 else 0.0
     se = sd / math.sqrt(n) if n > 1 else 0.0
-    tcrit = float(stats.t.ppf(0.975, df=n - 1)) if n > 1 else 0.0
+    tcrit = T_CRIT_95[n - 1] if n > 1 else 0.0
     return {"n": n, "mean": mean, "sd": sd, "lo": mean - tcrit * se, "hi": mean + tcrit * se}
 
 

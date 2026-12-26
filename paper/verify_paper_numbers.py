@@ -147,4 +147,23 @@ print("  C1 item bootstrap (n=1319, 10k draws):",
 m4 = json.load(open(os.path.join(E13, "collected/corrected_v1/out/base_8shot/metrics.json")))["m4"]
 print(f"  M4 base_8shot (disclosed extra-stop deviation): strict {m4['strict']}/{m4['n']} ({100*m4['strict']/m4['n']:.2f}%), "
       f"lenient {m4['lenient']}/{m4['n']} ({100*m4['lenient']/m4['n']:.2f}%), extractable {m4['extractable']}/{m4['n']}")
+# ---- Exp 17 (Zero-GPU-hour MATH-500 drop-mechanism audit, 43/43 retained cells): hash-pinned ----
+E17 = os.path.join(ROOT, "experiments/17_math500_drop_mechanism_audit_start_26Dec2026/analysis_exp17.json")
+PIN17 = "23d831ae90e26b17d8b295a466908b81b36c41a2b9684fe6823de62de118689e"
+raw17 = open(E17, "rb").read()
+assert hashlib.sha256(raw17).hexdigest() == PIN17, "Exp 17 analysis hash mismatch"
+a17 = json.loads(raw17)
+assert a17["n_cells"] == 43 and a17["has_math_verify"] is True
+print("== Exp 17 (MATH-500 drop-mechanism audit, 43/43 retained cells, math_verify=True): hash matched ==")
+b17 = a17["arm_summaries"]["exp03_base"]
+print(f"  exp03_base         mv={b17['math_verify_acc']:.2f} hy={b17['hendrycks_acc']:.2f} len#={b17['lenient_hash4_acc']:.2f}(+{b17['hash4_rescue_gain_pp']:.2f}) "
+      f"boxed={b17['has_boxed_rate']:.2f} hash4={b17['has_hash4_rate']:.2f} h4_nobox={b17['hash4_without_boxed_rate']:.2f} trunc={b17['truncated_rate']:.2f} tok={b17['mean_gen_tokens']:.1f}")
+for arm in ("exp03_sequential", "exp03_replay", "exp03_fixed_joint", "exp03_smooth_joint", "exp03_aioli", "exp03_jr1", "exp04_interleaved", "exp04_stage_sorted"):
+    s = a17["arm_summaries"][arm]; fl = s["vs_base_flips_mean"]
+    print(f"  {arm:18s} mv={s['math_verify_acc']['mean']:.2f} hy={s['hendrycks_acc']['mean']:.2f} len#={s['lenient_hash4_acc']['mean']:.2f}(+{s['hash4_rescue_gain_pp']['mean']:.2f}) "
+          f"boxed={s['has_boxed_rate']['mean']:.2f} hash4={s['has_hash4_rate']['mean']:.2f} h4_nobox={s['hash4_without_boxed_rate']['mean']:.2f} "
+          f"trunc={s['truncated_rate']['mean']:.2f} tok={s['mean_gen_tokens']['mean']:.0f} lost={fl['base_ok_trained_bad']:.1f}(boxed_wrong={fl['lost_boxed_nontrunc_wrong']:.1f},nobox={fl['lost_no_boxed']:.1f})")
+c17 = a17["exp04_stage_sorted_minus_interleaved"]
+print("  Exp 04 stage_sorted - interleaved:",
+      ", ".join(f"{k}={c17[k]['mean']:+.2f}[{c17[k]['lo']:+.2f},{c17[k]['hi']:+.2f}]" for k in ("math_verify_acc", "lenient_hash4_acc", "has_boxed_rate", "hash4_without_boxed_rate", "truncated_rate", "mean_gen_tokens")))
 print("OK: hashes matched; numbers recomputed from raw cells")

@@ -1,8 +1,8 @@
 # Exp 15 Checkpoint (`CKPT_exp15.md`)
 
 **Status:** READINESS PROBE QUEUED on Sherlock (`H100_SXM5`)
-**Last updated:** 12-25-2026 (`America/Los_Angeles`)
-**Sherlock Readiness Job ID:** `57077538` (`readiness15.sbatch`, `-p gpu -C GPU_SKU:H100_SXM5`; replaces cancelled `57067789`)
+**Last updated:** 12-26-2026 (`America/Los_Angeles`)
+**Sherlock Readiness Job ID:** `57098450` (`readiness15.sbatch`, `-p gpu -C GPU_SKU:H100_SXM5`, `-t 01:00:00`, `readiness_exp15.py` `sha256: 13bf4e9d...`; replaces `57077538` which downloaded all 3 models into `/scratch/users/brando9/ut_jr1/hf/hub` and exited on a 1-line `rl/train.jsonl` `KeyError: 'question'` schema mismatch, now fixed and unit-tested)
 **Sherlock state directory:** `/scratch/users/brando9/ut_jr1/exp15/`
 
 ## Candidates Probed (H100-safe VRAM with `master=fp32` AdamW + `bf16` frozen DPO ref)
