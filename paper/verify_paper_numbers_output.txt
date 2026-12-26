@@ -88,22 +88,22 @@
   M4 base_8shot (disclosed extra-stop deviation): strict 864/1319 (65.50%), lenient 887/1319 (67.25%), extractable 1241/1319
 == Exp 17 (MATH-500 drop-mechanism audit, 43/43 retained cells, math_verify=True): hash matched ==
   exp03_base         mv=45.20 hy=40.40 boxed=88.20 cond_vbn=49.77 plain=3.40 h4_nobox=0.00 mv_pre=0.00 trunc=9.80 tok=698.1
-  exp03_sequential   mv=37.73 hy=30.43 boxed=77.13 cond_vbn=41.10 plain=15.30 h4_nobox=0.07 mv_pre=0.03 trunc=7.57 tok=397 net_vbn=-18.2
-  exp03_replay       mv=38.30 hy=28.63 boxed=71.63 cond_vbn=42.21 plain=15.33 h4_nobox=5.63 mv_pre=3.40 trunc=7.60 tok=379 net_vbn=-11.2
-  exp03_fixed_joint  mv=38.53 hy=32.00 boxed=76.87 cond_vbn=42.70 plain=14.57 h4_nobox=1.13 mv_pre=0.37 trunc=7.47 tok=386 net_vbn=-13.3
-  exp03_smooth_joint mv=38.03 hy=27.63 boxed=70.07 cond_vbn=41.26 plain=4.77 h4_nobox=16.77 mv_pre=7.87 trunc=8.87 tok=391 net_vbn=-15.2
-  exp03_aioli        mv=38.93 hy=32.20 boxed=77.07 cond_vbn=43.04 plain=13.90 h4_nobox=1.30 mv_pre=0.47 trunc=7.73 tok=395 net_vbn=-13.8
-  exp03_jr1          mv=35.97 hy=24.37 boxed=66.50 cond_vbn=38.27 plain=4.07 h4_nobox=20.57 mv_pre=8.93 trunc=9.20 tok=396 net_vbn=-20.0
-  exp04_interleaved  mv=36.07 hy=26.00 boxed=69.80 cond_vbn=38.75 plain=2.67 h4_nobox=17.93 mv_pre=8.20 trunc=9.67 tok=387 net_vbn=-24.0
-  exp04_stage_sorted mv=43.60 hy=32.67 boxed=77.47 cond_vbn=44.94 plain=7.40 h4_nobox=10.07 mv_pre=6.13 trunc=5.07 tok=419 net_vbn=+2.0
+  exp03_sequential   mv=37.73 hy=30.43 len#=37.73(+0.00) boxed=77.13 cond_vbn=41.10 plain=15.30 h4_nobox=0.07 mv_pre=0.03 trunc=7.57 tok=397 net_vbn=-18.2
+  exp03_replay       mv=38.30 hy=28.63 len#=38.37(+0.07) boxed=71.63 cond_vbn=42.21 plain=15.33 h4_nobox=5.63 mv_pre=3.40 trunc=7.60 tok=379 net_vbn=-11.2
+  exp03_fixed_joint  mv=38.53 hy=32.00 len#=38.53(+0.00) boxed=76.87 cond_vbn=42.70 plain=14.57 h4_nobox=1.13 mv_pre=0.37 trunc=7.47 tok=386 net_vbn=-13.3
+  exp03_smooth_joint mv=38.03 hy=27.63 len#=38.23(+0.20) boxed=70.07 cond_vbn=41.26 plain=4.77 h4_nobox=16.77 mv_pre=7.87 trunc=8.87 tok=391 net_vbn=-15.2
+  exp03_aioli        mv=38.93 hy=32.20 len#=38.93(+0.00) boxed=77.07 cond_vbn=43.04 plain=13.90 h4_nobox=1.30 mv_pre=0.47 trunc=7.73 tok=395 net_vbn=-13.8
+  exp03_jr1          mv=35.97 hy=24.37 len#=36.50(+0.53) boxed=66.50 cond_vbn=38.27 plain=4.07 h4_nobox=20.57 mv_pre=8.93 trunc=9.20 tok=396 net_vbn=-20.0
+  exp04_interleaved  mv=36.07 hy=26.00 len#=36.40(+0.33) boxed=69.80 cond_vbn=38.75 plain=2.67 h4_nobox=17.93 mv_pre=8.20 trunc=9.67 tok=387 net_vbn=-24.0
+  exp04_stage_sorted mv=43.60 hy=32.67 len#=43.73(+0.13) boxed=77.47 cond_vbn=44.94 plain=7.40 h4_nobox=10.07 mv_pre=6.13 trunc=5.07 tok=419 net_vbn=+2.0
   Exp 04 stage_sorted - interleaved: math_verify_acc=+7.53[+3.05,+12.01], lenient_hash4_acc=+7.33[+2.85,+11.81], has_boxed_rate=+7.67[+3.44,+11.89], hash4_without_boxed_rate=-7.87[-13.79,-1.94], truncated_rate=-4.60[-7.18,-2.02], mean_gen_tokens=+31.72[+13.71,+49.72]
 == Exp 13 C1-C6 n=1,319 paired item bootstraps (10k draws): hash matched ==
-  C1_stage_sorted_minus_interleaved_pooled6    strict=+10.12[+8.64,+11.60] pr=+14.27[+13.28,+15.27] nll=-0.464[-0.475,-0.453]
-  C2_stage_sorted_minus_joint_prefix_rl_tail   strict=+1.54[+0.18,+2.91] pr=+1.70[+0.97,+2.42] nll=-0.074[-0.079,-0.068]
-  C3_jr1_minus_sequential                      strict=+2.91[+1.33,+4.50] pr=+4.46[+3.82,+5.13] nll=+0.020[+0.018,+0.022]
-  C4_jr1_minus_replay                          strict=-2.14[-3.39,-0.90] pr=-3.05[-3.70,-2.42] nll=+0.090[+0.086,+0.095]
-  C5_aioli_minus_replay                        strict=-0.61[-2.15,+0.92] pr=-4.98[-5.62,-4.35] nll=+0.087[+0.083,+0.092]
-  C6_replay_minus_sequential                   strict=+5.04[+3.42,+6.66] pr=+7.51[+6.86,+8.19] nll=-0.070[-0.073,-0.067]
+  C1_stage_sorted_minus_interleaved_pooled6    strict=+10.12[+8.64,+11.60] len=+10.02[+8.55,+11.50] pr=+14.27[+13.28,+15.27] nll=-0.464[-0.475,-0.453]
+  C2_stage_sorted_minus_joint_prefix_rl_tail   strict=+1.54[+0.18,+2.91] len=+1.54[+0.18,+2.91] pr=+1.70[+0.97,+2.42] nll=-0.074[-0.079,-0.068]
+  C3_jr1_minus_sequential                      strict=+2.91[+1.33,+4.50] len=+2.91[+1.33,+4.50] pr=+4.46[+3.82,+5.13] nll=+0.020[+0.018,+0.022]
+  C4_jr1_minus_replay                          strict=-2.14[-3.39,-0.90] len=-2.08[-3.34,-0.85] pr=-3.05[-3.70,-2.42] nll=+0.090[+0.086,+0.095]
+  C5_aioli_minus_replay                        strict=-0.61[-2.15,+0.92] len=-0.52[-2.05,+1.01] pr=-4.98[-5.62,-4.35] nll=+0.087[+0.083,+0.092]
+  C6_replay_minus_sequential                   strict=+5.04[+3.42,+6.66] len=+4.99[+3.37,+6.61] pr=+7.51[+6.86,+8.19] nll=-0.070[-0.073,-0.067]
 == Exp 15 Wave-1 H100 readiness gate: hash matched ==
   allenai/OLMo-2-0425-1B       passed=False mode=with_bos dev=11.72% rl_inf=18.75% dpo_gb=30.58 rl1536_gb=36.29
   HuggingFaceTB/SmolLM2-1.7B   passed=False mode=with_bos dev=1.56% rl_inf=6.25% dpo_gb=35.22 rl1536_gb=40.01

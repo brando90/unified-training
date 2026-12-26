@@ -160,7 +160,7 @@ print(f"  exp03_base         mv={b17['math_verify_acc']:.2f} hy={b17['hendrycks_
       f"plain={b17['nontrunc_no_box_plain_rate']:.2f} h4_nobox={b17['hash4_without_boxed_rate']:.2f} mv_pre={b17['mv_prerescued_hash4_nobox_pp']:.2f} trunc={b17['truncated_rate']:.2f} tok={b17['mean_gen_tokens']:.1f}")
 for arm in ("exp03_sequential", "exp03_replay", "exp03_fixed_joint", "exp03_smooth_joint", "exp03_aioli", "exp03_jr1", "exp04_interleaved", "exp04_stage_sorted"):
     s = a17["arm_summaries"][arm]; fl = s["vs_base_flips_mean"]
-    print(f"  {arm:18s} mv={s['math_verify_acc']['mean']:.2f} hy={s['hendrycks_acc']['mean']:.2f} boxed={s['has_boxed_rate']['mean']:.2f} cond_vbn={s['cond_acc_valid_boxed_nontrunc']['mean']:.2f} "
+    print(f"  {arm:18s} mv={s['math_verify_acc']['mean']:.2f} hy={s['hendrycks_acc']['mean']:.2f} len#={s['lenient_hash4_acc']['mean']:.2f}(+{s['hash4_rescue_gain_pp']['mean']:.2f}) boxed={s['has_boxed_rate']['mean']:.2f} cond_vbn={s['cond_acc_valid_boxed_nontrunc']['mean']:.2f} "
           f"plain={s['nontrunc_no_box_plain_rate']['mean']:.2f} h4_nobox={s['hash4_without_boxed_rate']['mean']:.2f} mv_pre={s['mv_prerescued_hash4_nobox_pp']['mean']:.2f} "
           f"trunc={s['truncated_rate']['mean']:.2f} tok={s['mean_gen_tokens']['mean']:.0f} net_vbn={fl['net_valid_boxed_nontrunc']:+.1f}")
 c17 = a17["exp04_stage_sorted_minus_interleaved"]
@@ -176,6 +176,7 @@ print("== Exp 13 C1-C6 n=1,319 paired item bootstraps (10k draws): hash matched 
 for k, v in b13["contrasts"].items():
     ib = v["item_bootstrap"]
     print(f"  {k:44s} strict={ib['strict_em']['mean']:+.2f}[{ib['strict_em']['lo']:+.2f},{ib['strict_em']['hi']:+.2f}] "
+          f"len={ib['lenient']['mean']:+.2f}[{ib['lenient']['lo']:+.2f},{ib['lenient']['hi']:+.2f}] "
           f"pr={ib['pass_rate']['mean']:+.2f}[{ib['pass_rate']['lo']:+.2f},{ib['pass_rate']['hi']:+.2f}] "
           f"nll={ib['nll_tok']['mean']:+.3f}[{ib['nll_tok']['lo']:+.3f},{ib['nll_tok']['hi']:+.3f}]")
 # ---- Exp 15 Wave-1 H100 readiness gate: hash-pinned ----
