@@ -2,7 +2,7 @@
 
 **Status:** READINESS PROBE QUEUED on Sherlock (`H100_SXM5`)
 **Last updated:** 12-25-2026 (`America/Los_Angeles`)
-**Sherlock Readiness Job ID:** `57067789` (`readiness15.sbatch`, `-p gpu -C GPU_SKU:H100_SXM5`)
+**Sherlock Readiness Job ID:** `57077538` (`readiness15.sbatch`, `-p gpu -C GPU_SKU:H100_SXM5`; replaces cancelled `57067789`)
 **Sherlock state directory:** `/scratch/users/brando9/ut_jr1/exp15/`
 
 ## Candidates Probed (H100-safe VRAM with `master=fp32` AdamW + `bf16` frozen DPO ref)
