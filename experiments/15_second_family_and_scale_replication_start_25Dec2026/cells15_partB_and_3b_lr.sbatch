@@ -5,7 +5,7 @@
 #SBATCH -G 1
 #SBATCH -c 8
 #SBATCH --mem=96G
-#SBATCH -t 03:30:00
+#SBATCH -t 06:00:00
 #SBATCH --array=0-12
 #SBATCH -o /scratch/users/brando9/ut_jr1/exp15/logs/%x_%A_%a.log
 #SBATCH --open-mode=append
@@ -23,8 +23,7 @@ source "$JR1_SH/env.sh"
 source "$JR1_SH/common.sh"
 export GPU_SKU=H100_SXM5
 cd "$JR1_STATE_ROOT"
-
-trap 'jr1_log "Caught USR1; requeuing ${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}"; scontrol requeue "${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}"; exit 0' USR1
+# Inherit _jr1_on_usr1 (with JR1_MAX_REQUEUE=3 guard) from common.sh — do not overwrite USR1 trap.
 
 GPU_NAME="$(nvidia-smi --query-gpu=name --format=csv,noheader | head -n 1)"
 echo "$GPU_NAME" | grep -q "H100" || {
@@ -32,6 +31,9 @@ echo "$GPU_NAME" | grep -q "H100" || {
 jr1_require PREP_OK "run prep first"
 
 I=${SLURM_ARRAY_TASK_ID:?cells15_partB_and_3b_lr.sbatch is an array job (0-12)}
+if [ "$I" -lt 0 ] || [ "$I" -gt 12 ]; then
+  jr1_log "REFUSED: invalid SLURM_ARRAY_TASK_ID=$I (expected 0..12)"; exit 8
+fi
 S="$JR1_STATE_ROOT/runs/04/schedule_jr1_9001.jsonl"
 EXPECTED_S_SHA="db3c4c6e448d673851dcd1aef0ec6b34d5480b34edb7b6e9be27210d05357192"
 GRANITE_DIR="/scratch/users/brando9/ut_jr1/hf/hub/models--ibm-granite--granite-3.3-2b-base/snapshots/c15dc681f4b2aeb4e576cdaae5434edfc17ed14d"
@@ -53,7 +55,7 @@ if [ "$I" -eq 0 ]; then
   jr1_slurm_note "$D"
   jr1_env_receipt "$D/env.json"
   jr1_log "exp15b base_granite gpu='$GPU_NAME' ckpt=$GRANITE_DIR"
-  jr1_py -m jr1.evaluate --ckpt "$GRANITE_DIR" --suite full --out "$D/eval/full_000" --backend hf
+  jr1_py -m jr1.evaluate --ckpt "$GRANITE_DIR" --suite full --out "$D/eval/full_000" --backend hf --resume
   date -Iseconds > "$D/CELL_DONE"
   jr1_log "exp15b base_granite done"
   exit 0

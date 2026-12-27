@@ -35,3 +35,10 @@ Using frozen `jr1.train` + `jr1.evaluate`, `schedule_jr1_9001.jsonl` (`sha256: d
   - **REPLICATES:** `3/3` seeds positive AND 95% Student-$t$ CI lower bound `> 0.0 pp`.
   - **ATTENUATED_OR_INCONCLUSIVE:** CI includes `0.0 pp` (or `< 3/3` positive).
   - **REVERSES:** `3/3` seeds negative AND 95% CI upper bound `< 0.0 pp`.
+
+## Pre-Launch Methodological Caveats (Disclosed from Round-5 Mid QA)
+
+1. **Asymmetric 3-arm design (no `stage_sorted@1e-6` yet):** Part A + Part B test equal-`lr` `stage_sorted` vs `interleaved` at `lr=5e-6` (`H15-A1`, `H15-B1`) and cross-`lr` `stage_sorted (5e-6)` vs `interleaved (1e-6)` (`H15-A2`, `H15-B2`). If `5e-6` destabilizes either `Qwen2.5-3B` or `granite-3.3-2b-base`, or for a full symmetric $2 \times 2$ equal-`lr` contrast at `1e-6`, a 6-cell Amendment 02 (`stage_sorted_granite_lr1e-6` + `stage_sorted_3b_lr1e-6`, `n=3` each) is the clean follow-up.
+2. **RL `STOP`-string difference (`readiness_exp15.py` vs frozen `jr1.train`):** The Wave-2 readiness probe truncated RL rollouts at `STOP = ["\nProblem:", "\nSolve the problem."]`, whereas frozen `jr1.train` `loss_rl` does not apply `STOP` splitting before `extract_answer`. Realized `informative_groups` and mean RL rollout length will be inspected on the first completed Granite cell and reported in `results.md`.
+3. **Granite WikiText-103 `<|endoftext|>` document prefix:** Frozen `jr1.evaluate` (`rolling_requests`) prepends `[tok.eos_token_id]` (`<|endoftext|>`) to WikiText-103 documents. Because prepending `<|endoftext|>` degraded Granite's GSM8K dev accuracy (`29.69% -> 0.78%`), absolute Granite WikiText NLL may be elevated at document openings; within-Granite paired deltas remain internally valid.
+4. **Cross-tokenizer replay:** Replaying `schedule_jr1_9001.jsonl` (recorded on `Qwen2.5-1.5B`, 152k vocab) on `granite-3.3-2b-base` (49k vocab) preserves exact example-level matching between `stage_sorted` and `interleaved` while changing realized token counts and `max_len=1024` truncation rates; realized token counts are logged per cell in `receipt.json`.
