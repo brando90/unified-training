@@ -191,4 +191,16 @@ for c in r15["candidates"]:
     vt = c["vram_tests"]
     print(f"  {c['model_id']:28s} passed={c['gate']['passed']} mode={c['gate']['best_mode']:8s} dev={bm['dev_gsm8k_acc_pct']:.2f}% "
           f"rl_inf={100*bm['rl_informative_frac']:.2f}% dpo_gb={vt['dpo_8x1024']['peak_gb']} rl1536_gb={vt['rl_32x1536']['peak_gb']}")
+# ---- Exp 15 Wave-2 non-Qwen H100 readiness gate: hash-pinned ----
+F15W2 = os.path.join(ROOT, "experiments/15_second_family_and_scale_replication_start_25Dec2026/readiness_wave2_summary.json")
+PIN15W2 = "e6ae5b080b103603258c90a0b14f37b9271a17d3c6960da6d1151f71c14e230e"
+raw15w2 = open(F15W2, "rb").read()
+assert hashlib.sha256(raw15w2).hexdigest() == PIN15W2, "Exp 15 Wave-2 readiness hash mismatch"
+r15w2 = json.loads(raw15w2)
+print("== Exp 15 Wave-2 non-Qwen H100 readiness gate: hash matched ==")
+for c in r15w2["candidates"]:
+    bm = c["eval_modes"][c["gate"]["best_mode"]]
+    vt = c["vram_tests"]
+    print(f"  {c['model_id']:32s} passed={c['gate']['passed']} no_bos={c['gate']['no_bos_passed']} mode={c['gate']['best_mode']:8s} dev={bm['dev_gsm8k_acc_pct']:.2f}% "
+          f"rl_inf={100*bm['rl_informative_frac']:.2f}% dpo_gb={vt['dpo_8x1024']['peak_gb']} rl1536_gb={vt['rl_32x1536']['peak_gb']}")
 print("OK: hashes matched; numbers recomputed from raw cells")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analyze Exp 15 Part A (Qwen2.5-3B 2x scale replication: stage_sorted vs interleaved + base)."""
+"""Analyze Exp 15 Part A (Qwen2.5-3B) and Part B (ibm-granite/granite-3.3-2b-base)."""
 from __future__ import annotations
 
 import argparse
@@ -23,41 +23,63 @@ def _ci95(vals: list[float]) -> dict[str, Any]:
 
 def _read_summary(path: Path) -> dict[str, Any]:
     s = json.loads(path.read_text())
+    arc = s["arc_easy"]
     return {
         "gsm8k": 100.0 * s["gsm8k"]["acc"],
         "math500": 100.0 * s["math500"]["acc"],
-        "arc_easy": 100.0 * s["arc_easy"]["acc_norm"],
-        "arc_easy_raw": 100.0 * s["arc_easy"].get("acc_raw", s["arc_easy"]["acc_norm"]),
+        "arc_easy": 100.0 * arc.get("acc_norm", arc["acc"]),
+        "arc_easy_raw": 100.0 * arc.get("acc_raw", arc["acc"]),
         "mmlu": 100.0 * s["mmlu"]["acc"],
         "wikitext_nll": float(s["wikitext"]["nll_per_token"]),
         "pref": 100.0 * s["pref"]["acc"],
     }
 
 
+def _verdict(g: dict[str, Any], n: int) -> str:
+    if g["pos"] == n and g["lo"] > 0.0:
+        return "REPLICATES"
+    if g["pos"] == 0 and g["hi"] < 0.0:
+        return "REVERSES"
+    return "ATTENUATED_OR_INCONCLUSIVE"
+
+
 def analyze(runs_root: Path, seeds: list[int]) -> dict[str, Any]:
-    out: dict[str, Any] = {"seeds": seeds, "base": None, "arms": {}, "contrasts": {}}
-    bp = runs_root / "base_3b" / "eval" / "full_000" / "summary.json"
-    if bp.exists():
-        out["base"] = _read_summary(bp)
-    for arm in ("interleaved_3b", "stage_sorted_3b"):
+    out: dict[str, Any] = {"seeds": seeds, "bases": {}, "arms": {}, "contrasts": {}, "verdicts": {}}
+    for bname in ("base_3b", "base_granite"):
+        bp = runs_root / bname / "eval" / "full_000" / "summary.json"
+        if bp.exists():
+            out["bases"][bname] = _read_summary(bp)
+
+    arm_names = (
+        "interleaved_3b",
+        "stage_sorted_3b",
+        "interleaved_3b_lr1e-6",
+        "interleaved_granite_lr5e-6",
+        "stage_sorted_granite_lr5e-6",
+        "interleaved_granite_lr1e-6",
+    )
+    for arm in arm_names:
         cells = {}
         for s in seeds:
             p = runs_root / f"{arm}_s{s}" / "eval" / "full_100" / "summary.json"
             if p.exists():
                 cells[s] = _read_summary(p)
         out["arms"][arm] = cells
-    if all(s in out["arms"]["interleaved_3b"] and s in out["arms"]["stage_sorted_3b"] for s in seeds):
-        for m in ("gsm8k", "math500", "arc_easy", "arc_easy_raw", "mmlu", "wikitext_nll", "pref"):
-            diffs = [out["arms"]["stage_sorted_3b"][s][m] - out["arms"]["interleaved_3b"][s][m] for s in seeds]
-            out["contrasts"][f"stage_sorted_minus_interleaved_{m}"] = _ci95(diffs)
-        g = out["contrasts"]["stage_sorted_minus_interleaved_gsm8k"]
-        if g["pos"] == len(seeds) and g["lo"] > 0.0:
-            verdict = "REPLICATES_AT_2X_SCALE"
-        elif g["pos"] == 0 and g["hi"] < 0.0:
-            verdict = "REVERSES"
-        else:
-            verdict = "ATTENUATED_OR_INCONCLUSIVE"
-        out["verdict_H15_A1"] = verdict
+
+    pairs = [
+        ("H15_A1", "stage_sorted_3b", "interleaved_3b"),
+        ("H15_A2", "stage_sorted_3b", "interleaved_3b_lr1e-6"),
+        ("H15_B1", "stage_sorted_granite_lr5e-6", "interleaved_granite_lr5e-6"),
+        ("H15_B2", "stage_sorted_granite_lr5e-6", "interleaved_granite_lr1e-6"),
+    ]
+    for hid, a_arm, b_arm in pairs:
+        if all(s in out["arms"][a_arm] and s in out["arms"][b_arm] for s in seeds):
+            cdict = {}
+            for m in ("gsm8k", "math500", "arc_easy", "arc_easy_raw", "mmlu", "wikitext_nll", "pref"):
+                diffs = [out["arms"][a_arm][s][m] - out["arms"][b_arm][s][m] for s in seeds]
+                cdict[m] = _ci95(diffs)
+            out["contrasts"][hid] = cdict
+            out["verdicts"][hid] = _verdict(cdict["gsm8k"], len(seeds))
     return out
 
 

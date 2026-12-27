@@ -108,4 +108,9 @@
   allenai/OLMo-2-0425-1B       passed=False mode=with_bos dev=11.72% rl_inf=18.75% dpo_gb=30.58 rl1536_gb=36.29
   HuggingFaceTB/SmolLM2-1.7B   passed=False mode=with_bos dev=1.56% rl_inf=6.25% dpo_gb=35.22 rl1536_gb=40.01
   Qwen/Qwen2.5-3B              passed=True mode=no_bos   dev=76.56% rl_inf=81.25% dpo_gb=63.5 rl1536_gb=64.57
+== Exp 15 Wave-2 non-Qwen H100 readiness gate: hash matched ==
+  tiiuae/Falcon3-3B-Base           passed=False no_bos=False mode=no_bos   dev=6.25% rl_inf=37.50% dpo_gb=66.34 rl1536_gb=66.8
+  HuggingFaceTB/SmolLM3-3B-Base    passed=False no_bos=False mode=no_bos   dev=4.69% rl_inf=31.25% dpo_gb=63.27 rl1536_gb=64.3
+  ibm-granite/granite-3.3-2b-base  passed=True no_bos=True mode=no_bos   dev=29.69% rl_inf=43.75% dpo_gb=52.07 rl1536_gb=56.44
+  microsoft/phi-2                  passed=True no_bos=True mode=with_bos dev=39.06% rl_inf=56.25% dpo_gb=57.63 rl1536_gb=68.03
 OK: hashes matched; numbers recomputed from raw cells

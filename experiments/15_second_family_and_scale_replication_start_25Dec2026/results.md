@@ -1,8 +1,8 @@
 # Exp 15 Results: 2× Scale Replication (`Qwen/Qwen2.5-3B`) & Second-Family Readiness
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/15_second_family_and_scale_replication_start_25Dec2026/results.md>
-**Status:** Wave-1 readiness **COMPLETE** (`57098450`, `Qwen/Qwen2.5-3B` **PASSED 5/5 gates**); Part A (`7` `H100_SXM5` cells on `Qwen2.5-3B`) & Wave-2 non-Qwen readiness (`Falcon3-3B-Base`, `SmolLM3-3B-Base`, `granite-3.3-2b-base`, `phi-2`) frozen and queued.
-**Last updated:** 12-26-2026 (`America/Los_Angeles`).
+**Status:** Wave-1 (`57098450`) & Wave-2 (`57105580`) readiness **COMPLETE** (`Qwen/Qwen2.5-3B`, `ibm-granite/granite-3.3-2b-base`, and `microsoft/phi-2` all **PASSED 5/5 gates** with `no_bos_passed: true`); Part A (`1/7` complete: `base_3b` done on `57105555`); Part B (`ibm-granite/granite-3.3-2b-base` + `3B lr=1e-6`, `13` cells) frozen in [`AMENDMENT_01.md`](AMENDMENT_01.md) and launching.
+**Last updated:** 12-27-2026 (`America/Los_Angeles`).
 
 ## 1. Wave-1 Readiness Gate Results (`57098450`, `NVIDIA H100 80GB HBM3`, [`readiness_wave1_summary.json`](readiness_wave1_summary.json))
 
@@ -12,7 +12,15 @@
 | `HuggingFaceTB/SmolLM2-1.7B` | 1.71B | `0.78%` / `0.00%` | `1.56%` / `6.25%` | `35.22 GB` / `40.01 GB` | **FAIL** (dev `< 10%`, RL inf `< 25%`) |
 | **`Qwen/Qwen2.5-3B`** | **3.09B** | **`76.56%` / `81.25%`** | *(no BOS token)* | **`63.50 GB` / `64.57 GB`** | **PASS (`5/5`, `no_bos_passed: true`)** |
 
-## 2. Part A (`Qwen/Qwen2.5-3B`, `0/7` cells complete — Sherlock Slurm array `57105555`, `-t 02:30:00`)
-- `base_3b` (`1` cell), `interleaved_3b_s{1101..1103}` (`3` cells), `stage_sorted_3b_s{1101..1103}` (`3` cells).
-- Wave-2 non-Qwen readiness (`Falcon3-3B-Base`, `SmolLM3-3B-Base`, `granite-3.3-2b-base`, `phi-2`): Sherlock Slurm job `57105580` (`-t 01:00:00`).
-- Results will be populated by [`analyze_exp15.py`](analyze_exp15.py) once all `7/7` `CELL_DONE` markers land.
+## 2. Wave-2 Non-Qwen Readiness Gate Results (`57105580`, `44m05s`, [`readiness_wave2_summary.json`](readiness_wave2_summary.json))
+
+| Candidate | Params | `no_bos` GSM8K / RL inf | `with_bos` GSM8K / RL inf | Peak VRAM (`dpo_8x1024` / `rl_32x1536`) | Gate |
+|---|---:|---|---|---|---|
+| `tiiuae/Falcon3-3B-Base` | 3.23B | `6.25%` / `37.50%` | *(no BOS)* | `66.34 GB` / `66.80 GB` | **FAIL** (dev `< 10%`) |
+| `HuggingFaceTB/SmolLM3-3B-Base` | 3.08B | `4.69%` / `31.25%` | *(no BOS)* | `63.27 GB` / `64.30 GB` | **FAIL** (dev `< 10%`) |
+| **`ibm-granite/granite-3.3-2b-base`** | **2.53B** | **`29.69%` / `43.75%`** | `0.78%` / `0.00%` | **`52.07 GB` / `56.44 GB`** | **PASS (`5/5`, `no_bos_passed: true`)** |
+| `microsoft/phi-2` | 2.78B | `11.72%` / `37.50%` | `39.06%` / `56.25%` | `57.63 GB` / `68.03 GB` | **PASS (`5/5`, `no_bos_passed: true`)** |
+
+## 3. Part A (`Qwen/Qwen2.5-3B`, `1/7` complete — Sherlock `57105555`, `-t 04:00:00`) & Part B (`Granite-3.3-2B` + `3B lr=1e-6`, `0/13` — pending submission)
+- **Interim completed cell (`1/7`):** `base_3b` — GSM8K **`71.57%`**, MATH-500 **`58.60%`**, ARC-Easy **`73.15%`**, MMLU **`65.60%`**, WikiText NLL **`2.1355`**.
+- Remaining Part A (`6` trained cells) and Part B (`13` cells) will be analyzed by [`analyze_exp15.py`](analyze_exp15.py) once complete.

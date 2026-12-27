@@ -41,3 +41,27 @@ def test_row_prompt_handles_prompt_only_and_question_only():
 
     assert R._row_prompt({"id": "rl:0", "prompt": "PREFORMATTED", "answer": "#### 4"}, _DummyC) == "PREFORMATTED"
     assert R._row_prompt({"id": "ev:0", "question": "2+2", "answer": "#### 4"}, _DummyC) == "PROMPT:2+2"
+
+
+def test_analyze_exp15_partA_and_partB(tmp_path):
+    import json
+    import analyze_exp15 as A15
+
+    def _mk(name, gsm):
+        d = tmp_path / name / "eval" / ("full_000" if name.startswith("base") else "full_100")
+        d.mkdir(parents=True)
+        (d / "summary.json").write_text(json.dumps({
+            "gsm8k": {"acc": gsm}, "math500": {"acc": 0.3},
+            "arc_easy": {"acc": 0.7, "acc_raw": 0.68}, "mmlu": {"acc": 0.6},
+            "wikitext": {"nll_per_token": 2.1}, "pref": {"acc": 0.5},
+        }))
+
+    _mk("base_granite", 0.30)
+    for s in (1101, 1102, 1103):
+        _mk(f"interleaved_granite_lr5e-6_s{s}", 0.35)
+        _mk(f"stage_sorted_granite_lr5e-6_s{s}", 0.45)
+        _mk(f"interleaved_granite_lr1e-6_s{s}", 0.38)
+    res = A15.analyze(tmp_path, [1101, 1102, 1103])
+    assert res["verdicts"]["H15_B1"] == "REPLICATES"
+    assert res["verdicts"]["H15_B2"] == "REPLICATES"
+    assert abs(res["contrasts"]["H15_B1"]["gsm8k"]["mean"] - 10.0) < 1e-6

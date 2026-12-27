@@ -1,0 +1,329 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "candidates": [
+    {
+      "model_id": "tiiuae/Falcon3-3B-Base",
+      "revision": "092c29e3114ff551bd06b93b85424cdb525d227c",
+      "local_dir": "/scratch/users/brando9/ut_jr1/hf/hub/models--tiiuae--Falcon3-3B-Base/snapshots/092c29e3114ff551bd06b93b85424cdb525d227c",
+      "n_params": 3227655168,
+      "had_pad_token": true,
+      "bos_token": null,
+      "eos_token": "<|endoftext|>",
+      "eval_modes": {
+        "no_bos": {
+          "mode": "no_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 8,
+          "dev_gsm8k_acc_pct": 6.25,
+          "dev_gsm8k_extractable_pct": 94.53125,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 6,
+          "rl_informative_frac": 0.375,
+          "rl_mean_pass_pct": 4.6875
+        }
+      },
+      "vram_tests": {
+        "dpo_8x1024": {
+          "ok": true,
+          "peak_gb": 66.34,
+          "err": null
+        },
+        "rl_16x1024": {
+          "ok": true,
+          "peak_gb": 66.43,
+          "err": null
+        },
+        "rl_32x1024": {
+          "ok": true,
+          "peak_gb": 66.62,
+          "err": null
+        },
+        "rl_32x1536": {
+          "ok": true,
+          "peak_gb": 66.8,
+          "err": null
+        }
+      },
+      "wall_s": 366.6,
+      "gate": {
+        "passed": false,
+        "no_bos_passed": false,
+        "checks": {
+          "dev_gsm8k_ge_10pct": false,
+          "rl_informative_ge_25pct": true,
+          "dpo_8x1024_ok": true,
+          "rl_32x1024_ok": true,
+          "rl_32x1536_ok": true
+        },
+        "best_mode": "no_bos",
+        "by_mode": {
+          "no_bos": {
+            "passed": false,
+            "checks": {
+              "dev_gsm8k_ge_10pct": false,
+              "rl_informative_ge_25pct": true,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 6.25
+          }
+        }
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM3-3B-Base",
+      "revision": "d78a42f79198603e614095753484a04c10c2b940",
+      "local_dir": "/scratch/users/brando9/ut_jr1/hf/hub/models--HuggingFaceTB--SmolLM3-3B-Base/snapshots/d78a42f79198603e614095753484a04c10c2b940",
+      "n_params": 3075098624,
+      "had_pad_token": false,
+      "bos_token": null,
+      "eos_token": "<|end_of_text|>",
+      "eval_modes": {
+        "no_bos": {
+          "mode": "no_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 6,
+          "dev_gsm8k_acc_pct": 4.6875,
+          "dev_gsm8k_extractable_pct": 0.0,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 5,
+          "rl_informative_frac": 0.3125,
+          "rl_mean_pass_pct": 3.90625
+        }
+      },
+      "vram_tests": {
+        "dpo_8x1024": {
+          "ok": true,
+          "peak_gb": 63.27,
+          "err": null
+        },
+        "rl_16x1024": {
+          "ok": true,
+          "peak_gb": 63.33,
+          "err": null
+        },
+        "rl_32x1024": {
+          "ok": true,
+          "peak_gb": 63.46,
+          "err": null
+        },
+        "rl_32x1536": {
+          "ok": true,
+          "peak_gb": 64.3,
+          "err": null
+        }
+      },
+      "wall_s": 484.5,
+      "gate": {
+        "passed": false,
+        "no_bos_passed": false,
+        "checks": {
+          "dev_gsm8k_ge_10pct": false,
+          "rl_informative_ge_25pct": true,
+          "dpo_8x1024_ok": true,
+          "rl_32x1024_ok": true,
+          "rl_32x1536_ok": true
+        },
+        "best_mode": "no_bos",
+        "by_mode": {
+          "no_bos": {
+            "passed": false,
+            "checks": {
+              "dev_gsm8k_ge_10pct": false,
+              "rl_informative_ge_25pct": true,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 4.6875
+          }
+        }
+      }
+    },
+    {
+      "model_id": "ibm-granite/granite-3.3-2b-base",
+      "revision": "c15dc681f4b2aeb4e576cdaae5434edfc17ed14d",
+      "local_dir": "/scratch/users/brando9/ut_jr1/hf/hub/models--ibm-granite--granite-3.3-2b-base/snapshots/c15dc681f4b2aeb4e576cdaae5434edfc17ed14d",
+      "n_params": 2533525504,
+      "had_pad_token": true,
+      "bos_token": "<|endoftext|>",
+      "eos_token": "<|endoftext|>",
+      "eval_modes": {
+        "no_bos": {
+          "mode": "no_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 38,
+          "dev_gsm8k_acc_pct": 29.6875,
+          "dev_gsm8k_extractable_pct": 32.8125,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 7,
+          "rl_informative_frac": 0.4375,
+          "rl_mean_pass_pct": 9.375
+        },
+        "with_bos": {
+          "mode": "with_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 1,
+          "dev_gsm8k_acc_pct": 0.78125,
+          "dev_gsm8k_extractable_pct": 0.0,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 0,
+          "rl_informative_frac": 0.0,
+          "rl_mean_pass_pct": 0.0
+        }
+      },
+      "vram_tests": {
+        "dpo_8x1024": {
+          "ok": true,
+          "peak_gb": 52.07,
+          "err": null
+        },
+        "rl_16x1024": {
+          "ok": true,
+          "peak_gb": 52.13,
+          "err": null
+        },
+        "rl_32x1024": {
+          "ok": true,
+          "peak_gb": 52.25,
+          "err": null
+        },
+        "rl_32x1536": {
+          "ok": true,
+          "peak_gb": 56.44,
+          "err": null
+        }
+      },
+      "wall_s": 1033.1,
+      "gate": {
+        "passed": true,
+        "no_bos_passed": true,
+        "checks": {
+          "dev_gsm8k_ge_10pct": true,
+          "rl_informative_ge_25pct": true,
+          "dpo_8x1024_ok": true,
+          "rl_32x1024_ok": true,
+          "rl_32x1536_ok": true
+        },
+        "best_mode": "no_bos",
+        "by_mode": {
+          "no_bos": {
+            "passed": true,
+            "checks": {
+              "dev_gsm8k_ge_10pct": true,
+              "rl_informative_ge_25pct": true,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 29.6875
+          },
+          "with_bos": {
+            "passed": false,
+            "checks": {
+              "dev_gsm8k_ge_10pct": false,
+              "rl_informative_ge_25pct": false,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 0.78125
+          }
+        }
+      }
+    },
+    {
+      "model_id": "microsoft/phi-2",
+      "revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+      "local_dir": "/scratch/users/brando9/ut_jr1/hf/hub/models--microsoft--phi-2/snapshots/810d367871c1d460086d9f82db8696f2e0a0fcd0",
+      "n_params": 2779683840,
+      "had_pad_token": false,
+      "bos_token": "<|endoftext|>",
+      "eos_token": "<|endoftext|>",
+      "eval_modes": {
+        "no_bos": {
+          "mode": "no_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 15,
+          "dev_gsm8k_acc_pct": 11.71875,
+          "dev_gsm8k_extractable_pct": 2.34375,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 6,
+          "rl_informative_frac": 0.375,
+          "rl_mean_pass_pct": 5.46875
+        },
+        "with_bos": {
+          "mode": "with_bos",
+          "dev_gsm8k_n": 128,
+          "dev_gsm8k_correct": 50,
+          "dev_gsm8k_acc_pct": 39.0625,
+          "dev_gsm8k_extractable_pct": 7.03125,
+          "rl_prompts_n": 16,
+          "rl_informative_groups": 9,
+          "rl_informative_frac": 0.5625,
+          "rl_mean_pass_pct": 14.0625
+        }
+      },
+      "vram_tests": {
+        "dpo_8x1024": {
+          "ok": true,
+          "peak_gb": 57.63,
+          "err": null
+        },
+        "rl_16x1024": {
+          "ok": true,
+          "peak_gb": 57.68,
+          "err": null
+        },
+        "rl_32x1024": {
+          "ok": true,
+          "peak_gb": 57.83,
+          "err": null
+        },
+        "rl_32x1536": {
+          "ok": true,
+          "peak_gb": 68.03,
+          "err": null
+        }
+      },
+      "wall_s": 739.6,
+      "gate": {
+        "passed": true,
+        "no_bos_passed": true,
+        "checks": {
+          "dev_gsm8k_ge_10pct": true,
+          "rl_informative_ge_25pct": true,
+          "dpo_8x1024_ok": true,
+          "rl_32x1024_ok": true,
+          "rl_32x1536_ok": true
+        },
+        "best_mode": "with_bos",
+        "by_mode": {
+          "no_bos": {
+            "passed": true,
+            "checks": {
+              "dev_gsm8k_ge_10pct": true,
+              "rl_informative_ge_25pct": true,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 11.71875
+          },
+          "with_bos": {
+            "passed": true,
+            "checks": {
+              "dev_gsm8k_ge_10pct": true,
+              "rl_informative_ge_25pct": true,
+              "dpo_8x1024_ok": true,
+              "rl_32x1024_ok": true,
+              "rl_32x1536_ok": true
+            },
+            "dev_gsm8k_acc_pct": 39.0625
+          }
+        }
+      }
+    }
+  ]
+}
