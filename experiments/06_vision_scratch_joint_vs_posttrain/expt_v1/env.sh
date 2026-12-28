@@ -21,7 +21,7 @@ else
   export CPU_FLAGS="-p normal --exclude=wheat-01"  # wheat-01 lacks python3.12-venv
   PYBIN=/usr/bin/python3.12
 fi
-export MAIL_FLAGS="--mail-type=END,FAIL --mail-user=brandojazz@gmail.com,brando.science@gmail.com"
+export MAIL_FLAGS="--mail-type=END,FAIL --mail-user=brando.science@gmail.com"
 mkdir -p "$EXP06_ROOT/logs"
 
 exp06_build() {

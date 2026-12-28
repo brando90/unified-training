@@ -59,7 +59,7 @@ logs/  receipts/  jobs.txt (every submitted job id)  collect/ (result tarballs)
 | `collect.sh` | tarball of every small result (no weights/state) + index.json over the full 37 + 6 denominators | |
 | `submit.sh` | adds `-C GPU_SKU:$GPU_SKU`, records ids in jobs.txt; `JR1_TEST_ONLY=1` = `sbatch --test-only` | |
 
-Every sbatch: `-p gpu -G 1 -c 8 --mem=64G`, `--mail-type=END,FAIL --mail-user=brandojazz@gmail.com,brando.science@gmail.com`,
+Every sbatch: `-p gpu -G 1 -c 8 --mem=64G`, `--mail-type=END,FAIL --mail-user=brando.science@gmail.com`,
 `--requeue --open-mode=append --signal=B:USR1@900`. Near the time limit the job requeues itself (at most
 `JR1_MAX_REQUEUE`=3 times) and the task resumes: training with `--resume` from its last atomic state (saved every
 30 min and at every checkpoint), evaluation with `--resume` per benchmark. Rerunning any index by hand is always

@@ -9,7 +9,7 @@
 #SBATCH --requeue
 #SBATCH --signal=B:USR1@900
 #SBATCH --mail-type=END,FAIL
-#SBATCH --mail-user=brandojazz@gmail.com,brando.science@gmail.com
+#SBATCH --mail-user=brando.science@gmail.com
 # Submit from $P05_STATE_ROOT with code/experiments/05_pythia_scratch_joint_learning/cluster/submit.sh (it records the job id in jobs.txt), not bare sbatch.
 set -euo pipefail
 : "${P05_STATE_ROOT:=/scratch/users/brando9/ut_p05}"

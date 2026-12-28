@@ -27,7 +27,7 @@
 - **Pre-registration & measurement contract (Rule 76):** Commit a frozen `PROTOCOL.md` with hypotheses, measurement contract (oracle, intended, literal compliance, degenerate, baselines), work/compute target, exact denominators, and decision rules **before** launching measured runs.
 - **Complete denominators & honest uncertainty (Hard Rule 11):** Never drop failed, interrupted, or unstarted cells from denominators. Report exact counts, means, sample standard deviations (SD), 95% paired Student's `t` or cluster bootstrap intervals, exact sign-flip p-values (or `p-val=n/a` when descriptive), realized per-objective exposures, and GPU wall hours. Never mix GPU SKUs or precisions silently.
 - **Plots & documents (Rules 68, 92, 93, 95):** Call `ax.grid(True)` on every Matplotlib data subplot and put metric, split, denominator, and subtraction order in axis labels. Maintain live `results.md` (Rule 37) and `CKPT_<task>.md` (Rule 44); update `latex/mega_tech_report.pdf` (Rule 93); mirror finished results into ONE link-shared dated Google Doc (Rules 68, 92) and Agent Sync Drive folder (Rule 95).
-- **Cluster dispatch & notifications (Rules 14, 26, 70, 78):** On Sherlock, always include `#SBATCH --mail-type=END,FAIL` and `#SBATCH --mail-user=brando.science@gmail.com` (`BEGIN` only for >= 6 h or headline runs). Send `[RUN START]` and `[RUN DONE]` emails to `brando.science@gmail.com` (BCC `brando.science@gmail.com` only) for cluster/long jobs, and ping chat + email when new verified results land.
+- **Cluster dispatch & notifications (Rules 14, 26, 70, 78):** On Sherlock, always include `#SBATCH --mail-type=END,FAIL` and `#SBATCH --mail-user=brando.science@gmail.com` (`BEGIN` only for >= 6 h or headline runs). Send `[RUN START]` and `[RUN DONE]` emails to `brando.science@gmail.com` (To `brando.science@gmail.com` only: no Cc, no Bcc; Brando, 12-28-2026) for cluster/long jobs, and ping chat + email when new verified results land.
 - **Deterministic checks & opt-in QA (Hard Rule 3):** Run relevant `pytest` / `unittest` suites, `cmp -s AGENTS.md CLAUDE.md`, and `git diff --check` before pushing. Model-reviewer quality assurance (`light qa`, `mid qa`, `mega qa`) is explicit opt-in only.
 
 ## Automatic Claude and Codex jobs (Brando, 11-03-2026)
@@ -38,7 +38,7 @@ Applies to every job that calls Claude or Codex without a person typing each tur
 - **End condition:** a time limit, item count or stop file; nothing loops forever.
 - **Manifest:** the job is listed (what it does, account, schedule, log path, stop command, stop-email) before its first start.
 - **Ceiling:** queue gates stop at 80% of the weekly limit, all-model and Fable meters.
-- **Stop email:** when a job that was looping stops, it emails `brando.science@gmail.com` and `brandojazz@gmail.com`: what it was doing, why it stopped, suggested next steps (even "done, ignore").
+- **Stop email:** when a job that was looping stops, it emails `brando.science@gmail.com` only (no Cc or Bcc; Brando, 12-28-2026): what it was doing, why it stopped, suggested next steps (even "done, ignore").
 - **No restart** of a stopped job without Brando's yes. Background jobs default to Sonnet 5.5 at medium effort; Opus or Fable at max only with his yes per job.
 
 ## What to read before changing an experiment

@@ -97,7 +97,7 @@ def test_sbatch_headers():
         heads = re.findall(r"^#SBATCH (.*)$", text, re.M)
         assert "-p gpu" in heads and "-G 1" in heads and "--requeue" in heads, name
         assert "--mail-type=END,FAIL" in heads, name
-        assert "--mail-user=brandojazz@gmail.com,brando.science@gmail.com" in heads, name
+        assert "--mail-user=brando.science@gmail.com" in heads, name
         assert "--signal=B:USR1@900" in heads, name
         if name in ("calib", "dev", "schedule04", "cells03", "cells04"):
             assert "--resume" in text or "jr1_eval" in text, name
