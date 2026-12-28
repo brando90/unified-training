@@ -109,8 +109,35 @@
   HuggingFaceTB/SmolLM2-1.7B   passed=False mode=with_bos dev=1.56% rl_inf=6.25% dpo_gb=35.22 rl1536_gb=40.01
   Qwen/Qwen2.5-3B              passed=True mode=no_bos   dev=76.56% rl_inf=81.25% dpo_gb=63.5 rl1536_gb=64.57
 == Exp 15 Wave-2 non-Qwen H100 readiness gate: hash matched ==
-  tiiuae/Falcon3-3B-Base           passed=False no_bos=False mode=no_bos   dev=6.25% rl_inf=37.50% dpo_gb=66.34 rl1536_gb=66.8
-  HuggingFaceTB/SmolLM3-3B-Base    passed=False no_bos=False mode=no_bos   dev=4.69% rl_inf=31.25% dpo_gb=63.27 rl1536_gb=64.3
-  ibm-granite/granite-3.3-2b-base  passed=True no_bos=True mode=no_bos   dev=29.69% rl_inf=43.75% dpo_gb=52.07 rl1536_gb=56.44
-  microsoft/phi-2                  passed=True no_bos=True mode=with_bos dev=39.06% rl_inf=56.25% dpo_gb=57.63 rl1536_gb=68.03
+  tiiuae/Falcon3-3B-Base           passed=False no_bos=False mode=no_bos   dev=6.25% (no_bos=6.25%) rl_inf=37.50% dpo_gb=66.34 rl1536_gb=66.8
+  HuggingFaceTB/SmolLM3-3B-Base    passed=False no_bos=False mode=no_bos   dev=4.69% (no_bos=4.69%) rl_inf=31.25% dpo_gb=63.27 rl1536_gb=64.3
+  ibm-granite/granite-3.3-2b-base  passed=True no_bos=True mode=no_bos   dev=29.69% (no_bos=29.69%) rl_inf=43.75% dpo_gb=52.07 rl1536_gb=56.44
+  microsoft/phi-2                  passed=True no_bos=True mode=with_bos dev=39.06% (no_bos=11.72%) rl_inf=56.25% dpo_gb=57.63 rl1536_gb=68.03
+== Exp 14 INTERIM (8/16 H100 cells): hash matched ==
+  interleaved_lr1e-6 (6/6) GSM8K: +65.29 [+64.19, +66.39] SD=1.05
+  interleaved_lr1e-6 (6/6) math500 : +37.87 [+36.69, +39.04]
+  interleaved_lr1e-6 (6/6) arc_easy: +75.29 [+75.02, +75.56]
+  interleaved_lr1e-6 (6/6) mmlu    : +60.87 [+60.81, +60.93]
+  interleaved_lr1e-6 (6/6) wt      : 2.1221
+  interleaved_lr1e-6 H100(Exp14) - H200(Exp10) drift (n=3): -0.63 [-3.47, +2.20]
+  PROVISIONAL H14-A2 (n=6, pending anchor _15) GSM8K: +8.40 [+7.93, +8.88] SD=0.45 p=0.03125 (6/6 positive)
+  PROVISIONAL H14-A2 (n=6) math500 : +6.17 [+4.60, +7.73] (6/6 positive)
+  PROVISIONAL H14-A2 (n=6) arc_easy: -8.38 [-9.36, -7.39] (0/6 positive)
+  PROVISIONAL H14-A2 (n=6) mmlu    : -0.06 [-0.20, +0.09] (1/6 positive)
+  INTERIM H14-A1 (2/3) s1101: stage_sorted=67.17 (math500=39.00 arc_e=72.43 mmlu=60.92 wt=2.1167) vs interleaved=64.52 (+2.65 pp)
+  INTERIM H14-A1 (2/3) s1102: stage_sorted=64.90 (math500=38.80 arc_e=72.98 mmlu=60.76 wt=2.1168) vs interleaved=66.94 (-2.05 pp)
+== Exp 15 INTERIM (4/26 H100 cells): hash matched ==
+  base_3b                  gsm8k=71.57 math500=58.60 arc_e=73.15 mmlu=65.60 wt=2.1355
+  base_granite             gsm8k=19.48 math500=19.00 arc_e=74.28 mmlu=52.50 wt=8.6765
+  interleaved_3b_s1101     gsm8k=73.24 math500=42.40 arc_e=75.67 mmlu=65.85 wt=2.0060
+  interleaved_3b_s1102     gsm8k=73.54 math500=48.20 arc_e=74.33 mmlu=65.50 wt=2.0023
+== Exp 16 INTERIM (5/9 H100 cells): hash matched ==
+  stage_sorted_logged (3/3) GSM8K: +74.10 [+73.81, +74.38] SD=0.12; vs Exp 04: +0.66 [-3.73, +5.04]
+  stage_sorted_logged_s1101        gsm8k=74.00 math500=41.60 arc_e=69.23 mmlu=60.60 wt=2.1085 m1=1.0831 k1=0.139->0.165 k3=0.111->0.1621 pn=0.478->0.134 (-72.0%)
+  stage_sorted_logged_s1102        gsm8k=74.07 math500=43.40 arc_e=65.57 mmlu=60.82 wt=2.1083 m1=1.1357 k1=0.130->0.183 k3=0.274->0.1276 pn=0.451->0.094 (-79.2%)
+  stage_sorted_logged_s1103        gsm8k=74.22 math500=46.60 arc_e=67.68 mmlu=60.58 wt=2.1073 m1=1.0787 k1=0.138->0.227 k3=0.121->0.2382 pn=0.467->0.094 (-79.9%)
+  stage_sorted_rl_const_lr_s1101   gsm8k=53.60 math500=44.20 arc_e=55.72 mmlu=60.37 wt=2.1240 m1=2.3564 k1=0.141->0.413 k3=0.181->0.3676 pn=0.432->0.128 (-70.5%)
+  stage_sorted_rl_const_lr_s1102   gsm8k=0.53 math500=2.40 arc_e=58.04 mmlu=60.65 wt=2.1243 m1=5.5175 k1=0.135->0.239 k3=0.172->0.2325 pn=0.457->0.290 (-36.6%)
+  INTERIM H16-1 (2/3) s1101: const_rl=53.60 vs logged=74.00 (-20.39 pp); M1=1.0831->2.3564; ARC-E=69.23->55.72
+  INTERIM H16-1 (2/3) s1102: const_rl=0.53 vs logged=74.07 (-73.54 pp); M1=1.1357->5.5175; ARC-E=65.57->58.04
 OK: hashes matched; numbers recomputed from raw cells

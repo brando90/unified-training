@@ -1,0 +1,10 @@
+%% title: Exp 14 (INTERIM 8/16) — Same-Hardware H100 Equal-LR Controls and Second Schedule
+%% result-date: 12-28-2026
+%% result-time: 10:42
+%% experiment: 14_same_hardware_lr_schedule_and_mechanism_start_25Dec2026
+%% headline: INTERIM 8/16 H100 cells complete (0 failed): interleaved lr=1e-6 (6/6) reaches 65.29 pct [64.19, 66.39] GSM8K (provisional H14-A2 vs stage\_sorted 5e-6 +8.40 pp [+7.93, +8.88], 6/6, p=0.03125, pending temporal anchor); equal-lr stage\_sorted 1e-6 (2/3) scores 67.17 and 64.90 pct (-2.05 pp on s1102, precluding 3/3 H14-A1).
+
+\subsection*{Exp 14 (INTERIM 8/16): Same-Hardware H100 Equal-LR Controls \& Second Microbatch Schedule}
+\textbf{Provenance:} \texttt{experiments/14\_same\_hardware\_lr\_schedule\_and\_mechanism\_start\_25Dec2026/results.md}, \texttt{interim\_harvest\_12-28-2026.json} (\texttt{sha256: 86b6fb53...}, Sherlock array \texttt{57077523}, \texttt{8/16} complete, \texttt{1} running, \texttt{7} pending, \texttt{0} failed; strictly INTERIM until \texttt{16/16}).
+
+\textbf{Interim readout:} All \texttt{6/6} \texttt{interleaved\_lr1e-6} H100 cells finished at GSM8K $65.29\%\,[64.19, 66.39]$ ($\mathrm{SD}=1.05$\,pp), MATH-500 $37.87\%$, ARC-Easy $75.29\%$, MMLU $60.87\%$ (H100 minus Exp~10 H200 drift on seeds 1101--1103 is $-0.63$\,pp $[-3.47,+2.20]$). Provisionally pairing historical H100 \texttt{stage\_sorted@5e-6} (73.69\%) minus Exp~14 H100 \texttt{interleaved@1e-6} gives $+8.40$\,pp $[+7.93, +8.88]$ GSM8K ($6/6$, $p=0.03125$; MATH-500 $+6.17$\,pp, ARC-Easy $-8.38$\,pp; final H14-A2 verdict awaits \texttt{anchor\_stage\_sorted\_s1101}). On the first \texttt{2/3} equal-lr \texttt{stage\_sorted@1e-6} cells, GSM8K is $67.17\%$ ($+2.65$\,pp on s1101) and $64.90\%$ ($-2.05$\,pp on s1102), already precluding the \texttt{3/3} positive H14-A1 pass gate and showing that lowering peak lr to $10^{-6}$ starves cosine-decayed late RL.

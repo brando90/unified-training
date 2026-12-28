@@ -1,0 +1,10 @@
+%% title: Exp 16 (INTERIM 5/9) — Causal Isolation of Within-RL LR and Schulman k3 KL Anchoring
+%% result-date: 12-28-2026
+%% result-time: 10:44
+%% experiment: 16_rl_mechanism_lr_kl_entropy_start_25Dec2026
+%% headline: INTERIM 5/9 H100 cells complete (0 failed): stage\_sorted\_logged (3/3) scores 74.10 pct [73.81, 74.38] GSM8K (+0.66 pp vs Exp 04) with 72-80 pct rollout policy-NLL drop and k1 KL growth; holding lr=5e-6 solely inside RL (2/3) collapses GSM8K to 53.60 pct (-20.39 pp) and 0.53 pct (-73.54 pp) with M1 gold NLL exploding to 2.36-5.52 nats (terminal KL alone does not separate s1102).
+
+\subsection*{Exp 16 (INTERIM 5/9): Causal Within-RL Learning Rate \& Schulman $k_3$ KL Anchoring}
+\textbf{Provenance:} \texttt{experiments/16\_rl\_mechanism\_lr\_kl\_entropy\_start\_25Dec2026/results.md}, \texttt{interim\_harvest\_12-28-2026.json} (\texttt{sha256: c4f70761...}, Sherlock array \texttt{57077556}, \texttt{5/9} complete, \texttt{4} pending, \texttt{0} failed; strictly INTERIM until \texttt{9/9}).
+
+\textbf{Interim readout:} All \texttt{3/3} \texttt{stage\_sorted\_logged} cells complete at GSM8K $74.10\%\,[73.81, 74.38]$ ($\mathrm{SD}=0.12$\,pp; $+0.66$\,pp $[-3.73,+5.04]$ vs.\ Exp~04), with \texttt{401/401} RL trace rows showing a 72--80\% drop in Monte Carlo rollout policy NLL ($0.451\text{--}0.478 \to 0.094\text{--}0.134$) and terminal M1 gold NLL $1.0787\text{--}1.1357$ nats ($k_1$ KL rises $0.130\text{--}0.139 \to 0.165\text{--}0.227$; $k_3$ rises on s1101/s1103 and falls on s1102 $0.274\to0.128$). Holding lr at $5\times10^{-6}$ \emph{solely inside RL} (\texttt{stage\_sorted\_rl\_const\_lr}, \texttt{2/3} done) collapses both seeds: s1101 drops $-20.39$\,pp ($53.60\%$, M1 NLL $2.3564$, ARC-Easy $-13.51$\,pp, end-10 $k_1$/$k_3$ $0.413$/$0.368$) and s1102 drops $-73.54$\,pp ($0.53\%$, MATH-500 $2.40\%$, M1 NLL $5.5175$, ARC-Easy $-7.53$\,pp, end-10 $k_1$/$k_3$ $0.239$/$0.233$, showing terminal KL alone does not separate collapsed s1102 from healthy logged s1103). Seed 1103 and the three $\beta_{\mathrm{KL}}=0.02$ cells remain queued.

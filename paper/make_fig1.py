@@ -7,7 +7,7 @@ assert A["audit"]["exp08_metrics_sha256"].startswith("5054c80a") and A["audit"][
 P = A["cohorts"]["pooled_n6"]; base = A["base"]
 benches = [("gsm8k", "GSM8K"), ("math500", "MATH-500"), ("arc_easy", "ARC-Easy")]
 arms = [("interleaved", "interleaved", "#4C72B0"), ("stage_sorted", "staged", "#DD8452"), ("joint_prefix_rl_tail", "joint prefix + RL tail", "#55A868")]
-plt.rcParams.update({"font.size": 9})
+plt.rcParams.update({"font.size": 9, "pdf.fonttype": 42, "ps.fonttype": 42})
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw={"width_ratios": [1.4, 1.2]}, constrained_layout=True)
 w = 0.26
 for j, (a, lab, col) in enumerate(arms):
@@ -19,7 +19,7 @@ for j, (a, lab, col) in enumerate(arms):
 for i, (b, _) in enumerate(benches):
     ax1.hlines(100 * base[b], i - 1.5 * w, i + 1.5 * w, colors="k", linestyles="--", lw=1, label="untouched base" if i == 0 else None)
 ax1.set_xticks(range(len(benches))); ax1.set_xticklabels([t for _, t in benches]); ax1.set_ylim(30, 88)
-ax1.set_ylabel("test accuracy (%)"); ax1.set_title("(a) arm means, n=6 seeds, 95% t-CI"); ax1.legend(fontsize=7, loc="upper center", ncol=4, columnspacing=0.8, handlelength=1.2)
+ax1.set_ylabel("test accuracy (%)"); ax1.set_title("(a) arm means, n=6 seeds, 95% t-CI"); ax1.grid(True, alpha=0.3); ax1.legend(fontsize=7, loc="upper center", ncol=4, columnspacing=0.8, handlelength=1.2)
 c = P["pairwise"]["stage_sorted_minus_interleaved"]["metrics"]
 for i, (b, _) in enumerate(benches):
     ps = [100 * v for v in c[b]["per_seed"].values()]
@@ -28,5 +28,5 @@ for i, (b, _) in enumerate(benches):
     ax2.scatter([i + 0.22 + j for j in jit], ps, s=16, color="gray", alpha=0.65, edgecolors="k", linewidths=0.4, zorder=3)
     ax2.errorbar(i - 0.08, 100 * c[b]["mean"], yerr=[[100 * (c[b]["mean"] - c[b]["ci_lo"])], [100 * (c[b]["ci_hi"] - c[b]["mean"])]], fmt="o", color="k", capsize=3)
 ax2.axhline(0, color="k", lw=0.8); ax2.set_xticks([i + 0.2 for i in range(len(benches))]); ax2.set_xticklabels([t for _, t in benches], fontsize=8); ax2.set_xlim(-0.35, 2.85)
-ax2.set_ylabel("staged $-$ interleaved (pp)"); ax2.set_title("(b) paired difference, n=6")
+ax2.set_ylabel("staged $-$ interleaved (pp)"); ax2.set_title("(b) paired difference, n=6"); ax2.grid(True, alpha=0.3)
 fig.savefig("figs/fig1_exp08.pdf"); print("wrote figs/fig1_exp08.pdf")

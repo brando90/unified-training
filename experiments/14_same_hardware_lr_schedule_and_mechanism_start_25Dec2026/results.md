@@ -1,22 +1,27 @@
 # Exp 14 Results: Same-Hardware H100 Equal-LR Controls & Second Microbatch Schedule
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/14_same_hardware_lr_schedule_and_mechanism_start_25Dec2026/results.md>
-**Status:** RUNNING — **`5/16` cells complete** so far (`0` failed; Sherlock Slurm Array `57077523`, `-p gpu -C GPU_SKU:H100_SXM5`, `-t 02:30:00`, submitted 12-25-2026 after freezing [`PREREG.md`](PREREG.md) at `7b7b2d7` and QA-hardened [`AMENDMENT_01.md`](AMENDMENT_01.md) at `a642f76`).
-**Last updated:** 12-27-2026 (`America/Los_Angeles`)
+**Status:** RUNNING — **`8/16` cells complete** (`57077523_8` = `stage_sorted_lr1e-6_s1103` RUNNING; `_9..15` PENDING; `0` failed; Sherlock Slurm Array `57077523`, `-p gpu -C GPU_SKU:H100_SXM5`, `-t 02:30:00`, submitted 12-25-2026 after freezing [`PREREG.md`](PREREG.md) at `7b7b2d7` and QA-hardened [`AMENDMENT_01.md`](AMENDMENT_01.md) at `a642f76`).
+**Last updated:** 12-28-2026 (`America/Los_Angeles`). Source snapshot: [`interim_harvest_12-28-2026.json`](interim_harvest_12-28-2026.json) (`sha256: 86b6fb539b6ae40c7dce4457138b2cc9eed403d6828c3fb2347120afb736535f`, Sherlock bridge run `52360721979`).
 
-## Interim Completed Cells (`5/16` — incomplete denominator; NO final verdicts until `16/16`)
+## Interim Completed Cells (`8/16` — INCOMPLETE DENOMINATOR; NO FINAL PRE-REGISTERED VERDICTS UNTIL `16/16`)
 
-| Cell | GSM8K (%) | MATH-500 (%) | ARC-E (%) | MMLU (%) | WikiText NLL |
-|---|---:|---:|---:|---:|---:|
-| `interleaved_lr1e-6_s1101` | 64.52 | 37.60 | 74.92 | 60.92 | 2.1220 |
-| `interleaved_lr1e-6_s1102` | 66.94 | 36.20 | 75.34 | 60.78 | 2.1220 |
-| `interleaved_lr1e-6_s1103` | 64.44 | 38.20 | 75.42 | 60.93 | 2.1220 |
-| `interleaved_lr1e-6_s1104` | 64.37 | 37.20 | 75.13 | 60.82 | 2.1220 |
-| `interleaved_lr1e-6_s1105` | 66.03 | 39.40 | 75.25 | 60.87 | 2.1222 |
+| Cell | GSM8K (%) | MATH-500 (%) | ARC-E norm (%) | ARC-E raw (%) | MMLU (%) | WikiText NLL | Work (M) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `interleaved_lr1e-6_s1101` | 64.52 | 37.60 | 74.92 | 76.22 | 60.92 | 2.1220 | 31.14 |
+| `interleaved_lr1e-6_s1102` | 66.94 | 36.20 | 75.34 | 76.98 | 60.78 | 2.1220 | 31.78 |
+| `interleaved_lr1e-6_s1103` | 64.44 | 38.20 | 75.42 | 76.18 | 60.93 | 2.1220 | 30.93 |
+| `interleaved_lr1e-6_s1104` | 64.37 | 37.20 | 75.13 | 76.60 | 60.82 | 2.1220 | 31.15 |
+| `interleaved_lr1e-6_s1105` | 66.03 | 39.40 | 75.25 | 76.64 | 60.87 | 2.1222 | 30.53 |
+| `interleaved_lr1e-6_s1106` | 65.43 | 38.60 | 75.67 | 76.89 | 60.88 | 2.1221 | 32.95 |
+| `stage_sorted_lr1e-6_s1101` | 67.17 | 39.00 | 72.43 | 76.26 | 60.92 | 2.1167 | 28.60 |
+| `stage_sorted_lr1e-6_s1102` | 64.90 | 38.80 | 72.98 | 75.93 | 60.76 | 2.1168 | 28.22 |
+
+## Interim Mechanistic Readout (`8/16`, Strictly Provisional Pending `16/16` & Anchor `_15`)
+- **Completed arm `interleaved_lr1e-6` (`6/6` H100):** GSM8K **`65.29% [64.19, 66.39]`** (`SD = 1.05 pp`), MATH-500 **`37.87% [36.69, 39.04]`**, ARC-Easy **`75.29% [75.02, 75.56]`**, MMLU **`60.87% [60.81, 60.93]`**. Cross-hardware drift vs Exp 10 H200 `int1e6` (`s1101..1103`, `n=3`) is `-0.63 pp [-3.47, +2.20]`.
+- **Provisional `H14-A2` (`n = 6` same-hardware `H100_SXM5`, pending formal temporal anchor `anchor_stage_sorted_s1101`):** pairing historical H100 `stage_sorted@5e-6` (Exp 04 + Exp 08, `73.69%`) minus Exp 14 H100 `interleaved@1e-6` (`65.29%`) yields **`+8.40 pp [+7.93, +8.88]`** GSM8K (`SD = 0.45 pp`, `6/6` seeds positive: `+8.04, +8.49, +7.88, +8.34, +8.49, +9.17`, exact sign-flip `p = 0.03125`), MATH-500 **`+6.17 pp [+4.60, +7.73]`** (`6/6`), ARC-Easy **`-8.38 pp [-9.36, -7.39]`** (`0/6`), MMLU **`-0.06 pp [-0.20, +0.09]`**. Final `H14-A2` verdict awaits `anchor_stage_sorted_s1101` (`|Delta| <= 2.0 pp` gate; note that Exp 16's concurrent `stage_sorted_logged_s1101..1103` on the same H100 stack is within `+0.66 pp` of Exp 04).
+- **Interim `H14-A1` (`2/3` done, `s1103` RUNNING):** equal-LR `stage_sorted@1e-6 - interleaved@1e-6` is **`+2.65 pp`** on `s1101` (`67.17%` vs `64.52%`) and **`-2.05 pp`** on `s1102` (`64.90%` vs `66.94%`). Because seed `1102` is already negative, `H14-A1` cannot meet the `3/3` positive `PASS` rule — indicating that lowering peak LR to `1e-6` starves the cosine-decayed late-RL stage (`~1e-7..3e-7`), so the `+8.40` to `+10.12 pp` staging gain is an **order $\times$ learning-rate phase-decoupling effect** rather than LR-invariant ordering.
 
 ## Denominator & Live Tracking
-- Prospective cells: `16` (`5` complete, `11` pending/running, `0` failed, `0` dropped).
-  - Part A (`lr=1e-6`, `schedule_jr1_9001.jsonl`, `H100_SXM5`): `interleaved_lr1e-6_s{1101..1106}` (`6`, confirmatory `H14-A2`, `p_min=0.03125`), `stage_sorted_lr1e-6_s{1101..1103}` (`3`, descriptive `H14-A1`).
-  - Part B (`lr=5e-6`, `schedule_smooth_joint_9002.jsonl`, `H100_SXM5`): `interleaved_sched2_s{1101..1103}` (`3`), `stage_sorted_sched2_s{1101..1103}` (`3`).
-  - Part C (temporal/stack drift anchor, `lr=5e-6`, `schedule_jr1_9001.jsonl`, `H100_SXM5`): `anchor_stage_sorted_s1101` (`1`).
-- Results table will be populated by [`analyze_exp14.py`](analyze_exp14.py) once all `16/16` `CELL_DONE` markers land on Sherlock.
+- Prospective cells: `16` (`8` complete, `1` running [`stage_sorted_lr1e-6_s1103`], `7` pending [`interleaved_sched2_s1101..1103`, `stage_sorted_sched2_s1101..1103`, `anchor_stage_sorted_s1101`], `0` failed, `0` dropped).
+- Final verdict JSON will be generated by [`analyze_exp14.py`](analyze_exp14.py) once `16/16` `CELL_DONE` markers land on Sherlock.

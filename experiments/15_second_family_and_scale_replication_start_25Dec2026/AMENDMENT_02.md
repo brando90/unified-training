@@ -27,3 +27,8 @@ Using frozen `jr1.train` + `jr1.evaluate` (`JR1_CODE_COMMIT = 22e2a426a4bd40fa83
   - **ATTENUATED_OR_INCONCLUSIVE:** CI includes `0.0 pp` (or `< 3/3` positive).
   - **REVERSES:** `3/3` seeds negative AND 95% CI upper bound `< 0.0 pp`.
 - **Secondary metrics:** MATH-500, ARC-Easy (`acc_norm` and `acc_raw`), MMLU, WikiText-103 NLL, UltraFeedback preference accuracy, and realized RL optimizer steps / informative-group counts from `receipt.json`.
+
+## 4. Provenance, Multiplicity, and Complete-Denominator Policy
+- **Pre-harvest freeze timing:** This amendment (`941d06f`) was frozen and pushed on 12-28-2026 *before* Sherlock harvest run `52360721979` returned any Exp 14 `stage_sorted@1e-6` or Exp 15 Part A/B measured cell values (`0/6` Part C cells started or submitted).
+- **Multiplicity:** All six Exp 15 contrasts (`H15-A1..A3` on `Qwen2.5-3B` and `H15-B1..B3` on `Granite-3.3-2B`) are `n = 3` paired-seed descriptive contrasts (minimum exact two-sided sign-flip $p = 0.25$); intervals are reported unadjusted and interpreted jointly rather than as independent confirmatory tests.
+- **Complete denominators:** Every planned cell (`6/6` in Part C; `26/26` across Parts A+B+C) is retained in the denominator; failed, timed-out, or unstarted cells are never dropped, and final verdicts are emitted only when all cells for a contrast carry `CELL_DONE`.

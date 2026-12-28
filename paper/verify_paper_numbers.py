@@ -200,7 +200,53 @@ r15w2 = json.loads(raw15w2)
 print("== Exp 15 Wave-2 non-Qwen H100 readiness gate: hash matched ==")
 for c in r15w2["candidates"]:
     bm = c["eval_modes"][c["gate"]["best_mode"]]
+    nb = c["eval_modes"].get("no_bos", {}).get("dev_gsm8k_acc_pct")
     vt = c["vram_tests"]
-    print(f"  {c['model_id']:32s} passed={c['gate']['passed']} no_bos={c['gate']['no_bos_passed']} mode={c['gate']['best_mode']:8s} dev={bm['dev_gsm8k_acc_pct']:.2f}% "
+    print(f"  {c['model_id']:32s} passed={c['gate']['passed']} no_bos={c['gate']['no_bos_passed']} mode={c['gate']['best_mode']:8s} dev={bm['dev_gsm8k_acc_pct']:.2f}% (no_bos={nb:.2f}%) "
           f"rl_inf={100*bm['rl_informative_frac']:.2f}% dpo_gb={vt['dpo_8x1024']['peak_gb']} rl1536_gb={vt['rl_32x1536']['peak_gb']}")
+# ---- Exps 14, 15, 16 Interim Sherlock Harvest (12-28-2026): hash-pinned, strictly labeled INTERIM ----
+F14I = os.path.join(ROOT, "experiments/14_same_hardware_lr_schedule_and_mechanism_start_25Dec2026/interim_harvest_12-28-2026.json")
+F15I = os.path.join(ROOT, "experiments/15_second_family_and_scale_replication_start_25Dec2026/interim_harvest_12-28-2026.json")
+F16I = os.path.join(ROOT, "experiments/16_rl_mechanism_lr_kl_entropy_start_25Dec2026/interim_harvest_12-28-2026.json")
+PIN14I = "86b6fb539b6ae40c7dce4457138b2cc9eed403d6828c3fb2347120afb736535f"
+PIN15I = "f061b86d5ff03037d1f209bdebdf266659d8d927a81f5a37a6c9e50d2fd3bfc3"
+PIN16I = "c4f707614c29d43a2266437ddc1867d000189dfb0600afa1334dc7723ef9d16c"
+raw14i, raw15i, raw16i = open(F14I, "rb").read(), open(F15I, "rb").read(), open(F16I, "rb").read()
+assert hashlib.sha256(raw14i).hexdigest() == PIN14I, "Exp 14 interim harvest hash mismatch"
+assert hashlib.sha256(raw15i).hexdigest() == PIN15I, "Exp 15 interim harvest hash mismatch"
+assert hashlib.sha256(raw16i).hexdigest() == PIN16I, "Exp 16 interim harvest hash mismatch"
+e14i, e15i, e16i = json.loads(raw14i)["cells"], json.loads(raw15i)["cells"], json.loads(raw16i)["cells"]
+print(f"== Exp 14 INTERIM ({len(e14i)}/16 H100 cells): hash matched ==")
+i14_gsm = [e14i[f"interleaved_lr1e-6_s{s}"]["gsm8k"] for s in S6]
+print(f"  interleaved_lr1e-6 (6/6) GSM8K: {vv.fmt(*vv.ci(i14_gsm))} SD={st.stdev(i14_gsm):.2f}")
+for b, k in [("math500", "math500"), ("arc_easy", "arc_e"), ("mmlu", "mmlu"), ("wt", "wt")]:
+    vals14 = [e14i[f"interleaved_lr1e-6_s{s}"][k] for s in S6]
+    fmt14 = f"{st.mean(vals14):.4f}" if k == "wt" else vv.fmt(*vv.ci(vals14))
+    print(f"  interleaved_lr1e-6 (6/6) {b:8s}: {fmt14}")
+a2_6 = [val("stage_sorted", s, "gsm8k") - e14i[f"interleaved_lr1e-6_s{s}"]["gsm8k"] for s in S6]
+dr_int14 = [e14i[f"interleaved_lr1e-6_s{s}"]["gsm8k"] - e10[("int1e6", s)]["gsm8k"] for s in (1101, 1102, 1103)]
+print(f"  interleaved_lr1e-6 H100(Exp14) - H200(Exp10) drift (n=3): {vv.fmt(*vv.ci(dr_int14))}")
+print(f"  PROVISIONAL H14-A2 (n=6, pending anchor _15) GSM8K: {vv.fmt(*vv.ci(a2_6))} SD={st.stdev(a2_6):.2f} p={vv.signflip_p(a2_6):.5f} ({sum(x>0 for x in a2_6)}/6 positive)")
+for b, k in [("math500", "math500"), ("arc_easy", "arc_e"), ("mmlu", "mmlu")]:
+    dd = [val("stage_sorted", s, b) - e14i[f"interleaved_lr1e-6_s{s}"][k] for s in S6]
+    print(f"  PROVISIONAL H14-A2 (n=6) {b:8s}: {vv.fmt(*vv.ci(dd))} ({sum(x>0 for x in dd)}/6 positive)")
+for s in (1101, 1102):
+    v = e14i[f"stage_sorted_lr1e-6_s{s}"]
+    d = v["gsm8k"] - e14i[f"interleaved_lr1e-6_s{s}"]["gsm8k"]
+    print(f"  INTERIM H14-A1 (2/3) s{s}: stage_sorted={v['gsm8k']:.2f} (math500={v['math500']:.2f} arc_e={v['arc_e']:.2f} mmlu={v['mmlu']:.2f} wt={v['wt']:.4f}) vs interleaved={e14i[f'interleaved_lr1e-6_s{s}']['gsm8k']:.2f} ({d:+.2f} pp)")
+print(f"== Exp 15 INTERIM ({len(e15i)}/26 H100 cells): hash matched ==")
+for k in sorted(e15i):
+    v = e15i[k]
+    print(f"  {k:24s} gsm8k={v['gsm8k']:.2f} math500={v['math500']:.2f} arc_e={v['arc_e']:.2f} mmlu={v['mmlu']:.2f} wt={v['wt']:.4f}")
+print(f"== Exp 16 INTERIM ({len(e16i)}/9 H100 cells): hash matched ==")
+lg_gsm = [e16i[f"stage_sorted_logged_s{s}"]["gsm8k"] for s in (1101, 1102, 1103)]
+dr_ss = [e16i[f"stage_sorted_logged_s{s}"]["gsm8k"] - val("stage_sorted", s, "gsm8k") for s in (1101, 1102, 1103)]
+print(f"  stage_sorted_logged (3/3) GSM8K: {vv.fmt(*vv.ci(lg_gsm))} SD={st.stdev(lg_gsm):.2f}; vs Exp 04: {vv.fmt(*vv.ci(dr_ss))}")
+for k in sorted(e16i):
+    v = e16i[k]; tr = v["tr"]
+    pndrop = 100.0 * (1.0 - tr["pn_e"] / tr["pn_s"])
+    print(f"  {k:32s} gsm8k={v['gsm8k']:.2f} math500={v['math500']:.2f} arc_e={v['arc_e']:.2f} mmlu={v['mmlu']:.2f} wt={v['wt']:.4f} m1={v['m1']:.4f} k1={tr['k1_s']:.3f}->{tr['k1_e']:.3f} k3={tr['k3_s']:.3f}->{tr['k3_e']:.4f} pn={tr['pn_s']:.3f}->{tr['pn_e']:.3f} (-{pndrop:.1f}%)")
+for s in (1101, 1102):
+    a, b = e16i[f"stage_sorted_rl_const_lr_s{s}"], e16i[f"stage_sorted_logged_s{s}"]
+    print(f"  INTERIM H16-1 (2/3) s{s}: const_rl={a['gsm8k']:.2f} vs logged={b['gsm8k']:.2f} ({a['gsm8k']-b['gsm8k']:+.2f} pp); M1={b['m1']:.4f}->{a['m1']:.4f}; ARC-E={b['arc_e']:.2f}->{a['arc_e']:.2f}")
 print("OK: hashes matched; numbers recomputed from raw cells")
