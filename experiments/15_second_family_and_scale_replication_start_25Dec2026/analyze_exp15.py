@@ -54,9 +54,11 @@ def analyze(runs_root: Path, seeds: list[int]) -> dict[str, Any]:
         "interleaved_3b",
         "stage_sorted_3b",
         "interleaved_3b_lr1e-6",
+        "stage_sorted_3b_lr1e-6",
         "interleaved_granite_lr5e-6",
         "stage_sorted_granite_lr5e-6",
         "interleaved_granite_lr1e-6",
+        "stage_sorted_granite_lr1e-6",
     )
     for arm in arm_names:
         cells = {}
@@ -69,8 +71,10 @@ def analyze(runs_root: Path, seeds: list[int]) -> dict[str, Any]:
     pairs = [
         ("H15_A1", "stage_sorted_3b", "interleaved_3b"),
         ("H15_A2", "stage_sorted_3b", "interleaved_3b_lr1e-6"),
+        ("H15_A3", "stage_sorted_3b_lr1e-6", "interleaved_3b_lr1e-6"),
         ("H15_B1", "stage_sorted_granite_lr5e-6", "interleaved_granite_lr5e-6"),
         ("H15_B2", "stage_sorted_granite_lr5e-6", "interleaved_granite_lr1e-6"),
+        ("H15_B3", "stage_sorted_granite_lr1e-6", "interleaved_granite_lr1e-6"),
     ]
     for hid, a_arm, b_arm in pairs:
         if all(s in out["arms"][a_arm] and s in out["arms"][b_arm] for s in seeds):

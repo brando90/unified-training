@@ -61,7 +61,14 @@ def test_analyze_exp15_partA_and_partB(tmp_path):
         _mk(f"interleaved_granite_lr5e-6_s{s}", 0.35)
         _mk(f"stage_sorted_granite_lr5e-6_s{s}", 0.45)
         _mk(f"interleaved_granite_lr1e-6_s{s}", 0.38)
+        _mk(f"stage_sorted_granite_lr1e-6_s{s}", 0.46)
+        _mk(f"interleaved_3b_lr1e-6_s{s}", 0.72)
+        _mk(f"stage_sorted_3b_lr1e-6_s{s}", 0.80)
     res = A15.analyze(tmp_path, [1101, 1102, 1103])
     assert res["verdicts"]["H15_B1"] == "REPLICATES"
     assert res["verdicts"]["H15_B2"] == "REPLICATES"
+    assert res["verdicts"]["H15_B3"] == "REPLICATES"
+    assert res["verdicts"]["H15_A3"] == "REPLICATES"
     assert abs(res["contrasts"]["H15_B1"]["gsm8k"]["mean"] - 10.0) < 1e-6
+    assert abs(res["contrasts"]["H15_B3"]["gsm8k"]["mean"] - 8.0) < 1e-6
+    assert abs(res["contrasts"]["H15_A3"]["gsm8k"]["mean"] - 8.0) < 1e-6
