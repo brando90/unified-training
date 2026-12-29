@@ -15,9 +15,9 @@
 11 & 12-22-2026 & 12 & 6/6 SNAP H200 cells complete; H12-1 SAME-HARDWARE CONFIRMED: J-R1 beats the lr-matched sequential baseline on the same H200 stack by +4.51 pp [+1.66, +7.36] GSM8K ($n=6$, 6/6 seeds, exact sign-flip $p=0.03125$); H12-2 six-seed J-R1 drift (H200 minus H100) +0.80 pp [$-$0.32, +1.91], within 2.0 pp. \\
 12 & 12-25-2026 & 13 & 53/53 Sherlock cells verified PASS (Amendment 01 CPU rescore, 0/14 verdicts changed): C1 \texttt{stage\_sorted} $-$ \texttt{interleaved} (+10.12 pp strict EM) is NOT format-driven (lenient +10.02 pp, $k=8$ pass-rate +14.27 pp [+12.50, +16.04], $n=1{,}319$ item bootstrap confirms), while per-token gold NLL REVERSES ($-$0.464 nats [$-$0.571, $-$0.357], $p=0.03125$); same NLL reversal holds for staged replay in C4 and C6. \\
 13 & 12-26-2026 & 17 & 43/43 retained cells show conditional accuracy among valid boxed non-truncated outputs drops 49.77 pct to 38.27-43.04 pct (net -11.2 to -20.0 items/cell), compounded by format shift (plain non-boxed on 1e-6, hash-4 bleed-through on 5e-6 RL); staging reverses both. \\
-14 & 12-28-2026 & 14 & INTERIM 8/16 H100 cells complete (0 failed): interleaved lr=1e-6 (6/6) reaches 65.29 pct [64.19, 66.39] GSM8K (provisional H14-A2 vs stage\_sorted 5e-6 +8.40 pp [+7.93, +8.88], 6/6, p=0.03125, pending temporal anchor); equal-lr stage\_sorted 1e-6 (2/3) scores 67.17 and 64.90 pct (-2.05 pp on s1102, precluding 3/3 H14-A1). \\
-15 & 12-28-2026 & 15 & Wave-1/2 H100 readiness complete (Qwen2.5-3B 76.56 pct dev and Granite-3.3-2B 29.69 pct no\_bos passed 5/5; 4 non-Qwen models failed); INTERIM 4/26 measured cells: base\_3b 71.57/58.60 pct, interleaved\_3b (2/3) 73.24-73.54 pct GSM8K with -10.4 to -16.2 pp MATH-500 drop, base\_granite 19.48/19.00 pct; 6-cell stage\_sorted@1e-6 Part C frozen (941d06f). \\
-16 & 12-28-2026 & 16 & INTERIM 5/9 H100 cells complete (0 failed): stage\_sorted\_logged (3/3) scores 74.10 pct [73.81, 74.38] GSM8K (+0.66 pp vs Exp 04) with 72-80 pct rollout policy-NLL drop and k1 KL growth; holding lr=5e-6 solely inside RL (2/3) collapses GSM8K to 53.60 pct (-20.39 pp) and 0.53 pct (-73.54 pp) with M1 gold NLL exploding to 2.36-5.52 nats (terminal KL alone does not separate s1102). \\
+14 & 12-29-2026 & 16 & COMPLETE 9/9 H100 cells (0 failed): H16-1 (rl\_const\_lr) degrades 3/3 seeds (-20.39, -73.54, -13.34 pp; formal REFUTED\_OR\_INCONCLUSIVE by frozen CI rule due to collapse variance; ARC-Easy -11.11 pp; M1 NLL 2.36-5.52 nats); H16-2 (beta\_KL=0.02) CAUSAL NLL-DRIFT RESCUE MET (+0.349 nats [+0.262, +0.435], k1 KL -0.149, GSM8K -0.45 pp, Pareto bonus not met; exploratory MATH-500 +10.27 pp to 54.13 pct above base 45.20 pct). \\
+15 & 12-29-2026 & 14 & COMPLETE 16/16 H100 cells (0 failed): temporal anchor PASS (+1.29 pp <= 2.0 pp); confirmatory H14-A2 (n=6) CONFIRMED (+8.40 pp [+7.93, +8.88], 6/6, p=0.03125); 2nd-schedule H14-B (n=3) CONFIRMED (+9.60 pp [+5.31, +13.90] GSM8K, +8.07 pp MATH-500, +1.71 pp ARC-Easy); equal-lr 1e-6 H14-A1 (n=3) WEAKENED\_OR\_NULL (+1.09 pp [-5.65, +7.83], 2/3). \\
+16 & 12-29-2026 & 15 & Wave-1/2 H100 readiness complete (Qwen2.5-3B 76.56 pct dev and Granite-3.3-2B 29.69 pct no\_bos passed 5/5); INTERIM 7/26 measured cells (0 failed, 0 stage\_sorted yet): interleaved\_3b (3/3) reaches 73.26 pct GSM8K while dropping MATH-500 -13.53 pp below base\_3b (45.07 vs 58.60 pct); interleaved\_granite\_lr5e-6 (2/3) reaches 46.17-48.22 pct GSM8K (base 19.48 pct) with 72-80/401 RL steps; 57410840 queued. \\
 \bottomrule
 \end{longtable}
 
@@ -87,16 +87,16 @@
 \input{results/17_math500_drop_mechanism_audit_start_26Dec2026}
 
 \clearpage
-\section{Exp 14 (INTERIM 8/16) — Same-Hardware H100 Equal-LR Controls and Second Schedule}
-\ResultMeta{14}{14}{12-28-2026 10:42}{14_same_hardware_lr_schedule_and_mechanism_start_25Dec2026}
+\section{Exp 16 (COMPLETE 9/9) — Causal Isolation of Within-RL LR and Schulman k3 KL Anchoring}
+\ResultMeta{14}{16}{12-29-2026 01:12}{16_rl_mechanism_lr_kl_entropy_start_25Dec2026}
+\input{results/16_rl_mechanism_lr_kl_entropy_start_25Dec2026}
+
+\clearpage
+\section{Exp 14 (COMPLETE 16/16) — Same-Hardware H100 Equal-LR Controls and Second Schedule}
+\ResultMeta{15}{14}{12-29-2026 10:07}{14_same_hardware_lr_schedule_and_mechanism_start_25Dec2026}
 \input{results/14_same_hardware_lr_schedule_and_mechanism_start_25Dec2026}
 
 \clearpage
-\section{Exp 15 (Wave-1/2 COMPLETE; Measured INTERIM 4/26) — 2x Scale (Qwen2.5-3B) and Non-Qwen Family (Granite-3.3-2B)}
-\ResultMeta{15}{15}{12-28-2026 10:43}{15_second_family_and_scale_replication_start_25Dec2026}
+\section{Exp 15 (Wave-1/2 COMPLETE; Measured INTERIM 7/26) — 2x Scale (Qwen2.5-3B) and Non-Qwen Family (Granite-3.3-2B)}
+\ResultMeta{16}{15}{12-29-2026 10:08}{15_second_family_and_scale_replication_start_25Dec2026}
 \input{results/15_second_family_and_scale_replication_start_25Dec2026}
-
-\clearpage
-\section{Exp 16 (INTERIM 5/9) — Causal Isolation of Within-RL LR and Schulman k3 KL Anchoring}
-\ResultMeta{16}{16}{12-28-2026 10:44}{16_rl_mechanism_lr_kl_entropy_start_25Dec2026}
-\input{results/16_rl_mechanism_lr_kl_entropy_start_25Dec2026}

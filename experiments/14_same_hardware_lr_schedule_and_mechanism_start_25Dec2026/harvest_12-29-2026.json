@@ -1,0 +1,950 @@
+{
+  "cells": {
+    "anchor_stage_sorted_s1101": {
+      "all_complete": true,
+      "arc_e": 66.75084175084174,
+      "arc_e_n": 2376,
+      "arc_e_raw": 73.9057239057239,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 2050394,
+          "informative_groups": 763,
+          "optimizer_steps": 369,
+          "rollouts": 12832,
+          "target_tokens": 1106602,
+          "tokens": 2569296,
+          "updates": 401,
+          "zero_variance_groups": 841
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 73.84382107657316,
+      "gsm8k_n": 1319,
+      "math500": 45.2,
+      "math500_n": 500,
+      "mmlu": 60.810425865261365,
+      "mmlu_n": 14042,
+      "pref": 47.95969773299748,
+      "pref_n": 1985,
+      "wall_s": 3017.9052563459845,
+      "work_total": 28826440,
+      "wt": 2.1069887282398017
+    },
+    "interleaved_lr1e-6_s1101": {
+      "all_complete": true,
+      "arc_e": 74.91582491582491,
+      "arc_e_n": 2376,
+      "arc_e_raw": 76.22053872053873,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1326810,
+          "informative_groups": 1258,
+          "optimizer_steps": 401,
+          "rollouts": 12832,
+          "target_tokens": 1056872,
+          "tokens": 3556440,
+          "updates": 401,
+          "zero_variance_groups": 346
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 64.5185746777862,
+      "gsm8k_n": 1319,
+      "math500": 37.6,
+      "math500_n": 500,
+      "mmlu": 60.9172482552343,
+      "mmlu_n": 14042,
+      "pref": 47.90931989924434,
+      "pref_n": 1985,
+      "wall_s": 2773.9299244490685,
+      "work_total": 31138784,
+      "wt": 2.122049352216309
+    },
+    "interleaved_lr1e-6_s1102": {
+      "all_complete": true,
+      "arc_e": 75.33670033670033,
+      "arc_e_n": 2376,
+      "arc_e_raw": 76.97811447811448,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1337491,
+          "informative_groups": 1236,
+          "optimizer_steps": 399,
+          "rollouts": 12832,
+          "target_tokens": 1057835,
+          "tokens": 3699280,
+          "updates": 401,
+          "zero_variance_groups": 368
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 66.94465504169825,
+      "gsm8k_n": 1319,
+      "math500": 36.199999999999996,
+      "math500_n": 500,
+      "mmlu": 60.78193989460191,
+      "mmlu_n": 14042,
+      "pref": 47.95969773299748,
+      "pref_n": 1985,
+      "wall_s": 2918.6775154360803,
+      "work_total": 31776520,
+      "wt": 2.1219814859313204
+    },
+    "interleaved_lr1e-6_s1103": {
+      "all_complete": true,
+      "arc_e": 75.42087542087542,
+      "arc_e_n": 2376,
+      "arc_e_raw": 76.17845117845118,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1308281,
+          "informative_groups": 1234,
+          "optimizer_steps": 400,
+          "rollouts": 12832,
+          "target_tokens": 1032958,
+          "tokens": 3512904,
+          "updates": 401,
+          "zero_variance_groups": 370
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 64.44275966641395,
+      "gsm8k_n": 1319,
+      "math500": 38.2,
+      "math500_n": 500,
+      "mmlu": 60.931491240564014,
+      "mmlu_n": 14042,
+      "pref": 47.95969773299748,
+      "pref_n": 1985,
+      "wall_s": 2750.9344404910225,
+      "work_total": 30933872,
+      "wt": 2.1220180868646996
+    },
+    "interleaved_lr1e-6_s1104": {
+      "all_complete": true,
+      "arc_e": 75.12626262626263,
+      "arc_e_n": 2376,
+      "arc_e_raw": 76.5993265993266,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1329709,
+          "informative_groups": 1222,
+          "optimizer_steps": 400,
+          "rollouts": 12832,
+          "target_tokens": 1019216,
+          "tokens": 3500504,
+          "updates": 401,
+          "zero_variance_groups": 382
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 64.3669446550417,
+      "gsm8k_n": 1319,
+      "math500": 37.2,
+      "math500_n": 500,
+      "mmlu": 60.817547357926216,
+      "mmlu_n": 14042,
+      "pref": 47.95969773299748,
+      "pref_n": 1985,
+      "wall_s": 2890.800367468968,
+      "work_total": 31154400,
+      "wt": 2.1219578380990414
+    },
+    "interleaved_lr1e-6_s1105": {
+      "all_complete": true,
+      "arc_e": 75.25252525252525,
+      "arc_e_n": 2376,
+      "arc_e_raw": 76.64141414141415,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1321688,
+          "informative_groups": 1239,
+          "optimizer_steps": 401,
+          "rollouts": 12832,
+          "target_tokens": 1037710,
+          "tokens": 3371064,
+          "updates": 401,
+          "zero_variance_groups": 365
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 66.03487490523123,
+      "gsm8k_n": 1319,
+      "math500": 39.4,
+      "math500_n": 500,
+      "mmlu": 60.86739780658026,
+      "mmlu_n": 14042,
+      "pref": 47.95969773299748,
+      "pref_n": 1985,
+      "wall_s": 3108.521498873015,
+      "work_total": 30531872,
+      "wt": 2.122189351260087
+    },
+    "interleaved_lr1e-6_s1106": {
+      "all_complete": true,
+      "arc_e": 75.67340067340066,
+      "arc_e_n": 2376,
+      "arc_e_raw": 76.89393939393939,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1356022,
+          "informative_groups": 1263,
+          "optimizer_steps": 399,
+          "rollouts": 12832,
+          "target_tokens": 1087695,
+          "tokens": 3996280,
+          "updates": 401,
+          "zero_variance_groups": 341
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 65.42835481425323,
+      "gsm8k_n": 1319,
+      "math500": 38.6,
+      "math500_n": 500,
+      "mmlu": 60.88164079190999,
+      "mmlu_n": 14042,
+      "pref": 47.90931989924434,
+      "pref_n": 1985,
+      "wall_s": 3593.4102439240087,
+      "work_total": 32951872,
+      "wt": 2.1221445689438228
+    },
+    "interleaved_sched2_s1101": {
+      "all_complete": true,
+      "arc_e": 70.87542087542089,
+      "arc_e_n": 2376,
+      "arc_e_raw": 75.92592592592592,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 512,
+          "optimizer_steps": 128,
+          "target_tokens": 268615,
+          "tokens": 751464,
+          "updates": 128
+        },
+        "pt": {
+          "examples": 4608,
+          "optimizer_steps": 576,
+          "target_tokens": 4576894,
+          "tokens": 4718592,
+          "updates": 576
+        },
+        "rl": {
+          "examples": 1276,
+          "generated_tokens": 1024713,
+          "informative_groups": 968,
+          "optimizer_steps": 318,
+          "rollouts": 10208,
+          "target_tokens": 790375,
+          "tokens": 2555464,
+          "updates": 319,
+          "zero_variance_groups": 308
+        },
+        "sft": {
+          "examples": 2048,
+          "optimizer_steps": 256,
+          "target_tokens": 187104,
+          "tokens": 535664,
+          "updates": 256
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 62.69901440485216,
+      "gsm8k_n": 1319,
+      "math500": 35.6,
+      "math500_n": 500,
+      "mmlu": 60.56117362199117,
+      "mmlu_n": 14042,
+      "pref": 48.211586901763226,
+      "pref_n": 1985,
+      "wall_s": 2268.2975065479986,
+      "work_total": 30076904,
+      "wt": 2.096143979032744
+    },
+    "interleaved_sched2_s1102": {
+      "all_complete": true,
+      "arc_e": 70.95959595959596,
+      "arc_e_n": 2376,
+      "arc_e_raw": 75.58922558922558,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 512,
+          "optimizer_steps": 128,
+          "target_tokens": 268615,
+          "tokens": 751464,
+          "updates": 128
+        },
+        "pt": {
+          "examples": 4608,
+          "optimizer_steps": 576,
+          "target_tokens": 4576894,
+          "tokens": 4718592,
+          "updates": 576
+        },
+        "rl": {
+          "examples": 1276,
+          "generated_tokens": 1040594,
+          "informative_groups": 974,
+          "optimizer_steps": 319,
+          "rollouts": 10208,
+          "target_tokens": 790926,
+          "tokens": 2426464,
+          "updates": 319,
+          "zero_variance_groups": 302
+        },
+        "sft": {
+          "examples": 2048,
+          "optimizer_steps": 256,
+          "target_tokens": 187104,
+          "tokens": 535664,
+          "updates": 256
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 64.13949962092495,
+      "gsm8k_n": 1319,
+      "math500": 36.199999999999996,
+      "math500_n": 500,
+      "mmlu": 60.710724967953276,
+      "mmlu_n": 14042,
+      "pref": 48.060453400503775,
+      "pref_n": 1985,
+      "wall_s": 2614.5545552730327,
+      "work_total": 29580720,
+      "wt": 2.096060077998876
+    },
+    "interleaved_sched2_s1103": {
+      "all_complete": true,
+      "arc_e": 69.82323232323232,
+      "arc_e_n": 2376,
+      "arc_e_raw": 75.63131313131312,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 512,
+          "optimizer_steps": 128,
+          "target_tokens": 268615,
+          "tokens": 751464,
+          "updates": 128
+        },
+        "pt": {
+          "examples": 4608,
+          "optimizer_steps": 576,
+          "target_tokens": 4576894,
+          "tokens": 4718592,
+          "updates": 576
+        },
+        "rl": {
+          "examples": 1276,
+          "generated_tokens": 1013505,
+          "informative_groups": 955,
+          "optimizer_steps": 318,
+          "rollouts": 10208,
+          "target_tokens": 756664,
+          "tokens": 2336992,
+          "updates": 319,
+          "zero_variance_groups": 321
+        },
+        "sft": {
+          "examples": 2048,
+          "optimizer_steps": 256,
+          "target_tokens": 187104,
+          "tokens": 535664,
+          "updates": 256
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 62.62319939347991,
+      "gsm8k_n": 1319,
+      "math500": 35.8,
+      "math500_n": 500,
+      "mmlu": 60.35465033471016,
+      "mmlu_n": 14042,
+      "pref": 48.01007556675063,
+      "pref_n": 1985,
+      "wall_s": 2487.6061428689864,
+      "work_total": 29235472,
+      "wt": 2.0961614081006306
+    },
+    "stage_sorted_lr1e-6_s1101": {
+      "all_complete": true,
+      "arc_e": 72.43265993265993,
+      "arc_e_n": 2376,
+      "arc_e_raw": 76.26262626262627,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1276187,
+          "informative_groups": 1133,
+          "optimizer_steps": 398,
+          "rollouts": 12832,
+          "target_tokens": 940844,
+          "tokens": 2881088,
+          "updates": 401,
+          "zero_variance_groups": 471
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 67.17210007581501,
+      "gsm8k_n": 1319,
+      "math500": 39.0,
+      "math500_n": 500,
+      "mmlu": 60.9172482552343,
+      "mmlu_n": 14042,
+      "pref": 47.80856423173804,
+      "pref_n": 1985,
+      "wall_s": 2883.0402921020286,
+      "work_total": 28603864,
+      "wt": 2.116731899939148
+    },
+    "stage_sorted_lr1e-6_s1102": {
+      "all_complete": true,
+      "arc_e": 72.97979797979798,
+      "arc_e_n": 2376,
+      "arc_e_raw": 75.92592592592592,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1272279,
+          "informative_groups": 1157,
+          "optimizer_steps": 399,
+          "rollouts": 12832,
+          "target_tokens": 959017,
+          "tokens": 2820184,
+          "updates": 401,
+          "zero_variance_groups": 447
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 64.89764973464746,
+      "gsm8k_n": 1319,
+      "math500": 38.800000000000004,
+      "math500_n": 500,
+      "mmlu": 60.760575416607324,
+      "mmlu_n": 14042,
+      "pref": 47.858942065491185,
+      "pref_n": 1985,
+      "wall_s": 2843.991404874949,
+      "work_total": 28222112,
+      "wt": 2.1167975659080627
+    },
+    "stage_sorted_lr1e-6_s1103": {
+      "all_complete": true,
+      "arc_e": 73.1902356902357,
+      "arc_e_n": 2376,
+      "arc_e_raw": 76.01010101010101,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1306195,
+          "informative_groups": 1199,
+          "optimizer_steps": 399,
+          "rollouts": 12832,
+          "target_tokens": 1011492,
+          "tokens": 3232880,
+          "updates": 401,
+          "zero_variance_groups": 405
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 67.09628506444277,
+      "gsm8k_n": 1319,
+      "math500": 39.2,
+      "math500_n": 500,
+      "mmlu": 60.78906138726678,
+      "mmlu_n": 14042,
+      "pref": 47.758186397984886,
+      "pref_n": 1985,
+      "wall_s": 2637.287816136959,
+      "work_total": 29869832,
+      "wt": 2.1168192653049944
+    },
+    "stage_sorted_sched2_s1101": {
+      "all_complete": true,
+      "arc_e": 72.18013468013467,
+      "arc_e_n": 2376,
+      "arc_e_raw": 75.7996632996633,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 512,
+          "optimizer_steps": 128,
+          "target_tokens": 268615,
+          "tokens": 751464,
+          "updates": 128
+        },
+        "pt": {
+          "examples": 4608,
+          "optimizer_steps": 576,
+          "target_tokens": 4576894,
+          "tokens": 4718592,
+          "updates": 576
+        },
+        "rl": {
+          "examples": 1276,
+          "generated_tokens": 1395439,
+          "informative_groups": 689,
+          "optimizer_steps": 297,
+          "rollouts": 10208,
+          "target_tokens": 823215,
+          "tokens": 2111424,
+          "updates": 319,
+          "zero_variance_groups": 587
+        },
+        "sft": {
+          "examples": 2048,
+          "optimizer_steps": 256,
+          "target_tokens": 187104,
+          "tokens": 535664,
+          "updates": 256
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 72.63078089461713,
+      "gsm8k_n": 1319,
+      "math500": 44.0,
+      "math500_n": 500,
+      "mmlu": 60.64663153396952,
+      "mmlu_n": 14042,
+      "pref": 47.758186397984886,
+      "pref_n": 1985,
+      "wall_s": 2477.191771120066,
+      "work_total": 29125456,
+      "wt": 2.0989925057720544
+    },
+    "stage_sorted_sched2_s1102": {
+      "all_complete": true,
+      "arc_e": 71.96969696969697,
+      "arc_e_n": 2376,
+      "arc_e_raw": 76.0942760942761,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 512,
+          "optimizer_steps": 128,
+          "target_tokens": 268615,
+          "tokens": 751464,
+          "updates": 128
+        },
+        "pt": {
+          "examples": 4608,
+          "optimizer_steps": 576,
+          "target_tokens": 4576894,
+          "tokens": 4718592,
+          "updates": 576
+        },
+        "rl": {
+          "examples": 1276,
+          "generated_tokens": 1299998,
+          "informative_groups": 749,
+          "optimizer_steps": 299,
+          "rollouts": 10208,
+          "target_tokens": 812464,
+          "tokens": 2183456,
+          "updates": 319,
+          "zero_variance_groups": 527
+        },
+        "sft": {
+          "examples": 2048,
+          "optimizer_steps": 256,
+          "target_tokens": 187104,
+          "tokens": 535664,
+          "updates": 256
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 71.87263078089462,
+      "gsm8k_n": 1319,
+      "math500": 44.0,
+      "math500_n": 500,
+      "mmlu": 60.810425865261365,
+      "mmlu_n": 14042,
+      "pref": 47.95969773299748,
+      "pref_n": 1985,
+      "wall_s": 2295.2132177699823,
+      "work_total": 29255280,
+      "wt": 2.0981028971416555
+    },
+    "stage_sorted_sched2_s1103": {
+      "all_complete": true,
+      "arc_e": 72.64309764309765,
+      "arc_e_n": 2376,
+      "arc_e_raw": 75.88383838383838,
+      "code_commit": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "exposure": {
+        "dpo": {
+          "examples": 512,
+          "optimizer_steps": 128,
+          "target_tokens": 268615,
+          "tokens": 751464,
+          "updates": 128
+        },
+        "pt": {
+          "examples": 4608,
+          "optimizer_steps": 576,
+          "target_tokens": 4576894,
+          "tokens": 4718592,
+          "updates": 576
+        },
+        "rl": {
+          "examples": 1276,
+          "generated_tokens": 1261759,
+          "informative_groups": 682,
+          "optimizer_steps": 298,
+          "rollouts": 10208,
+          "target_tokens": 740133,
+          "tokens": 1873984,
+          "updates": 319,
+          "zero_variance_groups": 594
+        },
+        "sft": {
+          "examples": 2048,
+          "optimizer_steps": 256,
+          "target_tokens": 187104,
+          "tokens": 535664,
+          "updates": 256
+        }
+      },
+      "gpu": {
+        "bf16_matmul_ok": true,
+        "bf16_supported": true,
+        "capability": "9.0",
+        "name": "NVIDIA H100 80GB HBM3",
+        "total_memory_gb": 79.1
+      },
+      "gsm8k": 73.76800606520091,
+      "gsm8k_n": 1319,
+      "math500": 43.8,
+      "math500_n": 500,
+      "mmlu": 60.69648198262356,
+      "mmlu_n": 14042,
+      "pref": 47.90931989924434,
+      "pref_n": 1985,
+      "wall_s": 2147.714785587974,
+      "work_total": 28030480,
+      "wt": 2.0978878769175258
+    }
+  },
+  "exp": "exp14",
+  "incomplete": []
+}
