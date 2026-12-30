@@ -1,9 +1,9 @@
 # Exp 15: Second Model Family & Larger-Scale Replication (start 12-25-2026)
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/15_second_family_and_scale_replication_start_25Dec2026/README.md>
-**TLDR:** Closes the primary external-validity limitation (single 1.5B Qwen model) by probing H100-safe ungated Apache-2.0 base models (`allenai/OLMo-2-0425-1B`, `HuggingFaceTB/SmolLM2-1.7B`, and `Qwen/Qwen2.5-3B`) under hardened readiness gates (worst-case DPO `8x1024` & RL `32x1024`/`32x1536` VRAM, non-Qwen BOS ablation, production stop strings, `dev_gsm8k >= 10%`, `rl_informative >= 25%`) before freezing `PREREG.md` (with dev-split LR selection and `n = 6` for `replay` vs `jr1`).
+**As of 12-30-2026.** We test whether staging the same scheduled examples instead of interleaving them improves reasoning on Qwen2.5-3B and Granite-3.3-2B. The six paired comparisons use three seeds each. They test ordering and learning rate. The six-method replay benchmark remains specific to Qwen2.5-1.5B.
 
-**Project goal link:** This experiment tests whether the paper's core findings (no joint method beats staged replay; `stage_sorted` outperforms `interleaved` on matched microbatches) generalize to a second pretrained model family and/or larger model scale.
+The [original plan](PREREG.md), [second-family selection](AMENDMENT_01.md) and [low-rate staged controls](AMENDMENT_02.md) define 26 cells. The [Wave 3 dispatch plan](wave3/PREREG.md) covers the ten tasks that had never been submitted as of the first queue check. Use [results](results.md) for measured evidence and the [checkpoint](CKPT_exp15.md) for current queue status.
 
 Files:
 - [`readiness_exp15.py`](readiness_exp15.py) — hardened H100 readiness probe (worst-case RL/DPO VRAM, BOS ablation, explicit readiness thresholds).
