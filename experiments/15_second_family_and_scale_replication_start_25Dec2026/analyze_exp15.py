@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 CODE = "22e2a426a4bd40fa83e825f0b0d498af9a300ba0"
+GPU = "NVIDIA H100 80GB HBM3"  # Sherlock H100_SXM5, as recorded by all initial cells
 SEEDS = (1101, 1102, 1103)
 T975_DF2 = 4.302652729911275
 # The frozen evaluator leaves expected_n null on WikiText and UltraFeedback.
@@ -137,7 +138,7 @@ def analyze(runs_root: Path, seeds: list[int]) -> dict[str, Any]:
             suite = "full_000" if seed is None else "full_100"
             summary = json.loads((cell / "eval" / suite / "summary.json").read_text())
             env = json.loads((cell / "env.json").read_text())
-            if env["code_commit"] != CODE or "H100" not in env["gpu"]["name"]:
+            if env["code_commit"] != CODE or env["gpu"]["name"] != GPU:
                 raise ValueError("wrong code or accelerator")
             metrics = _metrics(summary)
             training = {}

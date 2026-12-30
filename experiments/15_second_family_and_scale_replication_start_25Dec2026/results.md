@@ -1,9 +1,13 @@
 # Exp 15 Results: 2× Scale Replication (`Qwen/Qwen2.5-3B`) & Non-Qwen Family (`ibm-granite/granite-3.3-2b-base`)
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/15_second_family_and_scale_replication_start_25Dec2026/results.md>
+[Results and assessment on Google Docs (12-30-2026)](https://docs.google.com/document/d/1_-WwnjbwOwxdzKnc4LbVWBdavDkfL4Qq6X9RZNJ4UMc/edit)
+
 **As of 12-30-2026.** Interim. Part A has 4/7 complete, Part B 3/13 and Part C 0/6. Overall 7/26 complete, 0 failed, 0 staged-order outcomes and 0/6 paired comparisons available. The [validated harvest](wave3/validated_12-30-2026.json) agrees with the [12-29-2026 snapshot](interim_harvest_12-29-2026.json). Both development screens are complete.
 
 ## Queue as of 12-30-2026
+
+The [submission and queue receipts](wave3/queue_12-30-2026.csv) show the four newly accepted Qwen tasks and the full 100/100 allocation of queue slots at 21:23 UTC. Each accepted array is expanded to its individual tasks.
 
 | Part | Complete | Accepted and unfinished | Still unsubmitted |
 |---|---:|---|---|
@@ -12,6 +16,8 @@
 | C | 0/6 | 57510360_3–5 | C0–2 |
 
 Of the 19 unfinished tasks, 13 are pending and 6 are unsubmitted. The next block is Granite interleaved at 1e-6, followed by Granite staged at 1e-6. Each requests one H100 SXM5, eight CPUs, 96 GB host memory and up to six hours. The readiness probe used up to 56.44 GB of GPU memory for Granite and 64.57 GB for Qwen. No inference server or persistent GPU process is required.
+
+**Wall-time deviation.** Part B [Amendment 01](AMENDMENT_01.md) specifies 3 h 30 min. The pinned Part B batch file specifies six hours. The [Wave 3 plan](wave3/PREREG.md) fixed four hours for Qwen and six hours for Granite per attempt before submission. The two completed Granite training allocations used 5 h 25 min and 5 h 34 min. These time limits change the opportunity to finish, while all measured cells keep the original work and evaluation requirements.
 
 ## 1. Wave-1 Readiness Gate Results (`57098450`, `NVIDIA H100 80GB HBM3`, [`readiness_wave1_summary.json`](readiness_wave1_summary.json))
 
@@ -51,7 +57,7 @@ Of the 19 unfinished tasks, 13 are pending and 6 are unsubmitted. The next block
 ## Wave 3 audit (12-30-2026)
 
 - The [Slurm accounting snapshot](wave3/accounting_12-30-2026.csv) covers 16/16 Experiment 14 cells (20.831 H100 hours), 7/26 Experiment 15 cells (17.582 hours) and 9/9 Experiment 16 cells (17.514 hours). These are elapsed allocation hours for the measured arrays, excluding readiness jobs and queue time. Experiment 16 includes both the timeout of 57077556_5 and the successful resumed evaluation 57375954_5. No completed cell was repeated.
-- The [live validation](wave3/validated_12-30-2026.json) returned 7 complete cells, 19 missing completion markers, zero invalid completed records and 0/6 estimable contrasts. The seven rows agree with the prior harvest on all metrics and realized exposures. The validator checks the H100, deployment identifier, completion markers, six benchmark denominators, seed, order, schedule, configuration, precision and per-objective update counts for trained cells. Neither a summary file alone nor a shortened seed list can trigger a verdict.
+- The [live validation](wave3/validated_12-30-2026.json) returned 7 complete cells, 19 missing completion markers, zero invalid completed records and 0/6 estimable contrasts. The repeat harvest at 21:23 UTC (bridge run 52842828520) reproduced the full JSON byte for byte with the stricter NVIDIA H100 80GB HBM3 name check. The seven rows agree with the prior harvest on all metrics and realized exposures. The validator checks the H100, deployment identifier, completion markers, six benchmark denominators, seed, order, schedule, configuration, precision and per-objective update counts for trained cells. Neither a summary file alone nor a shortened seed list can trigger a verdict.
 - With 96/100 slots occupied at 21:07 UTC, the scheduler accepted the last low-rate interleaved Qwen seed and three staged Qwen seeds. Each requests one H100 for at most four hours per attempt. See the [original dispatch scope](wave3/PREREG.md) and [checkpoint](CKPT_exp15.md). A submission is not a result.
 - The four training objectives account for 352 pretraining, 326 supervised, 200 preference and 401 reinforcement learning batches per completed training run. Identical input schedules can yield different numbers of optimizer updates. Read the per-cell exposure records before attributing a difference to a mechanism.
 

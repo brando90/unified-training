@@ -47,7 +47,7 @@
     \icmlcorrespondingauthor{Anonymous Author}{anonymous@example.com}
   \fi
 
-  \icmlkeywords{Post-Training, Continual Training, Reinforcement Learning, Data Mixing, Pre-Registered Negative Result}
+  \icmlkeywords{Post-Training, Continual Training, Reinforcement Learning, Data Mixing, Staged Replay}
 
   \vskip 0.3in
 ]
@@ -55,21 +55,13 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-% CS197 move 1 - Motivation. Short continual training offers many ways to spend a fixed budget.
-Can one joint training run replace staged post-training without sacrificing reasoning accuracy?
-% CS197 move 2 - Assumption. Exp 03 tests how the baseline changes the answer.
-An apparent advantage over sequential training may depend on whether later stages revisit pretraining data.
-% CS197 move 3 - Alternative. The matched-work and matched-order estimands differ.
-We separate the choice of training method from the order of training examples.
-% CS197 move 4 - Design. Exp 03, Table 1.
-On Qwen2.5-1.5B, we compare six methods across six paired seeds at equal work, combining pretraining, supervised fine-tuning, preference optimization and reinforcement learning.
-% CS197 move 5a - Evidence. Exp 03 paired differences against sequential and replay.
-The J-R1 controller gains 2.91 percentage points on GSM8K over sequential training but trails staged training with 20\% pretraining replay by 2.14 points.
-% CS197 move 5b - Evidence. Table 1, Exp 03 paired seed interval.
-Replay has the highest mean accuracy, though the difference for the strongest joint method, Aioli, is uncertain ($-0.61$ points, 95\% paired interval $[-2.77,+1.56]$).
-% CS197 move 5c - Evidence. Experiments 04 and 08, Figure 1. Exp 14 equal-rate control.
-In a separate test, staging the same 1{,}279 microbatches improves accuracy over interleaving by 10.12 points at a peak learning rate of $5\times10^{-6}$, but the difference is inconclusive at $10^{-6}$.
-% CS197 move 6 - Implication. Restrict the conclusion to this training regime.
+Can joint training replace staged post-training without sacrificing reasoning accuracy?
+We compare six methods on Qwen2.5-1.5B across six paired seeds at equal work, combining pretraining, supervised fine-tuning, preference optimization and reinforcement learning.
+On GSM8K, the J-R1 controller gains 2.91 percentage points over sequential training but trails staged training with 20\% pretraining replay by 2.14 points.
+Replay has the highest mean. The strongest joint method, Aioli, trails by 0.61 points (95\% paired interval $[-2.77,+1.56]$).
+A secondary analysis resampling seeds and questions still allows a two-point gain for Aioli (99\% interval $[-3.78,+2.40]$).
+In a separate comparison, staging the same 1{,}279 microbatches improves accuracy over interleaving by 10.12 points at a peak learning rate of $5\times10^{-6}$ (99\% interval $[+6.61,+13.34]$).
+The difference is inconclusive at $10^{-6}$.
 These results support using replay as a baseline and testing ordering at matched learning rates in short continual training.
 \end{abstract}
 
@@ -82,7 +74,8 @@ We test that hypothesis under pre-registration with matched work (Exp~03; Exp~10
 \item A six-method, six-seed work-matched comparison on Qwen2.5-1.5B~\citep{qwen2024qwen25} with frozen configurations and four pre-registered pass criteria (\S\ref{sec:exp03}).
 \item Microbatch-matched ordering tests isolating stage ordering from data exposure (Exps~04 and 08, confirmatory pooled $n=6$), plus ``RL last'' probes (Exp~07; \S\ref{sec:order}--\ref{sec:exp07}).
 \item Learning-rate-matched and same-hardware controls (Exps~10 and 12; \S\ref{sec:exp10}), continuous-metric and $k=8$ sampled re-evaluation of all 52 retained checkpoints plus an 8-shot base control (Exp~13; \S\ref{sec:exp13}), and a 43-cell mechanistic audit of MATH-500 degradation (Exp~17; \S\ref{sec:exp17}).
-\item Two completed H100 mechanism studies---same-hardware equal-lr controls and second-schedule generalization (Exp~14, 16/16 complete) and causal within-RL lr and KL anchoring (Exp~16, 9/9 complete)---explaining why staging wins under a shared cosine clock (\S\ref{sec:exp14_16}), plus strictly interim readouts from an active 2$\times$-scale and non-Qwen study (Exp~15, 7/26; \S\ref{sec:exp15}) and explicit scope boundaries (\S\ref{sec:limits}).
+\item H100 tests of how learning rate, schedule and KL anchoring affect the ordering result (Exp~14, 16/16 and Exp~16, 9/9, \S\ref{sec:exp14_16}). These probe possible mechanisms. Cross-model comparisons remain open (Exp~15, 7/26, \S\ref{sec:exp15}).
+\item A secondary analysis of how large a gain over replay remains plausible when both training seeds and questions vary (Exp~18, \S\ref{sec:exp18}).
 \end{enumerate}
 
 \section{Related Work}\label{sec:related}
@@ -280,7 +273,7 @@ For each contrast we formed a matrix of paired correctness differences with one 
 Each of 20,000 bootstrap draws resamples six columns and 1,319 rows independently with replacement, retaining the same rows across seeds and the same columns across questions.
 We use the 0.5th and 99.5th percentiles, allocating 0.05 across five contrasts by Bonferroni for nominal 95\% simultaneous coverage.
 All 42 original prediction files matched the earlier audit by hash and correct count.
-With only six seeds, coverage is approximate. Resampling both dimensions can overstate variation from seed-by-question interactions.
+With only six seeds, actual coverage may fall below or exceed nominal coverage. Resampling both dimensions can overstate variation from seed-by-question interactions.
 
 We asked whether every joint method's upper endpoint falls below $+2$\pp\ relative to replay.
 This threshold borrows the scale of Exp~03's gain criterion against the untouched model. Applying it to replay is a new sensitivity check.
@@ -317,14 +310,14 @@ These results apply to short continual training with a shared cosine schedule.
 A comparison across model families requires the staged runs in Exp~15, and testing replay itself across families would require a separate work-matched study.
 
 \section*{Impact Statement}
-This paper presents a pre-registered empirical study of multi-objective language model post-training schedules on public reasoning and general-capability benchmarks. Its goal is to advance scientific understanding of training-stage ordering and optimization stability, reducing wasted compute on ineffective joint schedules. There are no direct societal risks beyond those standard to general-purpose language model training research.
+This study examines how post-training choices affect reasoning accuracy and retention on public benchmarks. A schedule that improves one score can reduce another. Evaluating several capabilities before deployment may help identify such regressions. The study uses existing language models and does not assess the safety of their outputs.
 
 \ifdefined\icmlpreprint
 \section*{Reproducibility and Release Notes}
 Code, frozen protocols, configurations, per-cell aggregate receipts, and hash-pinned recomputation scripts (\texttt{experiments/09\_*/verify\_verdict.py}, \texttt{paper/verify\_paper\_numbers.py}, \texttt{paper/robustness\_checks.py}) are at \url{https://github.com/brando90/unified-training}. \todo{tag a release; scrub cluster paths before an SDR deposit}.
 \else
 \section*{Reproducibility}
-Frozen protocols, configurations, aggregate cell receipts, and hash-pinned verification scripts (\texttt{verify\_verdict.py}, \texttt{verify\_paper\_numbers.py}, \texttt{robustness\_checks.py}) document the original comparisons. The secondary resampling analysis uses aggregate counts of paired correctness patterns and requires no model inference.
+The analysis uses frozen protocols, configurations and aggregate cell records. The script \texttt{verify\_paper\_numbers.py} checks the reported comparisons against the original summaries. For Exp~18, \texttt{verify\_numbers.py} can reproduce all bootstrap draws from aggregate counts of paired correctness patterns without further inference.
 \fi
 
 \bibliography{refs}

@@ -16,17 +16,7 @@ Readiness jobs 57098450 and 57105580 completed. The original freezes were ac3883
 ## Stuck / blocked
 The gpu partition has a 100-task per-user limit. No submitted task should be duplicated.
 
-**As of 12-30-2026.** Interim. Part A has 4/7 complete, Part B 3/13 and Part C 0/6. Overall 7/26 complete, 0 failed, 0 staged-order outcomes and 0/6 paired comparisons available. The [validated harvest](wave3/validated_12-30-2026.json) agrees with the [12-29-2026 snapshot](interim_harvest_12-29-2026.json). Both development screens are complete.
-
-## Queue as of 12-30-2026
-
-| Part | Complete | Accepted and unfinished | Still unsubmitted |
-|---|---:|---|---|
-| A | 4/7 | 57105555_4–6 | None |
-| B | 3/13 | 57225917_3–5, 57324367_6, 57410840_10–11, 57510356_12 | B7–9 |
-| C | 0/6 | 57510360_3–5 | C0–2 |
-
-Of the 19 unfinished tasks, 13 are pending and 6 are unsubmitted. The next block is Granite interleaved at 1e-6, followed by Granite staged at 1e-6. Each requests one H100 SXM5, eight CPUs, 96 GB host memory and up to six hours. The readiness probe used up to 56.44 GB of GPU memory for Granite and 64.57 GB for Qwen. No inference server or persistent GPU process is required.
+At 21:23 UTC the [queue receipts](wave3/queue_12-30-2026.csv) showed all 100 slots occupied. Of 26 planned cells, 7 finished and 13 were pending (57105555_4–6, 57225917_3–5, 57324367_6, 57410840_10–11, 57510356_12 and 57510360_3–5). Granite B7–9 and C0–2 are still unsubmitted. There are no staged outcomes or complete comparisons. See the [full queue by part](results.md#queue-as-of-12-30-2026) and wall-time deviation.
 
 ## Next steps
 [p 10/10] Harvest the staged runs and reconcile all 26 slots before drawing a cross-model conclusion. The [dispatcher](wave3/queue_exp15.py) can admit only untouched tasks under the cap.

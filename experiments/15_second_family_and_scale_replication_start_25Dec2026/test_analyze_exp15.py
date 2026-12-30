@@ -19,7 +19,7 @@ def _cell(root, arm, seed=None, correct=600):
     summary["arc_easy"]["acc_raw"] = 0.75
     summary["wikitext"].update(nll_per_token=2.1, tokens=12000, correct=None, acc=None)
     (path / "summary.json").write_text(json.dumps(summary))
-    (cell / "env.json").write_text(json.dumps({"code_commit": A.CODE, "gpu": {"name": "NVIDIA H100"}}))
+    (cell / "env.json").write_text(json.dumps({"code_commit": A.CODE, "gpu": {"name": "NVIDIA H100 80GB HBM3"}}))
     if seed is not None:
         order = "stage_sorted" if arm.startswith("stage_sorted_") else "interleaved"
         cfg = arm.removeprefix(order + "_")
@@ -130,7 +130,8 @@ def test_missing_receipt_or_bad_json_and_base_marker(tmp_path):
 
 def test_full_cell_requires_matching_hardware_and_code(tmp_path):
     cell = _cell(tmp_path, "base_3b")
-    for gpu, code in (("H200", A.CODE), ("H100", "wrong")):
+    for gpu, code in (("H200", A.CODE), ("NVIDIA H100 PCIe", A.CODE),
+                      ("NVIDIA H100 NVL", A.CODE), (A.GPU, "wrong")):
         (cell / "env.json").write_text(json.dumps({"code_commit": code, "gpu": {"name": gpu}}))
         res = A.analyze(tmp_path, list(A.SEEDS))
         assert res["ledger"][cell.name]["status"] == "invalid"

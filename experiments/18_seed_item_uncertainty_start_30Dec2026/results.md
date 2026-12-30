@@ -2,6 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/18_seed_item_uncertainty_start_30Dec2026/results.md>
 
+[Results and assessment on Google Docs (12-30-2026)](https://docs.google.com/document/d/1_-WwnjbwOwxdzKnc4LbVWBdavDkfL4Qq6X9RZNJ4UMc/edit)
+
 **As of 12-30-2026.** The data still allow Aioli to improve on replay by two percentage points on Grade School Math 8K (GSM8K). All four joint methods have lower observed means. All four adjusted intervals include zero. The separate comparison of staging with interleaving remains positive.
 
 ## What changed
@@ -24,7 +26,7 @@ The outcome is greedy exact-match test accuracy in percentage points, left minus
 
 **Ordering.** The adjusted lower endpoint is +6.61 points. This passes the separate positive-lower-bound criterion for staging at a peak learning rate of 5e-6. This result concerns a single schedule on Qwen2.5-1.5B. Changing the order changes when each objective receives updates under the shared learning-rate schedule.
 
-**Limits.** Both the resampling unit and the confidence level change between interval columns. Do not attribute the entire difference in width to either change. The six training seeds limit coverage, and resampling both dimensions can overstate interaction variance. Reusing old outcomes cannot establish independent replication or generality across models.
+**Limits.** Both the resampling unit and the confidence level change between interval columns. Do not attribute the entire difference in width to either change. With six training seeds, actual coverage may fall below or exceed nominal coverage. Resampling both dimensions can overstate interaction variance. Reusing old outcomes cannot establish independent replication or generality across models.
 
 ## Evidence and cost
 
