@@ -1,8 +1,17 @@
 # Exp 15 Results: 2× Scale Replication (`Qwen/Qwen2.5-3B`) & Non-Qwen Family (`ibm-granite/granite-3.3-2b-base`)
 
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/15_second_family_and_scale_replication_start_25Dec2026/results.md>
-**Status:** Wave-1 (`57098450`) & Wave-2 (`57105580`) readiness **COMPLETE**; **Part A (`57105555`, `Qwen/Qwen2.5-3B`, `4/7` DONE: `base_3b`, `interleaved_3b_s1101..1103` `3/3` DONE; `_4..6` `stage_sorted_3b` PENDING)**; **Part B (`AMENDMENT_01.md`, `3/13` DONE: `base_granite` + `interleaved_granite_lr5e-6_s1101..1102` on `57225917_0..2`; `_3..5` PENDING; `_6` [`stage_sorted_granite_lr5e-6_s1103`] queued in `57324367`; `_10..11` [`interleaved_3b_lr1e-6_s1101..1102`] queued in `57410840` at `-t 04:00:00`; `_7..9` & `_12` staged awaiting `gpu` QOS slots)**; **Part C (`AMENDMENT_02.md`, 6-cell symmetric `stage_sorted@1e-6` control, `0/6`, frozen at `941d06f` and staged on Sherlock `sha256: dafe46a2...`, awaiting `gpu` QOS slots)**.
-**Last updated:** 12-29-2026 (`America/Los_Angeles`). Source snapshot: [`interim_harvest_12-29-2026.json`](interim_harvest_12-29-2026.json) (`sha256: 7aa1ab7d2189dd2aa097eaaa8eebca934a8cbcf5a9ff16bb23154b7e415c7c33`, Sherlock bridge run `52582053653`, `7/26` complete, `0` failed, all `all_complete=true`, `code_commit=22e2a426a4bd40fa83e825f0b0d498af9a300ba0`).
+**As of 12-30-2026.** Interim. Part A has 4/7 complete, Part B 3/13 and Part C 0/6. Overall 7/26 complete, 0 failed, 0 staged-order outcomes and 0/6 paired comparisons available. The [validated harvest](wave3/validated_12-30-2026.json) agrees with the [12-29-2026 snapshot](interim_harvest_12-29-2026.json). Both development screens are complete.
+
+## Queue as of 12-30-2026
+
+| Part | Complete | Accepted and unfinished | Still unsubmitted |
+|---|---:|---|---|
+| A | 4/7 | 57105555_4–6 | None |
+| B | 3/13 | 57225917_3–5, 57324367_6, 57410840_10–11, 57510356_12 | B7–9 |
+| C | 0/6 | 57510360_3–5 | C0–2 |
+
+Of the 19 unfinished tasks, 13 are pending and 6 are unsubmitted. The next block is Granite interleaved at 1e-6, followed by Granite staged at 1e-6. Each requests one H100 SXM5, eight CPUs, 96 GB host memory and up to six hours. The readiness probe used up to 56.44 GB of GPU memory for Granite and 64.57 GB for Qwen. No inference server or persistent GPU process is required.
 
 ## 1. Wave-1 Readiness Gate Results (`57098450`, `NVIDIA H100 80GB HBM3`, [`readiness_wave1_summary.json`](readiness_wave1_summary.json))
 
@@ -33,13 +42,34 @@
 | `interleaved_granite_lr5e-6_s1101` | `Granite-3.3-2B` | interleaved `5e-6` | 46.17 | 14.00 | 66.79 | 71.89 | 48.95 | 49.92 | 1.8231 | 33.36 | `80` (`90/1,604`) |
 | `interleaved_granite_lr5e-6_s1102` | `Granite-3.3-2B` | interleaved `5e-6` | 48.22 | 10.80 | 66.33 | 71.93 | 50.95 | 50.23 | 1.7999 | 32.99 | `72` (`76/1,604`) |
 
-*\*`base_granite` absolute WikiText-103 NLL (`8.6765`) confirms Round-5 QA's pre-launch Caveat #3 in [`AMENDMENT_01.md`](AMENDMENT_01.md): frozen `jr1.evaluate` prepends `<|endoftext|>` to WikiText articles, which degrades untouched Granite's document openings; once trained on PT with that same tokenization, Granite WikiText NLL drops to `1.800–1.823`.*
+*\*`base_granite` absolute WikiText-103 NLL (`8.6765`) is high relative to trained cells. The frozen evaluator prepends an end-of-text token to WikiText articles. [Amendment 01](AMENDMENT_01.md) flags this as a possible explanation. No controlled ablation isolates its contribution.*
 
 ## 4. Interim Observations & Remaining Queue (`7/26` Complete, `0` Failed, `0` `stage_sorted` Cells Yet)
-- **`Qwen2.5-3B` `interleaved@5e-6` (`3/3` DONE):** Mean GSM8K is **`73.26% [72.60, 73.92]`** (`+1.69 pp` above `base_3b` `71.57%`), ARC-Easy norm `75.20%`, MMLU `65.69%`, while MATH-500 drops sharply to **`45.07% [37.79, 52.34]`** (`-13.53 pp` below `base_3b` `58.60%`, `3/3` negative: `-16.20, -10.40, -14.00 pp`), replicating the Exp 03/04/17 MATH-500 drop at 2× scale.
-- **`Granite-3.3-2B` `interleaved@5e-6` (`2/3` DONE):** GSM8K rises from `19.48%` (`base_granite`) to **`46.17%`** (`s1101`) and **`48.22%`** (`s1102`), while MATH-500 drops (`19.00% -> 14.00%, 10.80%`), ARC-Easy drops (`74.28% -> 66.79%, 66.33%`), and MMLU drops (`52.50% -> 48.95%, 50.95%`). Notably, `interleaved_granite_lr5e-6` generates `12.0–12.4M` RL rollout tokens with only **`76–90 / 1,604` informative prompt groups (`72–80 / 401` realized RL optimizer steps)** because early interleaved RL hits Granite before SFT stabilizes formatting; runtime was `5h25m–5h34m` (completing cleanly within `-t 06:00:00`).
-- **Live Sherlock Queue (`9` tasks pending, `10` staged awaiting QOS slots):**
-  - Part A (`57105555`): `4/7` DONE; `_4..6` (`stage_sorted_3b_s1101..1103`, `-t 04:00:00`) PENDING (`Priority`).
-  - Part B (`57225917` + `57324367` + `57410840`): `3/13` DONE; `_3..5` (`57225917`) + `_6` (`57324367`) + `_10..11` (`57410840`, `interleaved_3b_lr1e-6_s1101..1102`, `-t 04:00:00`) PENDING (`9/13` done/queued); `_7..9` (`interleaved_granite_lr1e-6`) and `_12` (`interleaved_3b_lr1e-6_s1103`) staged awaiting `gpu` QOS `< 100`.
-  - Part C ([`AMENDMENT_02.md`](AMENDMENT_02.md), frozen at `941d06f`): `0/6` (`stage_sorted_granite_lr1e-6_s1101..1103`, `stage_sorted_3b_lr1e-6_s1101..1103`) staged at `/scratch/users/brando9/ut_jr1/exp15/cells15_partC_stage_sorted_lr1e6.sbatch` (`sha256: dafe46a2...`) awaiting `gpu` QOS `< 100`.
-- Final contrasts (`H15-A1..A3`, `H15-B1..B3`) will be computed by [`analyze_exp15.py`](analyze_exp15.py) once complete.
+- **`Qwen2.5-3B` `interleaved@5e-6` (`3/3` DONE):** Mean GSM8K is **`73.26% [72.60, 73.92], SD 0.27`** (`+1.69 pp` above `base_3b` `71.57%`), ARC-Easy norm `75.20%`, MMLU `65.69%`, while MATH-500 drops sharply to **`45.07% [37.79, 52.34], SD 2.93`** (`-13.53 pp` below `base_3b` `58.60%`, `3/3` negative: `-16.20, -10.40, -14.00 pp`), replicating the Exp 03/04/17 MATH-500 drop at 2× scale.
+- **`Granite-3.3-2B` `interleaved@5e-6` (`2/3` DONE):** GSM8K rises from `19.48%` (`base_granite`) to **`46.17%`** (`s1101`) and **`48.22%`** (`s1102`), while MATH-500 drops (`19.00% -> 14.00%, 10.80%`), ARC-Easy drops (`74.28% -> 66.79%, 66.33%`), and MMLU drops (`52.50% -> 48.95%, 50.95%`). Notably, `interleaved_granite_lr5e-6` generates `12.0–12.4M` RL rollout tokens with only **`76–90 / 1,604` informative prompt groups (`72–80 / 401` realized RL optimizer steps)** with no controlled evidence yet for the cause; runtime was `5h25m–5h34m` (completing cleanly within `-t 06:00:00`).
+
+## Wave 3 audit (12-30-2026)
+
+- The [Slurm accounting snapshot](wave3/accounting_12-30-2026.csv) covers 16/16 Experiment 14 cells (20.831 H100 hours), 7/26 Experiment 15 cells (17.582 hours) and 9/9 Experiment 16 cells (17.514 hours). These are elapsed allocation hours for the measured arrays, excluding readiness jobs and queue time. Experiment 16 includes both the timeout of 57077556_5 and the successful resumed evaluation 57375954_5. No completed cell was repeated.
+- The [live validation](wave3/validated_12-30-2026.json) returned 7 complete cells, 19 missing completion markers, zero invalid completed records and 0/6 estimable contrasts. The seven rows agree with the prior harvest on all metrics and realized exposures. The validator checks the H100, deployment identifier, completion markers, six benchmark denominators, seed, order, schedule, configuration, precision and per-objective update counts for trained cells. Neither a summary file alone nor a shortened seed list can trigger a verdict.
+- With 96/100 slots occupied at 21:07 UTC, the scheduler accepted the last low-rate interleaved Qwen seed and three staged Qwen seeds. Each requests one H100 for at most four hours per attempt. See the [original dispatch scope](wave3/PREREG.md) and [checkpoint](CKPT_exp15.md). A submission is not a result.
+- The four training objectives account for 352 pretraining, 326 supervised, 200 preference and 401 reinforcement learning batches per completed training run. Identical input schedules can yield different numbers of optimizer updates. Read the per-cell exposure records before attributing a difference to a mechanism.
+
+## Next harvest
+
+From the repository root, run this read-only harvest on the authorized Sherlock bridge. It checks all 26 planned cells, prints only aggregate metrics and withholds incomplete contrasts.
+
+~~~bash
+E=experiments/15_second_family_and_scale_replication_start_25Dec2026
+sherlockctl exec "$(echo "python3 - --runs-root \"\$SCRATCH/ut_jr1/exp15/runs\" <<'PY'"; cat "$E/analyze_exp15.py"; echo PY)"
+~~~
+
+Check the expanded queue below. Wait at least 60 seconds between scheduler checks. For an authorized submission, use the same command with “python3 - --submit” in place of “python3 -” after checking the gateway, cooldown and allocation. Both batch scripts check the assigned H100 before training. The CPU service runner has no GPU.
+
+~~~bash
+python3 ~/agents-config/scripts/snap_reconnect.py --status
+ssh -O check whale.stanford.edu
+sherlockctl exec "$(echo 'nvidia-smi -L || echo CPU-service-node'; echo "python3 - <<'PY'"; cat "$E/wave3/queue_exp15.py"; echo PY)"
+~~~
+
+The dispatcher checks the deployment hashes and the 100-task limit. It skips active tasks and cells with a run directory or earlier log. Inspect accounting before retrying a failed or uncertain request. Sherlock work is subject to /etc/agents/AGENTS.md.

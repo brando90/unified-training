@@ -24,12 +24,12 @@
 \newcommand{\ci}[2]{\,\ensuremath{[{#1},\,{#2}]}}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
-\icmltitlerunning{No Tested Joint PT+SFT+DPO+RL Method Beats Staged Post-Training with Replay on Reasoning}
+\icmltitlerunning{Joint Training and Staged Replay on Qwen2.5-1.5B}
 
 \begin{document}
 
 \twocolumn[
-  \icmltitle{No Tested Joint PT+SFT+DPO+RL Method Beats Staged Post-Training with Replay on Reasoning in Short Continual Training: A Pre-Registered Negative Result}
+  \icmltitle{Joint Training Shows No Clear GSM8K Advantage over Staged Replay on Qwen2.5-1.5B}
 
   \begin{icmlauthorlist}
   \ifdefined\icmlpreprint
@@ -55,7 +55,22 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A recurring proposal is to fold the separate post-training stages of language models---supervised fine-tuning (SFT), direct preference optimization (DPO), and reinforcement learning (RL) on top of pretraining (PT)---into one joint run under an adaptive data-mixing controller. We test this proposal prospectively in a short continual-training regime on Qwen2.5-1.5B. Under a matched work budget ($3.2\times10^{7}$ forward-equivalent tokens, six paired seeds), the J-R1 adaptive controller beats the pre-registered sequential baseline on GSM8K ($+2.91$\pp\ci{+1.34}{+4.47}, 6/6 seeds, exact sign-flip $p=0.03125$), and a same-hardware learning-rate-matched control on H200 (Exp~12, $n=6$) confirms this advantage ($+4.51$\pp\ci{+1.66}{+7.36}, 6/6, $p=0.03125$; six-seed drift $+0.80$\pp\ci{-0.32}{+1.91}), though J-R1 takes about $2.4\times$ as many RL optimizer steps (393 vs.\ 163). Yet J-R1 loses to sequential training with 20\% PT replay (``staged replay''; $-2.14$\pp\ci{-3.43}{-0.84}, 0/6) and fails length-normalized ARC-Easy retention ($-1.05$\pp\ vs.\ base; unnormalized $+0.16$\pp). The strongest joint method, Aioli, is indistinguishable from staged replay on greedy GSM8K ($-0.61$\pp\ci{-2.77}{+1.56}, no equivalence test) with small scorer-dependent retention gains ($+1.96$\pp\ normalized ARC-Easy; $-0.08$\pp\ unnormalized) and higher anytime LC-AUC, but loses under $k=8$ sampled evaluation ($-4.98$\pp\ci{-6.26}{-3.71} pass-rate, 0/6). In microbatch-matched ordering tests at peak lr $5\times10^{-6}$ (1{,}279 identical microbatches), sorting microbatches into stages beats interleaving by $+10.12$\pp\ci{+7.48}{+12.76} on GSM8K (Exp~08 pooled $n=6$, 6/6, nominal $p=0.03125$) and $+8.37$\pp\ on MATH-500, at $-3.30$\pp\ ARC-Easy. A 53-cell re-evaluation (Exp~13) shows this gain is not a format or greedy artifact (lenient $+10.02$\pp, $k=8$ pass-rate $+14.27$\pp) while per-token gold rationale log-likelihood ($-\mathrm{NLL}_{\mathrm{tok}}$) reverses ($-0.464$ nats, $p=0.03125$); a 43-cell MATH-500 audit (Exp~17) shows every work-matched arm falls 6.27--9.23\pp\ below base through conditional accuracy loss inside valid \texttt{\textbackslash boxed\{\}} outputs plus lr-split format shift, not truncation. Two completed H100 mechanism studies examine why staging wins under one shared cosine clock: Exp~14 (16/16 complete, temporal anchor $+1.29$\pp\ pass) confirms under its nominal rule that staging at $5\times10^{-6}$ beats same-hardware interleaving at $10^{-6}$ ($+8.40$\pp\ci{+7.93}{+8.88}, $n=6$, $p=0.03125$) and generalizes to a higher-PT second schedule ($+9.60$\pp\ci{+5.31}{+13.90} GSM8K, $+8.07$\pp\ MATH-500, $+1.71$\pp\ci{-0.70}{+4.12} ARC-Easy, $n=3$), whereas equal-lr $10^{-6}$ yields an inconclusive difference ($+1.09$\pp\ci{-5.65}{+7.83}, 2/3). Exp~16 (9/9 complete, $n=3$) shows holding lr $5\times10^{-6}$ solely inside RL degrades all 3/3 seeds ($-20.39$, $-73.54$, $-13.34$\pp; formal \texttt{REFUTED\_OR\_INCONCLUSIVE} by the frozen $n=3$ CI rule due to collapse variance) while Schulman $k_3$ KL anchoring ($\beta_{\mathrm{KL}}=0.02$) rescues gold rationale NLL ($+0.349$ nats\ci{+0.262}{+0.435}, 3/3) with observed per-seed GSM8K within 2.0\pp\ ($-0.45$\pp\ci{-3.72}{+2.81}) and raises exploratory MATH-500 by $+10.27$\pp\ ($54.13\%$ vs.\ $45.20\%$ base). An active cross-family/2$\times$-scale study (Exp~15, strictly \emph{interim} 7/26, zero staged cells yet) shows \texttt{interleaved} reproduces the MATH-500 drop on \texttt{Qwen2.5-3B} ($-13.53$\pp, 3/3). No tested joint method beat staged replay on primary reasoning here; nothing here addresses from-scratch training at reasoning-emergence scale.
+% CS197 move 1 - Motivation. Short continual training offers many ways to spend a fixed budget.
+Can one joint training run replace staged post-training without sacrificing reasoning accuracy?
+% CS197 move 2 - Assumption. Exp 03 tests how the baseline changes the answer.
+An apparent advantage over sequential training may depend on whether later stages revisit pretraining data.
+% CS197 move 3 - Alternative. The matched-work and matched-order estimands differ.
+We separate the choice of training method from the order of training examples.
+% CS197 move 4 - Design. Exp 03, Table 1.
+On Qwen2.5-1.5B, we compare six methods across six paired seeds at equal work, combining pretraining, supervised fine-tuning, preference optimization and reinforcement learning.
+% CS197 move 5a - Evidence. Exp 03 paired differences against sequential and replay.
+The J-R1 controller gains 2.91 percentage points on GSM8K over sequential training but trails staged training with 20\% pretraining replay by 2.14 points.
+% CS197 move 5b - Evidence. Table 1, Exp 03 paired seed interval.
+Replay has the highest mean accuracy, though the difference for the strongest joint method, Aioli, is uncertain ($-0.61$ points, 95\% paired interval $[-2.77,+1.56]$).
+% CS197 move 5c - Evidence. Experiments 04 and 08, Figure 1. Exp 14 equal-rate control.
+In a separate test, staging the same 1{,}279 microbatches improves accuracy over interleaving by 10.12 points at a peak learning rate of $5\times10^{-6}$, but the difference is inconclusive at $10^{-6}$.
+% CS197 move 6 - Implication. Restrict the conclusion to this training regime.
+These results support using replay as a baseline and testing ordering at matched learning rates in short continual training.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -88,7 +103,7 @@ We test that hypothesis under pre-registration with matched work (Exp~03; Exp~10
 
 \textbf{Methods (Exp~03).} \emph{sequential}: PT$\to$SFT$\to$DPO$\to$RL at work fractions $[0.55,0.75,0.85]$. \emph{replay} (staged replay): the same stages with a 20\% PT share during SFT, DPO, and RL. \emph{fixed\_joint}: static $(0.55,0.20,0.10,0.15)$. \emph{smooth\_joint}: linear schedule from $(0.70,0.20,0.05,0.05)$ to $(0.15,0.15,0.10,0.60)$ with 0.05 PT/DPO floors. \emph{aioli}: online mixing~\citep{chen2024aioli} ($\eta=0.3$, $\alpha=0.75$, 4 probes $\times$ 12 updates every 200 updates). \emph{jr1}: Aioli ($\eta=1.0$, $\alpha=0.75$) plus a moving geometric prior (strength 0.75), share floors (0.02 min; 0.05 PT/DPO), and a validation-only retention guard (raising PT $\ge0.55$ if controller PT NLL rises $>2\%$). Equal tune-split budgets ($3.5\times10^{6}$ tokens, 4 candidates/method) selected peak lr $10^{-6}$ for sequential, fixed\_joint, and aioli, and $5\times10^{-6}$ for replay, smooth\_joint, and jr1.
 
-\textbf{Evaluation and statistical criteria.} GSM8K test (1{,}319 items, greedy $\le1{,}024$ tok, \texttt{\#\#\#\#} or last number) is primary; secondary benchmarks are MATH-500~\citep{hendrycks2021math,lightman2023verify} (\texttt{math-verify}, greedy $\le2{,}048$ tok), 5-shot MMLU~\citep{hendrycks2021mmlu} (14{,}042 items), length-normalized ARC-Easy~\citep{clark2018arc} (2{,}376 items), WikiText-103 test NLL, UltraFeedback preference accuracy (1{,}985 pairs), and learning-curve AUC (LC-AUC over 256 GSM8K items at 0/25/50/75/100\%). Exp~03 pass requires all four: (1) GSM8K gain $\ge+2.0$\pp\ with 95\% CI $>0$; (2) MMLU CI excludes loss $>1.0$\pp; (3) ARC-Easy CI excludes loss $>1.0$\pp; (4) WikiText NLL rise $\le2\%$. Contrasts use paired 95\% Student-$t$ intervals and exact two-sided sign-flip $p$-values (minimum $p=0.03125$ at $n=6$, $0.25$ at $n=3$). Four contrasts were pre-registered under nominal ($\alpha=0.05$) confirmatory rules ($n=6$; not familywise-adjusted across the four contrasts, see \S\ref{sec:limits}): Exp~03 $\text{jr1}-\text{sequential}$, Exp~08 pooled $\text{stage\_sorted}-\text{interleaved}$ (seeds 1101--1103 historical), Exp~12 same-hardware $\text{jr1}-\text{sequential}_{5\text{e-}6}$, and Exp~14 Amendment~01 same-hardware $\text{stage\_sorted}_{5\text{e-}6}-\text{interleaved}_{10^{-6}}$ (H14-A2, gated by a $\le2.0$\pp\ temporal anchor). Complete denominators are reported everywhere (Exp~03: 37/37; Exp~04: 6/6; Exp~07: 12/12; Exp~08: 9/9; Exp~10: 11/11; Exp~12: 6/6; Exp~13: 53/53; Exp~14: 16/16; Exp~16: 9/9; Exp~17: 43/43; active Exp~15 strictly marked interim 7/26).
+\textbf{Evaluation and statistical criteria.} GSM8K test (1{,}319 items, greedy $\le1{,}024$ tok, \texttt{\#\#\#\#} or last number) is primary; secondary benchmarks are MATH-500~\citep{hendrycks2021math,lightman2023verify} (\texttt{math-verify}, greedy $\le2{,}048$ tok), 5-shot MMLU~\citep{hendrycks2021mmlu} (14{,}042 items), length-normalized ARC-Easy~\citep{clark2018arc} (2{,}376 items), WikiText-103 test NLL, UltraFeedback preference accuracy (1{,}985 pairs), and learning-curve AUC (LC-AUC over 256 GSM8K items at 0/25/50/75/100\%). Exp~03 pass requires all four: (1) GSM8K gain $\ge+2.0$\pp\ with 95\% CI $>0$; (2) MMLU CI excludes loss $>1.0$\pp; (3) ARC-Easy CI excludes loss $>1.0$\pp; (4) WikiText NLL rise $\le2\%$. Contrasts use paired 95\% Student-$t$ intervals and exact two-sided sign-flip $p$-values (minimum $p=0.03125$ at $n=6$, $0.25$ at $n=3$). Four contrasts were pre-registered under nominal ($\alpha=0.05$) confirmatory rules ($n=6$; not familywise-adjusted across the four contrasts, see \S\ref{sec:limits}): Exp~03 $\text{jr1}-\text{sequential}$, Exp~08 pooled $\text{stage\_sorted}-\text{interleaved}$ (seeds 1101--1103 historical), Exp~12 same-hardware $\text{jr1}-\text{sequential}_{5\text{e-}6}$, and Exp~14 Amendment~01 same-hardware $\text{stage\_sorted}_{5\text{e-}6}-\text{interleaved}_{10^{-6}}$ (H14-A2, gated by a $\le2.0$\pp\ temporal anchor). Complete denominators are reported everywhere (Exp~03: 37/37; Exp~04: 6/6; Exp~07: 12/12; Exp~08: 9/9; Exp~10: 11/11; Exp~12: 6/6; Exp~13: 53/53; Exp~14: 16/16; Exp~16: 9/9; Exp~17: 43/43; Exp~15 interim 7/26, Exp~18 reuses 42/42 cells).
 
 \section{Results}\label{sec:results}
 
@@ -118,7 +133,7 @@ jr1 & 5e-6 & 63.19\ci{62.10}{64.28} & 35.97\ci{35.09}{36.84} & 60.89 & 70.54\ci{
 \vskip -0.1in
 \end{table*}
 
-Table~\ref{tab:exp03} summarizes Exp~03. The pre-registered contrast passes: $\text{jr1}-\text{sequential}=+2.91$\pp\ci{+1.34}{+4.47} on GSM8K (6/6 seeds, $p=0.03125$). Yet every other method beats sequential descriptively---aioli $+4.44$\ci{+3.38}{+5.49}, smooth\_joint $+4.31$\ci{+3.37}{+5.24}, fixed\_joint $+3.53$\ci{+2.38}{+4.67}, and staged replay $+5.04$\ci{+3.20}{+6.89}---and J-R1 loses to staged replay by $-2.14$\pp\ci{-3.43}{-0.84} (0/6 seeds) and fails pre-registered ARC-Easy retention ($-1.05$\pp\ci{-3.10}{+0.99} vs.\ base; unnormalized $+0.16$\pp\ci{-0.46}{+0.79}). Staged replay reaches the highest greedy GSM8K (65.33\%), indistinguishable from aioli without an equivalence test ($\text{aioli}-\text{replay}=-0.61$\pp\ci{-2.77}{+1.56}). Aioli leads on normalized ARC-Easy ($+1.96$\pp\ci{+0.94}{+2.99}; unnormalized $-0.08$\pp\ci{-0.33}{+0.18}) and anytime LC-AUC (66.27 vs.\ 56.53). Both adaptive controllers barely adapted: Aioli's final weights stayed in $[0.226,0.277]$ across all seeds, and J-R1's retention guard never fired at the final controller update. Importantly, matched work does not match RL exposure: six-seed mean RL optimizer steps are 138 (sequential), 127 (staged replay), 203 (fixed\_joint), 300 (Aioli), 392 (J-R1), and 418 (smooth\_joint), so staged replay attains the highest GSM8K with the fewest RL steps. Meanwhile, unnormalized UltraFeedback preference accuracy stays inert across all 63 trained cells of Exps~03/04/07/08 (arm means 47.67--48.90\% vs.\ 47.56\% base; length-normalized J-R1 $+1.39$\pp), even as controller DPO loss falls slightly (0.692 $\to$ 0.640--0.646).
+Table~\ref{tab:exp03} summarizes Exp~03. The pre-registered contrast passes: $\text{jr1}-\text{sequential}=+2.91$\pp\ci{+1.34}{+4.47} on GSM8K (6/6 seeds, $p=0.03125$). Yet every other method beats sequential descriptively---aioli $+4.44$\ci{+3.38}{+5.49}, smooth\_joint $+4.31$\ci{+3.37}{+5.24}, fixed\_joint $+3.53$\ci{+2.38}{+4.67}, and staged replay $+5.04$\ci{+3.20}{+6.89}---and J-R1 loses to staged replay by $-2.14$\pp\ci{-3.43}{-0.84} (0/6 seeds) and fails pre-registered ARC-Easy retention ($-1.05$\pp\ci{-3.10}{+0.99} vs.\ base; unnormalized $+0.16$\pp\ci{-0.46}{+0.79}). Staged replay has the highest greedy GSM8K mean (65.33\%). The interval for Aioli relative to replay spans zero ($\text{aioli}-\text{replay}=-0.61$\pp\ci{-2.77}{+1.56}). Aioli leads on normalized ARC-Easy ($+1.96$\pp\ci{+0.94}{+2.99}; unnormalized $-0.08$\pp\ci{-0.33}{+0.18}) and anytime LC-AUC (66.27 vs.\ 56.53). Both adaptive controllers barely adapted: Aioli's final weights stayed in $[0.226,0.277]$ across all seeds, and J-R1's retention guard never fired at the final controller update. Importantly, matched work does not match RL exposure: six-seed mean RL optimizer steps are 138 (sequential), 127 (staged replay), 203 (fixed\_joint), 300 (Aioli), 392 (J-R1), and 418 (smooth\_joint), so staged replay attains the highest GSM8K with the fewest RL steps. Meanwhile, unnormalized UltraFeedback preference accuracy stays inert across all 63 trained cells of Exps~03/04/07/08 (arm means 47.67--48.90\% vs.\ 47.56\% base; length-normalized J-R1 $+1.39$\pp), even as controller DPO loss falls slightly (0.692 $\to$ 0.640--0.646).
 
 \subsection{Microbatch-Matched Ordering (Exps~04 and 08)}\label{sec:order}
 
@@ -227,20 +242,79 @@ All 3/3 \texttt{stage\_sorted\_logged} cells reproduce Exp~04 at GSM8K $74.10\%$
 
 \textbf{Post-hoc synthesis: order $\times$ lr phase decoupling.} Exps~14 and 16 together motivate an exploratory \emph{order $\times$ lr phase-decoupling hypothesis} under a single shared cosine clock: (i) high lr inside KL-free RL ($5\times10^{-6}$, Exp~16) destabilizes RL; (ii) low peak lr ($10^{-6}$, Exp~14 H14-A1) appears to under-update late staged RL in an over-decayed tail ($\sim1\text{--}3\times10^{-7}$); (iii) staging at $5\times10^{-6}$ places PT/SFT/DPO at higher lr while landing RL in a moderate decayed tail ($\sim0.5\text{--}1.5\times10^{-6}$), and adding $\beta_{\mathrm{KL}}=0.02$ suppresses rationale drift with observed per-seed GSM8K within 2.0\pp. Because this synthesis builds on $n=3$ descriptive contrasts and lacks a direct decoupled-lr interleaved control, it remains a mechanistic hypothesis rather than a proven constructive remedy.
 
-\subsection{Active 2$\times$-Scale \& Non-Qwen Study (Exp~15 --- INTERIM 7/26)}\label{sec:exp15}
+\subsection{Ordering across Models (Exp~15, Interim 7/26)}\label{sec:exp15}
+We screened seven base models on development questions and memory use (Table~\ref{tab:exp15_ready}).
+The two selected models provide distinct tests of the ordering result. Qwen2.5-3B doubles the parameter count within the same family, while Granite-3.3-2B changes the family and tokenizer.
+For each model, we planned one untouched baseline and three seeds for each combination of order and peak learning rate ($5\times10^{-6}$ or $10^{-6}$).
+The six descriptive contrasts compare staging with interleaving at each common rate and high-rate staging with low-rate interleaving.
+Each requires all three paired seeds and uses an unadjusted 95\% paired $t$ interval.
+With three seeds the smallest two-sided sign-flip $p$ is 0.25.
+We have two baselines and five interleaved runs, so none of the six comparisons is available (Table~\ref{tab:exp15_interim}).
+On Qwen2.5-3B, interleaving at $5\times10^{-6}$ gives 73.26\% GSM8K accuracy across three seeds and a 13.53-point MATH-500 loss relative to base.
+On Granite, two runs reach 46.17\% and 48.22\% on GSM8K versus 19.48\% at initialization.
+Only 80 and 72 of 401 scheduled reinforcement learning batches produce optimizer steps.
+These counts measure realized exposure. They cannot identify why so few batches produce a learning signal.
+Even a completed study would test ordering across models, leaving the six-method replay comparison specific to Qwen2.5-1.5B.
 
-Hardened H100 readiness gates screened seven ungated 1.5B--3.2B base models (Appendix Table~\ref{tab:exp15_ready}): \texttt{Qwen/Qwen2.5-3B} ($76.56\%$ dev GSM8K, $81.25\%$ RL informative, $63.5\text{--}64.6$\,GB VRAM) and \texttt{ibm-granite/granite-3.3-2b-base} ($29.69\%$ dev \texttt{no\_bos}, $43.75\%$ RL informative, $52.1\text{--}56.4$\,GB VRAM) passed 5/5 gates (\texttt{no\_bos\_passed=true}); four other non-Qwen models failed accuracy or RL variance gates. Among \textbf{7/26 completed cells (strictly INTERIM, 0 failed, zero \texttt{stage\_sorted} cells completed yet; Appendix Table~\ref{tab:exp15_interim})}: on \texttt{Qwen2.5-3B}, all 3/3 \texttt{interleaved\_3b} cells finish at GSM8K $73.26\%$\ci{72.60}{73.92} ($+1.69$\pp\ vs.\ \texttt{base\_3b} $71.57\%$) while reproducing a sharp MATH-500 drop ($45.07\%$\ci{37.79}{52.34}, $-13.53$\pp\ below \texttt{base\_3b} $58.60\%$, 3/3 negative); on \texttt{Granite-3.3-2B}, 2/3 \texttt{interleaved\_granite\_lr5e-6} cells lift GSM8K from $19.48\%$ (\texttt{base\_granite}) to $46.17\%$ and $48.22\%$ despite realizing only 72--80/401 RL optimizer steps (76--90/1{,}604 informative groups), while MATH-500 ($19.00\%\to14.00\%, 10.80\%$), ARC-Easy ($74.28\%\to66.79\%, 66.33\%$), and MMLU ($52.50\%\to48.95\%, 50.95\%$) drop (note that \texttt{base\_granite}'s high WikiText NLL of $8.6765$ vs.\ $1.80\text{--}1.82$ after PT training reflects the pre-disclosed \texttt{<|endoftext|>} opening-token mismatch in frozen \texttt{jr1.evaluate}, so only within-Granite trained deltas are comparable). All \texttt{stage\_sorted} and symmetric $10^{-6}$ arms (Parts A/B/C) are queued on H100 GPUs; no cross-family ordering verdict is claimed until 26/26 complete.
+\subsection{How Large a Gain over Replay Remains Plausible?}\label{sec:exp18}
+
+The best observed joint method trails replay by less than one point. Does this exclude a practically useful advantage?
+The paired seed intervals hold the questions fixed. The item bootstrap in Exp~13 holds the trained models fixed.
+We therefore ran a secondary sensitivity analysis (Exp~18) that varies both.
+We knew the original means and intervals when we specified this analysis. We froze the resampling procedure, five comparisons and decision rules before extracting paired patterns from the stored predictions.
+
+\begin{table}[t]
+\caption{GSM8K accuracy differences in percentage points. The first four rows compare methods at matched work (Exp~03). The last row compares orders at matched microbatches (Exps~04 and 08). Each row uses six paired seeds and the same 1,319 questions. The intervals account for five comparisons.}
+\label{tab:crossed}
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Contrast & Mean & 99\% interval \\
+\midrule
+\input{exp18_rows}
+\end{tabular}
+\end{table}
+
+For each contrast we formed a matrix of paired correctness differences with one row per question and one column per seed.
+Each of 20,000 bootstrap draws resamples six columns and 1,319 rows independently with replacement, retaining the same rows across seeds and the same columns across questions.
+We use the 0.5th and 99.5th percentiles, allocating 0.05 across five contrasts by Bonferroni for nominal 95\% simultaneous coverage.
+All 42 original prediction files matched the earlier audit by hash and correct count.
+With only six seeds, coverage is approximate. Resampling both dimensions can overstate variation from seed-by-question interactions.
+
+We asked whether every joint method's upper endpoint falls below $+2$\pp\ relative to replay.
+This threshold borrows the scale of Exp~03's gain criterion against the untouched model. Applying it to replay is a new sensitivity check.
+Table~\ref{tab:crossed} shows why the answer is no.
+Only Aioli's interval reaches $+2$\pp, and all four intervals include zero.
+The evidence establishes neither equivalence nor uniform superiority of replay.
+For example, J-R1 trails replay on all six seeds, but its adjusted interval extends to $+0.30$\pp.
+Two things change relative to the original seed interval. The resampling now includes variation across questions, and the confidence level accounts for all five comparisons.
+The difference in interval widths therefore cannot be attributed to question sampling alone.
+
+Aioli illustrates why the outcome also matters.
+Its greedy interval allows a gain of practical interest, whereas its sampled pass-rate trails replay on every seed (\S\ref{sec:exp13}).
+These estimates concern different decoding rules. The sampled result cannot resolve the uncertainty about greedy accuracy.
+
+The ordering comparison is more precise relative to the size of its effect.
+Its lower endpoint is $+6.61$\pp\ at a peak learning rate of $5\times10^{-6}$.
+This comparison isolates the order of scheduled examples under a shared learning-rate schedule. It does not compare replay against an adaptive controller.
 
 \section{Limitations and Scope}\label{sec:limits}
 
 \begin{itemize}
-\item \textbf{Single completed model, short horizon, and single-domain RL.} All completed LLM results rest on one 1.5B model (\texttt{Qwen2.5-1.5B}) in short continual training ($W=3.2\times10^{7}$ tokens), with GSM8K as the sole RL domain (8-shot base reaches 65.50\% strict, matching Exp~03 arms) and DPO essentially inert ($<49\%$ unnormalized UltraFeedback accuracy). Exp~15 is actively testing ordering on \texttt{Qwen2.5-3B} and \texttt{Granite-3.3-2B} ($n=3$ descriptive; strictly interim 7/26 with zero \texttt{stage\_sorted} cells completed yet), while Exp~03's 6-method benchmark remains single-model. Nothing here tests from-scratch training at reasoning-emergence scale (repository Pythia-14m--160m and ViT pilots, Exps~00--02/05/06, lie far below that scale and support no claim here).
+\item \textbf{Single completed model, short horizon, and single-domain RL.} All completed ordering and work-matched comparisons use one 1.5B language model (\texttt{Qwen2.5-1.5B}) in short continual training ($W=3.2\times10^{7}$ tokens), with GSM8K as the sole RL domain (8-shot base reaches 65.50\% strict, matching Exp~03 arms) and DPO essentially inert ($<49\%$ unnormalized UltraFeedback accuracy). Exp~15 is actively testing ordering on \texttt{Qwen2.5-3B} and \texttt{Granite-3.3-2B} ($n=3$ descriptive; strictly interim 7/26 with zero \texttt{stage\_sorted} cells completed yet), while Exp~03's 6-method benchmark remains single-model. Nothing here tests from-scratch training at reasoning-emergence scale (repository Pythia-14m--160m and ViT pilots, Exps~00--02/05/06, lie far below that scale and support no claim here).
 \item \textbf{Power, multiplicity, and confounds.} At $n=6$, the minimum two-sided sign-flip $p=0.03125$ cannot pass a Bonferroni split across four confirmatory contrasts ($0.0125$), though every leave-one-seed-out 95\% $t$-CI excludes zero for Exp~08, Exp~03 J-R1 vs.\ sequential, Exp~12, and J-R1 vs.\ replay (Appendix~\ref{app:exp10}), and Exp~14 H14-A2 has SD $0.45$\pp\ ($t=45.4$). Exps~14 H14-A1/B, 15, and 16 are $n=3$ descriptive ($p\ge0.25$); in Exp~16 H16-1, large collapse variance makes the $t$-CI cross zero despite 3/3 negative shifts. Matched work does not equalize RL optimizer steps (J-R1 393 vs.\ sequential 163 in Exp~12); in ordering tests, staged runs realize $\sim6.4\text{--}8\%$ fewer RL steps (Exp~14 Schedule~2: 297--299 vs.\ 318--319, $\approx6.4\%$ fewer; Schedule~1: 368--372 vs.\ 399--400). Retention beyond flat MMLU depends on ARC-Easy length normalization and MATH-500 scorer choice. Adaptive controllers barely adapted; decoupled per-objective lr schedules remain an open constructive test.
 \end{itemize}
 
 \section{Conclusion}\label{sec:conclusion}
-
-In a pre-registered study of short continual training on Qwen2.5-1.5B, no tested joint method folding PT, SFT, DPO, and RL into one run beat staged post-training with 20\% PT replay on primary reasoning (GSM8K), although joint methods showed small gains on length-normalized ARC-Easy and anytime LC-AUC. While J-R1 beat sequential training (same-hardware $+4.51$\pp, nominal $p=0.03125$), it trailed staged replay ($-2.14$\pp, 0/6), and Aioli's greedy indistinguishability ($-0.61$\pp) became a $-4.98$\pp\ loss under $k=8$ sampled evaluation. At identical microbatches ($5\times10^{-6}$), staging beat interleaving by $+10.12$\pp\ GSM8K (Schedule~1, $n=6$) and $+9.60$\pp\ (Schedule~2, $n=3$, with mean ARC-Easy $72.26\%$\ci{71.41}{73.12} above base $71.59\%$), and remained $+8.40$\pp\ ahead of same-hardware $10^{-6}$ interleaving ($n=6$, temporal anchor $+1.29$\pp\ pass), while reversing per-token gold rationale NLL ($-0.464$ nats). Completed H100 mechanism studies clarify the regime boundaries: equal-lr $10^{-6}$ yields an inconclusive, attenuated difference ($+1.09$\pp\ci{-5.65}{+7.83}, 2/3), constant $5\times10^{-6}$ inside RL alone degrades all 3/3 seeds ($-13.3$ to $-73.5$\pp, formal \texttt{REFUTED\_OR\_INCONCLUSIVE} by the frozen $n=3$ CI rule due to collapse variance), and Schulman $k_3$ KL anchoring ($\beta_{\mathrm{KL}}=0.02$) rescues rationale NLL ($+0.349$ nats) with observed per-seed GSM8K within 2.0\pp\ ($-0.45$\pp\ci{-3.72}{+2.81}) while raising exploratory MATH-500 above base ($54.13\%$). The strong ``no separate post-training'' hypothesis should be narrowed to from-scratch training at scale or decoupled per-objective schedules and tested prospectively there.
+On Qwen2.5-1.5B, the choice of baseline changes the conclusion about joint training.
+J-R1 improves over sequential post-training, yet falls behind when the staged baseline replays pretraining data.
+Replay achieves the highest observed greedy GSM8K mean at matched work.
+The data still allow a two-point advantage for Aioli when we account for both seed and question variation.
+The clearest finding concerns ordering. With the same scheduled microbatches at a peak learning rate of $5\times10^{-6}$, staging improves GSM8K accuracy at a cost to normalized ARC-Easy accuracy.
+At $10^{-6}$ the ordering effect remains uncertain.
+These results apply to short continual training with a shared cosine schedule.
+A comparison across model families requires the staged runs in Exp~15, and testing replay itself across families would require a separate work-matched study.
 
 \section*{Impact Statement}
 This paper presents a pre-registered empirical study of multi-objective language model post-training schedules on public reasoning and general-capability benchmarks. Its goal is to advance scientific understanding of training-stage ordering and optimization stability, reducing wasted compute on ineffective joint schedules. There are no direct societal risks beyond those standard to general-purpose language model training research.
@@ -250,7 +324,7 @@ This paper presents a pre-registered empirical study of multi-objective language
 Code, frozen protocols, configurations, per-cell aggregate receipts, and hash-pinned recomputation scripts (\texttt{experiments/09\_*/verify\_verdict.py}, \texttt{paper/verify\_paper\_numbers.py}, \texttt{paper/robustness\_checks.py}) are at \url{https://github.com/brando90/unified-training}. \todo{tag a release; scrub cluster paths before an SDR deposit}.
 \else
 \section*{Reproducibility}
-Frozen protocols, configurations, aggregate cell receipts, and hash-pinned verification scripts (\texttt{verify\_verdict.py}, \texttt{verify\_paper\_numbers.py}, \texttt{robustness\_checks.py}) are provided in the anonymous supplementary material.
+Frozen protocols, configurations, aggregate cell receipts, and hash-pinned verification scripts (\texttt{verify\_verdict.py}, \texttt{verify\_paper\_numbers.py}, \texttt{robustness\_checks.py}) document the original comparisons. The secondary resampling analysis uses aggregate counts of paired correctness patterns and requires no model inference.
 \fi
 
 \bibliography{refs}
@@ -315,7 +389,7 @@ Exp~04 stage\_sorted (3) & \textbf{43.60} & 77.47 & \textbf{44.94} & 7.40 & 10.0
 
 \section{Completed Exps~14 \& 16 Tables and Exp~15 Readiness / Interim Tables}\label{app:prospective}
 
-All numbers in Tables~\ref{tab:exp14_complete}--\ref{tab:exp15_interim} are hash-pinned in \texttt{paper/verify\_paper\_numbers.py} from the 12-29-2026 harvest (0 failed cells). Exps~14 (16/16) and 16 (9/9) are \textbf{COMPLETE}; Exp~15 measured cells (7/26) are strictly \textbf{INTERIM}.
+The evaluation metrics in Tables~\ref{tab:exp14_complete}--\ref{tab:exp15_interim} are hash-pinned in \texttt{paper/verify\_paper\_numbers.py} from the 12-29-2026 harvest (one interrupted Exp~16 evaluation resumed successfully). Exps~14 (16/16) and 16 (9/9) are \textbf{COMPLETE}; Exp~15 measured cells (7/26) are strictly \textbf{INTERIM}.
 
 \begin{table}[h]
 \caption{Exp~14 (COMPLETE 16/16 H100 cells, 0 failed): arm means [95\% $t$-CI] and temporal anchor.}
@@ -389,7 +463,7 @@ Candidate & Wave & Best Mode & Dev GSM8K & RL Inf. & Peak VRAM (DPO / RL) & Gate
 \end{table}
 
 \begin{table}[h]
-\caption{Exp~15 measured H100 cells (INTERIM 7/26 complete across Parts A/B/C; 12-29-2026 harvest; zero \texttt{stage\_sorted} cells completed yet). $^{*}$\texttt{base\_granite}'s WikiText NLL (8.6765 vs.\ 1.80--1.82 after training) reflects a pre-disclosed \texttt{<|endoftext|>} opening-token mismatch in frozen \texttt{jr1.evaluate}; only within-Granite trained deltas are comparable.}
+\caption{Exp~15 measured H100 cells (INTERIM 7/26 complete across Parts A/B/C; 12-29-2026 harvest; zero \texttt{stage\_sorted} cells completed yet). $^{*}$\texttt{base\_granite}'s WikiText NLL (8.6765 vs.\ 1.80--1.82 after training) warrants caution. The evaluator prepends an end-of-text token to each article. Its contribution to this gap has not been isolated.}
 \label{tab:exp15_interim}
 \vskip 0.06in
 \begin{center}

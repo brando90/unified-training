@@ -17,7 +17,8 @@
 13 & 12-26-2026 & 17 & 43/43 retained cells show conditional accuracy among valid boxed non-truncated outputs drops 49.77 pct to 38.27-43.04 pct (net -11.2 to -20.0 items/cell), compounded by format shift (plain non-boxed on 1e-6, hash-4 bleed-through on 5e-6 RL); staging reverses both. \\
 14 & 12-29-2026 & 16 & COMPLETE 9/9 H100 cells (0 failed): H16-1 (rl\_const\_lr) degrades 3/3 seeds (-20.39, -73.54, -13.34 pp; formal REFUTED\_OR\_INCONCLUSIVE by frozen CI rule due to collapse variance; ARC-Easy -11.11 pp; M1 NLL 2.36-5.52 nats); H16-2 (beta\_KL=0.02) CAUSAL NLL-DRIFT RESCUE MET (+0.349 nats [+0.262, +0.435], k1 KL -0.149, GSM8K -0.45 pp, Pareto bonus not met; exploratory MATH-500 +10.27 pp to 54.13 pct above base 45.20 pct). \\
 15 & 12-29-2026 & 14 & COMPLETE 16/16 H100 cells (0 failed): temporal anchor PASS (+1.29 pp <= 2.0 pp); confirmatory H14-A2 (n=6) CONFIRMED (+8.40 pp [+7.93, +8.88], 6/6, p=0.03125); 2nd-schedule H14-B (n=3) CONFIRMED (+9.60 pp [+5.31, +13.90] GSM8K, +8.07 pp MATH-500, +1.71 pp ARC-Easy); equal-lr 1e-6 H14-A1 (n=3) WEAKENED\_OR\_NULL (+1.09 pp [-5.65, +7.83], 2/3). \\
-16 & 12-29-2026 & 15 & Wave-1/2 H100 readiness complete (Qwen2.5-3B 76.56 pct dev and Granite-3.3-2B 29.69 pct no\_bos passed 5/5); INTERIM 7/26 measured cells (0 failed, 0 stage\_sorted yet): interleaved\_3b (3/3) reaches 73.26 pct GSM8K while dropping MATH-500 -13.53 pp below base\_3b (45.07 vs 58.60 pct); interleaved\_granite\_lr5e-6 (2/3) reaches 46.17-48.22 pct GSM8K (base 19.48 pct) with 72-80/401 RL steps; 57410840 queued. \\
+16 & 12-29-2026 & 15 & Seven of 26 cells have finished. No staged run has finished, so all six ordering comparisons remain open. \\
+17 & 12-30-2026 & 18 & Staging gains 10.12 points over interleaving. A two-point gain for Aioli over replay remains plausible. \\
 \bottomrule
 \end{longtable}
 
@@ -97,6 +98,11 @@
 \input{results/14_same_hardware_lr_schedule_and_mechanism_start_25Dec2026}
 
 \clearpage
-\section{Exp 15 (Wave-1/2 COMPLETE; Measured INTERIM 7/26) — 2x Scale (Qwen2.5-3B) and Non-Qwen Family (Granite-3.3-2B)}
+\section{Exp 15 --- Ordering on Qwen2.5-3B and Granite-3.3-2B}
 \ResultMeta{16}{15}{12-29-2026 10:08}{15_second_family_and_scale_replication_start_25Dec2026}
 \input{results/15_second_family_and_scale_replication_start_25Dec2026}
+
+\clearpage
+\section{Exp 18 --- Uncertainty across seeds and questions}
+\ResultMeta{17}{18}{12-30-2026 13:04}{18_seed_item_uncertainty_start_30Dec2026}
+\input{results/18_seed_item_uncertainty_start_30Dec2026}

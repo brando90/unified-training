@@ -1,10 +1,15 @@
-%% title: Exp 15 (Wave-1/2 COMPLETE; Measured INTERIM 7/26) — 2x Scale (Qwen2.5-3B) and Non-Qwen Family (Granite-3.3-2B)
+%% title: Exp 15 --- Ordering on Qwen2.5-3B and Granite-3.3-2B
 %% result-date: 12-29-2026
 %% result-time: 10:08
 %% experiment: 15_second_family_and_scale_replication_start_25Dec2026
-%% headline: Wave-1/2 H100 readiness complete (Qwen2.5-3B 76.56 pct dev and Granite-3.3-2B 29.69 pct no\_bos passed 5/5); INTERIM 7/26 measured cells (0 failed, 0 stage\_sorted yet): interleaved\_3b (3/3) reaches 73.26 pct GSM8K while dropping MATH-500 -13.53 pp below base\_3b (45.07 vs 58.60 pct); interleaved\_granite\_lr5e-6 (2/3) reaches 46.17-48.22 pct GSM8K (base 19.48 pct) with 72-80/401 RL steps; 57410840 queued.
+%% headline: Seven of 26 cells have finished. No staged run has finished, so all six ordering comparisons remain open.
 
-\subsection*{Exp 15 (INTERIM 7/26): 2$\times$ Scale (\texttt{Qwen2.5-3B}) \& Non-Qwen Family (\texttt{Granite-3.3-2B})}
-\textbf{Provenance:} \texttt{experiments/15\_second\_family\_and\_scale\_replication\_start\_25Dec2026/results.md}, \texttt{readiness\_wave1\_summary.json} (\texttt{640f4e2b...}), \texttt{readiness\_wave2\_summary.json} (\texttt{e6ae5b08...}), \texttt{interim\_harvest\_12-29-2026.json} (\texttt{7aa1ab7d...}); Sherlock arrays \texttt{57105555}, \texttt{57225917}, \texttt{57324367}, \texttt{57410840}; Part~C (\texttt{AMENDMENT\_02.md}) frozen at \texttt{941d06f}.
+\subsection*{Experiment 15. Ordering on larger and non-Qwen models}
+\textbf{Update as of 12-30-2026.}
+All seven H100 outcomes from 12-29-2026 passed validation against live completion markers, evaluation summaries and training receipts where applicable. Parts A, B and C stand at 4/7, 3/13 and 0/6. The seven cells used 17.582 H100 allocation hours. We have two baselines and five interleaved runs, with zero staged outcomes.
 
-\textbf{Interim readout (\texttt{7/26}, strictly incomplete):} Across seven ungated 1.5B--3.2B base models screened on H100, \texttt{Qwen/Qwen2.5-3B} ($76.56\%$ dev GSM8K, $81.25\%$ RL informative, $63.5\text{--}64.6$\,GB VRAM) and \texttt{ibm-granite/granite-3.3-2b-base} ($29.69\%$ dev \texttt{no\_bos}, $43.75\%$ RL informative, $52.1\text{--}56.4$\,GB VRAM) passed \texttt{5/5} gates (\texttt{no\_bos\_passed=true}); four other non-Qwen models failed. Among \texttt{7/26} completed measured cells (zero \texttt{stage\_sorted} cells yet), all \texttt{3/3} \texttt{interleaved\_3b} cells score $73.26\%\,[72.60, 73.92]$ GSM8K ($+1.69$\,pp vs.\ \texttt{base\_3b} $71.57\%$) while dropping MATH-500 $-13.53$\,pp below \texttt{base\_3b} ($45.07\%\,[37.79, 52.34]$ vs.\ $58.60\%$, $3/3$ negative). On \texttt{Granite-3.3-2B}, \texttt{2/3} \texttt{interleaved\_granite\_lr5e-6} cells lift GSM8K from $19.48\%$ (\texttt{base\_granite}) to $46.17\%$ and $48.22\%$ with only 72--80/401 realized RL steps (76--90/1{,}604 informative groups), while MATH-500 ($19.00\%\to14.00\%, 10.80\%$), ARC-Easy ($74.28\%\to66.79\%, 66.33\%$), and MMLU ($52.50\%\to48.95\%, 50.95\%$) fall and WikiText NLL adapts ($8.6765\to1.800\text{--}1.823$).
+\textbf{Interim observations.}
+The Qwen2.5-3B interleaved arm reached 73.26\% GSM8K accuracy across three seeds (sample standard deviation 0.27 points, 95\% Student $t$ interval [72.60, 73.92]). MATH-500 accuracy was 45.07\% [37.79, 52.34], 13.53 points below the base model. On Granite-3.3-2B, two interleaved runs reached 46.17\% and 48.22\% GSM8K accuracy against a 19.48\% base. They made 80 and 72 reinforcement learning updates out of 401 scheduled batches. The cause of this low update rate is unresolved.
+
+\textbf{Scope.}
+The six planned three-seed comparisons vary the order and peak learning rate on both models. They test the ordering result. The six-method replay comparison still covers one model. See \texttt{experiments/15\_second\_family\_and\_scale\_replication\_start\_25Dec2026/results.md} for the queue, exposures, dev screens, frozen plans and all interim rows.

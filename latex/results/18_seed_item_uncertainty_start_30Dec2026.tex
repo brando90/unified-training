@@ -1,0 +1,28 @@
+%% title: Exp 18 --- Uncertainty across seeds and questions
+%% result-date: 12-30-2026
+%% result-time: 13:04
+%% experiment: 18_seed_item_uncertainty_start_30Dec2026
+%% headline: Staging gains 10.12 points over interleaving. A two-point gain for Aioli over replay remains plausible.
+
+\subsection*{Experiment 18. Does the evidence rule out a useful gain over replay?}
+\textbf{As of 12-30-2026.}
+Across six training seeds and 1,319 GSM8K test questions, all four joint methods scored below replay on average. The uncertainty interval for Aioli still allows a gain of two percentage points. None of the four intervals excludes zero. The separate ordering comparison remains positive.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+GSM8K accuracy difference (points) & Mean & 99\% crossed interval \\
+\midrule
+\input{../paper/exp18_rows}
+\end{tabular}
+\end{center}
+
+\textbf{Design.}
+The first four comparisons reuse 30 work-matched Experiment 03 runs. The last reuses 12 runs from Experiments 04 and 08 at a peak learning rate of $5\times10^{-6}$ with the same 1,279 scheduled microbatches. All 42 original H100 files and 55,398 stored correctness values passed the input checks. The six replay runs are shared. No new model inference or GPU hours were needed.
+
+\textbf{Uncertainty.}
+Each of 20,000 bootstrap draws per contrast jointly resamples paired seeds and questions. A Bonferroni allocation across five percentile intervals targets 95\% simultaneous coverage. With only six seeds the coverage is approximate. This secondary analysis was planned after the original means were known. The two-point criterion against replay was specified for this check, distinct from the original comparison against the untouched model.
+
+\textbf{Provenance.}
+See \texttt{experiments/18\_seed\_item\_uncertainty\_start\_30Dec2026/results.md}, plan \texttt{26b12df}, aggregate pattern counts \texttt{32018f35} and results \texttt{d77c5feb}. The accompanying verifier checks all five comparisons and regenerates the table.

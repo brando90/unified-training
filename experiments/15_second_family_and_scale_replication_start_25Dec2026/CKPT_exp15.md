@@ -1,19 +1,52 @@
-# Exp 15 Checkpoint (`CKPT_exp15.md`)
+# Experiment 15 checkpoint (12-30-2026)
 
-**Status:** Wave-1 (`57098450`) & Wave-2 (`57105580`) readiness **COMPLETE**; **Part A (`57105555`, `Qwen/Qwen2.5-3B`) `4/7` DONE** (`base_3b`, `interleaved_3b_s1101..1103` `3/3` DONE; `_4..6` `stage_sorted_3b` PENDING); **Part B (`AMENDMENT_01.md`) `3/13` DONE** (`base_granite`, `interleaved_granite_lr5e-6_s1101..1102` on `57225917_0..2`; `_3..5` PENDING; `_6` queued in **`57324367`**; `_10..11` [`interleaved_3b_lr1e-6_s1101..1102`] queued in **`57410840`** at `-t 04:00:00`; `_7..9` & `_12` staged awaiting `gpu` QOS `< 100`); **Part C (`AMENDMENT_02.md`, 6-cell `stage_sorted@1e-6` symmetric $2 \times 2$ control) FROZEN at `941d06f` and staged on Sherlock (`sha256: dafe46a2...`), `0/6` awaiting `gpu` QOS `< 100`**.
-**Last updated:** 12-29-2026 (`America/Los_Angeles`)
-**Frozen PREREG / Amendment commits:** `PREREG.md` at `ac3883d`; `AMENDMENT_01.md` + Wave-2 summary at `1727c78` (QA-hardened `cells15_partB_and_3b_lr.sbatch` at `0488ab4`); `AMENDMENT_02.md` + `cells15_partC_stage_sorted_lr1e6.sbatch` at `941d06f`.
-**Latest interim harvest:** [`interim_harvest_12-29-2026.json`](interim_harvest_12-29-2026.json) (`sha256: 7aa1ab7d2189dd2aa097eaaa8eebca934a8cbcf5a9ff16bb23154b7e415c7c33`, `7/26` cells, `0` failed, all `code_commit=22e2a426...`).
-**Earlier interim harvest:** [`interim_harvest_12-28-2026.json`](interim_harvest_12-28-2026.json) (`sha256: f061b86d...`, `4/26` cells).
+**Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/15_second_family_and_scale_replication_start_25Dec2026/CKPT_exp15.md>
 
-## Sherlock Slurm Job IDs
-- Wave-1 readiness (`COMPLETED`, 19m50s): `57098450` -> [`readiness_wave1_summary.json`](readiness_wave1_summary.json) (`sha256: 640f4e2b...`)
-- Wave-2 non-Qwen readiness (`COMPLETED`, 44m05s): `57105580` -> [`readiness_wave2_summary.json`](readiness_wave2_summary.json) (`sha256: e6ae5b08...`)
-- **Part A (`Qwen/Qwen2.5-3B`, `7` cells, `-t 04:00:00`):** **`57105555`** (`4/7` DONE: `base_3b`, `interleaved_3b_s1101..1103`; `_4..6` `stage_sorted_3b` PENDING)
-- **Part B (`Granite-3.3-2B` + `3B lr=1e-6`, `13` cells):** **`57225917`** (`--array=0-5`, `-t 06:00:00`, `3/6` DONE: `base_granite`, `interleaved_granite_lr5e-6_s1101..1102`, `_3..5` PENDING) + **`57324367`** (`--array=6`, `-t 06:00:00`, `stage_sorted_granite_lr5e-6_s1103` PENDING) + **`57410840`** (`--array=10,11`, `-t 04:00:00`, `interleaved_3b_lr1e-6_s1101..1102` PENDING)
-- **Remaining staged submissions (`10` cells; submit in priority order as `gpu` QOS `< 100`):**
-  1. `sbatch --array=12 -t 04:00:00 /scratch/users/brando9/ut_jr1/exp15/cells15_partB_and_3b_lr.sbatch` (`interleaved_3b_lr1e-6_s1103`)
-  2. `sbatch --array=3-5 -t 04:00:00 /scratch/users/brando9/ut_jr1/exp15/cells15_partC_stage_sorted_lr1e6.sbatch` (`stage_sorted_3b_lr1e-6_s1101..1103`)
-  3. `sbatch --array=7-9 -t 06:00:00 /scratch/users/brando9/ut_jr1/exp15/cells15_partB_and_3b_lr.sbatch` (`interleaved_granite_lr1e-6_s1101..1103`)
-  4. `sbatch --array=0-2 -t 06:00:00 /scratch/users/brando9/ut_jr1/exp15/cells15_partC_stage_sorted_lr1e6.sbatch` (`stage_sorted_granite_lr1e-6_s1101..1103`)
-**Sherlock state directory:** `/scratch/users/brando9/ut_jr1/exp15/`
+**As of 12-30-2026.** Codex (vals-codex) owns the Wave 3 handoff and run-status mail. Slurm sends END and FAIL to the science account. No background agent or server was started.
+
+## Goal
+Test whether the ordering effect transfers to Qwen2.5-3B and Granite-3.3-2B at two peak learning rates.
+
+## What ran
+Readiness jobs 57098450 and 57105580 completed. The original freezes were ac3883d, 1727c78 and 941d06f. The [Wave 3 dispatch record](wave3/PREREG.md) landed at b45fef1 before submission. The existing whale gateway socket was live with zero cooldown. The Sherlock bridge accessed the brando9 service allocation. GPU identification happens inside the H100 job before training.
+
+## Results
+[Validated receipts](wave3/validated_12-30-2026.json) and [results](results.md) agree. The [accounting snapshot](wave3/accounting_12-30-2026.csv) preserves the earlier states and the Experiment 16 recovery. The full summaries remain on Sherlock under $SCRATCH/ut_jr1/exp15/runs. The evaluation markers and receipt checks passed for all seven available cells.
+
+## Stuck / blocked
+The gpu partition has a 100-task per-user limit. No submitted task should be duplicated.
+
+**As of 12-30-2026.** Interim. Part A has 4/7 complete, Part B 3/13 and Part C 0/6. Overall 7/26 complete, 0 failed, 0 staged-order outcomes and 0/6 paired comparisons available. The [validated harvest](wave3/validated_12-30-2026.json) agrees with the [12-29-2026 snapshot](interim_harvest_12-29-2026.json). Both development screens are complete.
+
+## Queue as of 12-30-2026
+
+| Part | Complete | Accepted and unfinished | Still unsubmitted |
+|---|---:|---|---|
+| A | 4/7 | 57105555_4–6 | None |
+| B | 3/13 | 57225917_3–5, 57324367_6, 57410840_10–11, 57510356_12 | B7–9 |
+| C | 0/6 | 57510360_3–5 | C0–2 |
+
+Of the 19 unfinished tasks, 13 are pending and 6 are unsubmitted. The next block is Granite interleaved at 1e-6, followed by Granite staged at 1e-6. Each requests one H100 SXM5, eight CPUs, 96 GB host memory and up to six hours. The readiness probe used up to 56.44 GB of GPU memory for Granite and 64.57 GB for Qwen. No inference server or persistent GPU process is required.
+
+## Next steps
+[p 10/10] Harvest the staged runs and reconcile all 26 slots before drawing a cross-model conclusion. The [dispatcher](wave3/queue_exp15.py) can admit only untouched tasks under the cap.
+
+From the repository root, run this read-only harvest on the authorized Sherlock bridge. It checks all 26 planned cells, prints only aggregate metrics and withholds incomplete contrasts.
+
+~~~bash
+E=experiments/15_second_family_and_scale_replication_start_25Dec2026
+sherlockctl exec "$(echo "python3 - --runs-root \"\$SCRATCH/ut_jr1/exp15/runs\" <<'PY'"; cat "$E/analyze_exp15.py"; echo PY)"
+~~~
+
+Check the expanded queue below. Wait at least 60 seconds between scheduler checks. For an authorized submission, use the same command with “python3 - --submit” in place of “python3 -” after checking the gateway, cooldown and allocation. Both batch scripts check the assigned H100 before training. The CPU service runner has no GPU.
+
+~~~bash
+python3 ~/agents-config/scripts/snap_reconnect.py --status
+ssh -O check whale.stanford.edu
+sherlockctl exec "$(echo 'nvidia-smi -L || echo CPU-service-node'; echo "python3 - <<'PY'"; cat "$E/wave3/queue_exp15.py"; echo PY)"
+~~~
+
+The dispatcher checks the deployment hashes and the 100-task limit. It skips active tasks and cells with a run directory or earlier log. Inspect accounting before retrying a failed or uncertain request. Sherlock work is subject to /etc/agents/AGENTS.md.
+
+## Brando to-do
+None for the experiment. Author list, sign-off and release decisions remain with the authors.

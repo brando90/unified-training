@@ -168,4 +168,10 @@
   interleaved_granite_lr5e-6_s1101   gsm8k=46.17 math500=14.00 arc_e=66.79 mmlu=48.95 wt=1.8231 rl_steps=80 rl_inf=90
   interleaved_granite_lr5e-6_s1102   gsm8k=48.22 math500=10.80 arc_e=66.33 mmlu=50.95 wt=1.7999 rl_steps=72 rl_inf=76
   interleaved_3b (3/3) GSM8K: +73.26 [+72.60, +73.92]; MATH-500: +45.07 [+37.79, +52.34] (vs base_3b 58.60: -13.53 pp)
+== Exp 18: GSM8K paired means, descriptive p and crossed Bonferroni 99% intervals ==
+  fixed_joint-replay         -1.52 p=0.125 [-4.35, +1.16]
+  smooth_joint-replay        -0.73 p=0.28125 [-3.17, +1.76]
+  jr1-replay                 -2.14 p=0.03125 [-4.57, +0.30]
+  aioli-replay               -0.61 p=0.625 [-3.78, +2.40]
+  stage_sorted-interleaved   +10.12 p=0.03125 [+6.61, +13.34]
 OK: hashes matched; numbers recomputed from raw cells

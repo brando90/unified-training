@@ -1,0 +1,371 @@
+{
+  "seeds": [
+    1101,
+    1102,
+    1103
+  ],
+  "bases": {
+    "base_3b": {
+      "gsm8k": 71.56937073540561,
+      "math500": 58.599999999999994,
+      "arc_easy": 73.14814814814815,
+      "mmlu": 65.59606893604901,
+      "wikitext_nll": 2.1354706223979876,
+      "pref": 48.46347607052897,
+      "arc_easy_raw": 77.60942760942761
+    },
+    "base_granite": {
+      "gsm8k": 19.48445792266869,
+      "math500": 19.0,
+      "arc_easy": 74.28451178451179,
+      "mmlu": 52.499643925366755,
+      "wikitext_nll": 8.676534985873989,
+      "pref": 48.01007556675063,
+      "arc_easy_raw": 74.2003367003367
+    }
+  },
+  "arms": {
+    "interleaved_3b": {
+      "1101": {
+        "gsm8k": 73.23730098559514,
+        "math500": 42.4,
+        "arc_easy": 75.67340067340066,
+        "mmlu": 65.85244267198405,
+        "wikitext_nll": 2.006014741862356,
+        "pref": 49.1183879093199,
+        "arc_easy_raw": 78.87205387205387
+      },
+      "1102": {
+        "gsm8k": 73.54056103108415,
+        "math500": 48.199999999999996,
+        "arc_easy": 74.32659932659934,
+        "mmlu": 65.50348953140578,
+        "wikitext_nll": 2.0023123344892237,
+        "pref": 48.71536523929471,
+        "arc_easy_raw": 77.86195286195287
+      },
+      "1103": {
+        "gsm8k": 73.0098559514784,
+        "math500": 44.6,
+        "arc_easy": 75.58922558922558,
+        "mmlu": 65.73137729668139,
+        "wikitext_nll": 2.0147056112692274,
+        "pref": 49.37027707808564,
+        "arc_easy_raw": 78.95622895622895
+      }
+    },
+    "stage_sorted_3b": {},
+    "interleaved_3b_lr1e-6": {},
+    "stage_sorted_3b_lr1e-6": {},
+    "interleaved_granite_lr5e-6": {
+      "1101": {
+        "gsm8k": 46.171341925701284,
+        "math500": 14.000000000000002,
+        "arc_easy": 66.79292929292929,
+        "mmlu": 48.94601908560034,
+        "wikitext_nll": 1.8230715330129734,
+        "pref": 49.924433249370274,
+        "arc_easy_raw": 71.88552188552188
+      },
+      "1102": {
+        "gsm8k": 48.21834723275209,
+        "math500": 10.8,
+        "arc_easy": 66.32996632996633,
+        "mmlu": 50.94715852442672,
+        "wikitext_nll": 1.7999118727253889,
+        "pref": 50.22670025188917,
+        "arc_easy_raw": 71.92760942760943
+      }
+    },
+    "stage_sorted_granite_lr5e-6": {},
+    "interleaved_granite_lr1e-6": {},
+    "stage_sorted_granite_lr1e-6": {}
+  },
+  "contrasts": {},
+  "verdicts": {},
+  "ledger": {
+    "base_3b": {
+      "status": "complete",
+      "code": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    "base_granite": {
+      "status": "complete",
+      "code": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    "interleaved_3b_s1101": {
+      "status": "complete",
+      "code": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1299668,
+          "informative_groups": 1138,
+          "optimizer_steps": 398,
+          "rollouts": 12832,
+          "target_tokens": 985051,
+          "tokens": 3048544,
+          "updates": 401,
+          "zero_variance_groups": 466
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "work_total": 29204824,
+      "wall_s": 3633.003484686953
+    },
+    "interleaved_3b_s1102": {
+      "status": "complete",
+      "code": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1324253,
+          "informative_groups": 1149,
+          "optimizer_steps": 395,
+          "rollouts": 12832,
+          "target_tokens": 1013049,
+          "tokens": 3155256,
+          "updates": 401,
+          "zero_variance_groups": 455
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "work_total": 29638432,
+      "wall_s": 3834.4806865990395
+    },
+    "interleaved_3b_s1103": {
+      "status": "complete",
+      "code": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 415541,
+          "tokens": 1220024,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2794195,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 1300600,
+          "informative_groups": 1142,
+          "optimizer_steps": 398,
+          "rollouts": 12832,
+          "target_tokens": 995104,
+          "tokens": 3019072,
+          "updates": 401,
+          "zero_variance_groups": 462
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 237191,
+          "tokens": 681608,
+          "updates": 326
+        }
+      },
+      "work_total": 29046648,
+      "wall_s": 3426.2540632790187
+    },
+    "stage_sorted_3b_s1101": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_3b_s1102": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_3b_s1103": {
+      "status": "missing_cell_done"
+    },
+    "interleaved_3b_lr1e-6_s1101": {
+      "status": "missing_cell_done"
+    },
+    "interleaved_3b_lr1e-6_s1102": {
+      "status": "missing_cell_done"
+    },
+    "interleaved_3b_lr1e-6_s1103": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_3b_lr1e-6_s1101": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_3b_lr1e-6_s1102": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_3b_lr1e-6_s1103": {
+      "status": "missing_cell_done"
+    },
+    "interleaved_granite_lr5e-6_s1101": {
+      "status": "complete",
+      "code": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 473172,
+          "tokens": 1351128,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2806387,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 12352152,
+          "informative_groups": 90,
+          "optimizer_steps": 80,
+          "rollouts": 12832,
+          "target_tokens": 686730,
+          "tokens": 795776,
+          "updates": 401,
+          "zero_variance_groups": 1514
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 261315,
+          "tokens": 763392,
+          "updates": 326
+        }
+      },
+      "work_total": 33361728,
+      "wall_s": 16174.599641307024
+    },
+    "interleaved_granite_lr5e-6_s1102": {
+      "status": "complete",
+      "code": "22e2a426a4bd40fa83e825f0b0d498af9a300ba0",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "exposure": {
+        "dpo": {
+          "examples": 800,
+          "optimizer_steps": 200,
+          "target_tokens": 473172,
+          "tokens": 1351128,
+          "updates": 200
+        },
+        "pt": {
+          "examples": 2816,
+          "optimizer_steps": 352,
+          "target_tokens": 2806387,
+          "tokens": 2883584,
+          "updates": 352
+        },
+        "rl": {
+          "examples": 1604,
+          "generated_tokens": 12017739,
+          "informative_groups": 76,
+          "optimizer_steps": 72,
+          "rollouts": 12832,
+          "target_tokens": 562312,
+          "tokens": 672440,
+          "updates": 401,
+          "zero_variance_groups": 1528
+        },
+        "sft": {
+          "examples": 2608,
+          "optimizer_steps": 326,
+          "target_tokens": 261315,
+          "tokens": 763392,
+          "updates": 326
+        }
+      },
+      "work_total": 32994952,
+      "wall_s": 15930.597282196977
+    },
+    "interleaved_granite_lr5e-6_s1103": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_granite_lr5e-6_s1101": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_granite_lr5e-6_s1102": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_granite_lr5e-6_s1103": {
+      "status": "missing_cell_done"
+    },
+    "interleaved_granite_lr1e-6_s1101": {
+      "status": "missing_cell_done"
+    },
+    "interleaved_granite_lr1e-6_s1102": {
+      "status": "missing_cell_done"
+    },
+    "interleaved_granite_lr1e-6_s1103": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_granite_lr1e-6_s1101": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_granite_lr1e-6_s1102": {
+      "status": "missing_cell_done"
+    },
+    "stage_sorted_granite_lr1e-6_s1103": {
+      "status": "missing_cell_done"
+    }
+  },
+  "n_planned": 26,
+  "denominators": {
+    "gsm8k": 1319,
+    "math500": 500,
+    "arc_easy": 2376,
+    "mmlu": 14042,
+    "wikitext": 62,
+    "pref": 1985
+  },
+  "n_complete": 7,
+  "inference": "Descriptive paired 95% Student t intervals and exact two-sided sign flips, unadjusted."
+}

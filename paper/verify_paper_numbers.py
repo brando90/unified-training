@@ -271,4 +271,27 @@ for k in sorted(e15i):
 i3b_g = [e15i[f"interleaved_3b_s{s}"]["gsm8k"] for s in (1101, 1102, 1103)]
 i3b_m = [e15i[f"interleaved_3b_s{s}"]["math500"] for s in (1101, 1102, 1103)]
 print(f"  interleaved_3b (3/3) GSM8K: {vv.fmt(*vv.ci(i3b_g))}; MATH-500: {vv.fmt(*vv.ci(i3b_m))} (vs base_3b 58.60: {st.mean(i3b_m)-e15i['base_3b']['math500']:+.2f} pp)")
+# Keep the lightweight verifier usable without NumPy. The experiment's --rerun
+# command separately reconstructs every percentile using the frozen RNG version.
+from pathlib import Path
+import subprocess
+import sys
+
+folder18 = Path(ROOT) / "experiments/18_seed_item_uncertainty_start_30Dec2026"
+subprocess.run([sys.executable, str(folder18 / "verify_numbers.py")],
+               check=True, capture_output=True)
+results18 = json.loads((folder18 / "analysis.json").read_text())["contrasts"]
+print("== Exp 18: GSM8K paired means, descriptive p and crossed Bonferroni 99% intervals ==")
+for name, row in results18.items():
+    left, right = name.split("-")
+    if right == "replay":
+        ds = [vv.acc(e3[f"{left}_s{s}"], "gsm8k") - vv.acc(e3[f"{right}_s{s}"], "gsm8k") for s in S6]
+    else:
+        ds = [val(left, s, "gsm8k") - val(right, s, "gsm8k") for s in S6]
+    ref = [*ds, *vv.ci(ds), st.stdev(ds), vv.signflip_p(ds)]
+    check = [*row["seed_pp"], row["mean_pp"], *row["paired_t95"], row["sd_pp"], row["sign_flip_p"]]
+    if len(ref) != len(check) or any(abs(a-b) > 1e-6 for a,b in zip(ref, check)):
+        raise ValueError("Exp 18 original cell mismatch: " + name)
+    lo, hi = row["crossed99"]
+    print(f"  {name:26s} {st.mean(ds):+.2f} p={vv.signflip_p(ds):g} [{lo:+.2f}, {hi:+.2f}]")
 print("OK: hashes matched; numbers recomputed from raw cells")
