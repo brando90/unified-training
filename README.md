@@ -27,6 +27,8 @@
 
 ---
 
+Experiment 18 [tests whether a two-point gain over replay remains plausible](experiments/18_seed_item_uncertainty_start_30Dec2026/PREREG.md) when uncertainty includes both training seeds and questions.
+
 ## Links
 
 - [Honest ICML 2027 Readiness & Award Assessment (12-29-2026)](docs/HONEST_ICML2027_READINESS_ASSESSMENT_12-29-2026.md) and [Companion Google Doc (12-29-2026)](https://docs.google.com/document/d/1_-WwnjbwOwxdzKnc4LbVWBdavDkfL4Qq6X9RZNJ4UMc/edit)
