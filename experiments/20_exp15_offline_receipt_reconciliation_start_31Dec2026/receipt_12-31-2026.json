@@ -1,0 +1,15 @@
+{
+  "detailed_queue_utc": "2026-12-30T21:23:47Z",
+  "checkpoint_followup_utc": "2026-12-31T04:52Z",
+  "previously_reported_unsubmitted_slots": ["B7", "B8", "B9", "C0", "C1", "C2"],
+  "latest_aggregate": {
+    "source": "Supplied verified Sherlock coordination receipt",
+    "window_pacific": "12-31-2026 13:47–13:48",
+    "completion_markers": 7,
+    "queued": 13,
+    "without_run_or_log": 6,
+    "gpu_partition_pending": 100,
+    "gpu_partition_cap": 100,
+    "gpu_partition_running": 0
+  }
+}

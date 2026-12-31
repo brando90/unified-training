@@ -12,6 +12,8 @@
 
 **#1 blocker experiment — [15, cross-model ordering](experiments/15_second_family_and_scale_replication_start_25Dec2026/results.md).** Only 7/26 H100 cells have finished, including zero staged runs. All six contrasts are pending. Complete the 26 cells and report every contrast. At 5e-6 the transfer claim requires three positive paired differences and a lower 95% bound above zero on **each** model. A reversal or inconclusive result narrows the claim. The 1e-6 controls test rate dependence. Even a clean replication leaves the six-method replay comparison specific to Qwen2.5-1.5B.
 
+The [Wave 5 offline receipt audit](experiments/20_exp15_offline_receipt_reconciliation_start_31Dec2026/README.md) checks whether the evidence is ready to test if the staged-versus-interleaved ordering effect transfers across model scale and family.
+
 ## Ranked evidence
 
 Rank reflects relevance to the submission. Values are left minus right in percentage points unless marked. Brackets give 95% Student t intervals over paired seed differences or, for a single arm, seed scores. Experiment 18 uses 99% bootstrap intervals over seeds and questions. The p-values are exact two-sided sign flips, unadjusted. A cell is a model run or an evaluation as specified. Section numbers refer to the current manuscript.
