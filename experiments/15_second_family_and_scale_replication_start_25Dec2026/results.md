@@ -3,7 +3,7 @@
 **Doc link:** <https://github.com/brando90/unified-training/blob/main/experiments/15_second_family_and_scale_replication_start_25Dec2026/results.md>
 [Results and assessment on Google Docs (12-30-2026)](https://docs.google.com/document/d/1_-WwnjbwOwxdzKnc4LbVWBdavDkfL4Qq6X9RZNJ4UMc/edit)
 
-**As of 12-30-2026.** Interim. Part A has 4/7 complete, Part B 3/13 and Part C 0/6. Overall 7/26 complete, 0 failed, 0 staged-order outcomes and 0/6 paired comparisons available. The [validated harvest](wave3/validated_12-30-2026.json) agrees with the [12-29-2026 snapshot](interim_harvest_12-29-2026.json). Both development screens are complete.
+**As of 12-30-2026.** Interim. Part A has 4/7 complete, Part B 3/13 and Part C 0/6. Overall 7/26 complete, 0 failed, 0 staged-order outcomes and 0/6 paired comparisons available. The [validated harvest](wave3/validated_12-30-2026.json) agrees with the [12-29-2026 snapshot](interim_harvest_12-29-2026.json). Both development screens are complete. A Wave 4 harvest at 04:52 UTC on 12-31-2026 found the same seven completed run directories and the same 13 pending array tasks. The Sherlock `python/3.12.1` module failed with `EOFError: marshal data too short`, so that harvest listed directories and read JSON with `/usr/bin/python3`.
 
 ## Queue as of 12-30-2026
 

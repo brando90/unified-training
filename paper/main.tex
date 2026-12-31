@@ -76,6 +76,7 @@ We test that hypothesis under pre-registration with matched work (Exp~03; Exp~10
 \item Learning-rate-matched and same-hardware controls (Exps~10 and 12; \S\ref{sec:exp10}), continuous-metric and $k=8$ sampled re-evaluation of all 52 retained checkpoints plus an 8-shot base control (Exp~13; \S\ref{sec:exp13}), and a 43-cell mechanistic audit of MATH-500 degradation (Exp~17; \S\ref{sec:exp17}).
 \item H100 tests of how learning rate, schedule and KL anchoring affect the ordering result (Exp~14, 16/16 and Exp~16, 9/9, \S\ref{sec:exp14_16}). These probe possible mechanisms. Cross-model comparisons remain open (Exp~15, 7/26, \S\ref{sec:exp15}).
 \item A secondary analysis of how large a gain over replay remains plausible when both training seeds and questions vary (Exp~18, \S\ref{sec:exp18}).
+\item A secondary trajectory analysis of stored 256-item learning-curve scores: neither 25\% nor 50\% meets the prespecified positive-advantage rule; 75\% does (Exp~19, Appendix~\ref{app:exp19}).
 \end{enumerate}
 
 \section{Related Work}\label{sec:related}
@@ -130,7 +131,7 @@ Table~\ref{tab:exp03} summarizes Exp~03. The pre-registered contrast passes: $\t
 
 \subsection{Microbatch-Matched Ordering (Exps~04 and 08)}\label{sec:order}
 
-Replaying the exact same 1{,}279 microbatches at peak lr $5\times10^{-6}$ (cosine over position) cleanly isolates ordering from scheduled data. Exp~04 (seeds 1101--1103) found \texttt{stage\_sorted} ahead of \texttt{interleaved} by $+10.34$\pp\ci{+6.34}{+14.33} on GSM8K. Exp~08 replicated this prospectively on three fresh seeds (1104--1106, 9/9 complete): the confirmatory pooled $n=6$ contrast holds at $\text{stage\_sorted}-\text{interleaved}=+10.12$\pp\ci{+7.48}{+12.76} GSM8K (6/6 seeds, nominal exact $p=0.03125$; fresh-only $n=3$: $+9.91$\pp\ci{+0.92}{+18.89}, 3/3 positive) and $+8.37$\pp\ci{+5.50}{+11.23} MATH-500, at $-3.30$\pp\ci{-5.11}{-1.49} normalized ARC-Easy (66.91\% vs.\ 70.21\%, base 71.59\%; MMLU $-0.18$\pp\ci{-0.31}{-0.05}; Figure~\ref{fig:exp08}). In Exp~04, staging also charged less work (27.17M vs.\ 29.21M tokens).
+Replaying the exact same 1{,}279 microbatches at peak lr $5\times10^{-6}$ (cosine over position) cleanly isolates ordering from scheduled data. Exp~04 (seeds 1101--1103) found \texttt{stage\_sorted} ahead of \texttt{interleaved} by $+10.34$\pp\ci{+6.34}{+14.33} on GSM8K. Exp~08 replicated this prospectively on three fresh seeds (1104--1106, 9/9 complete): the confirmatory pooled $n=6$ contrast holds at $\text{stage\_sorted}-\text{interleaved}=+10.12$\pp\ci{+7.48}{+12.76} GSM8K (6/6 seeds, nominal exact $p=0.03125$; fresh-only $n=3$: $+9.91$\pp\ci{+0.92}{+18.89}, 3/3 positive) and $+8.37$\pp\ci{+5.50}{+11.23} MATH-500, at $-3.30$\pp\ci{-5.11}{-1.49} normalized ARC-Easy (66.91\% vs.\ 70.21\%, base 71.59\%; MMLU $-0.18$\pp\ci{-0.31}{-0.05}; Figure~\ref{fig:exp08}). In Exp~04, staging also charged less work (27.17M vs.\ 29.21M tokens). A secondary analysis of stored 256-item learning-curve scores finds that neither 25\% nor 50\% meets the prespecified positive-advantage rule, while 75\% does. These checkpoints do not establish equivalence or pinpoint onset relative to reinforcement learning’s 68.6\% start (Exp~19, Appendix~\ref{app:exp19}).
 
 \begin{figure*}[t]
 \centering
@@ -317,7 +318,7 @@ This study examines how post-training choices affect reasoning accuracy and rete
 Code, frozen protocols, configurations, per-cell aggregate receipts, and hash-pinned recomputation scripts (\texttt{experiments/09\_*/verify\_verdict.py}, \texttt{paper/verify\_paper\_numbers.py}, \texttt{paper/robustness\_checks.py}) are at \url{https://github.com/brando90/unified-training}. \todo{tag a release; scrub cluster paths before an SDR deposit}.
 \else
 \section*{Reproducibility}
-The analysis uses frozen protocols, configurations and aggregate cell records. The script \texttt{verify\_paper\_numbers.py} checks the reported comparisons against the original summaries. For Exp~18, \texttt{verify\_numbers.py} can reproduce all bootstrap draws from aggregate counts of paired correctness patterns without further inference.
+The analysis uses frozen protocols, configurations and aggregate cell records. The script \texttt{verify\_paper\_numbers.py} checks the reported comparisons against the original summaries. For Exp~18, \texttt{verify\_numbers.py} can reproduce all bootstrap draws from aggregate counts of paired correctness patterns without further inference. For Exp~19, \texttt{verify\_numbers.py} recomputes the learning-curve contrasts from the stored summaries.
 \fi
 
 \bibliography{refs}
@@ -476,6 +477,30 @@ Model & Cell & GSM8K & MATH-500 & ARC-E & MMLU & WikiText NLL & RL Steps \\
 \end{tabular}}
 \end{small}
 \end{center}
+\end{table}
+
+\section{When the Ordering Gap Appears (Exp~19)}\label{app:exp19}
+
+We re-analyzed stored H100 learning-curve scores on the sealed 256-item GSM8K subset for the 12 ordering cells of Exps~04 and 08. The plan was frozen before extraction. Staging spends the first 352 microbatches on pretraining, the next 326 on supervised fine-tuning, the next 200 on preference optimization, and the last 401 on reinforcement learning, so reinforcement learning begins at 68.6\% of the 1,279-step schedule. Figure~\ref{fig:exp19} and Table~\ref{tab:exp19} report staged minus interleaved accuracy. The 0\% sanity check found identical base scores on every seed. Neither the 25\% nor the 50\% contrast meets the replication rule of six positive differences and a lower 95\% bound above zero. The 75\% contrast does. At 25\% the paired gap is negative; at 50\% its sign is unresolved. These checkpoints do not establish equivalence or pinpoint onset relative to reinforcement learning’s 68.6\% start. The 100\% subset gap is a check and does not replace the full-test $+10.12$\pp\ result. Sign-flip $p$-values remain descriptive at $n=6$. Experiment~04 already published three-seed means on this subset; this analysis tests the six-seed paired trajectory.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/fig3_exp19.pdf}
+\caption{Exp~19 stored learning-curve scores on 256 GSM8K questions, seeds 1101--1106. Left: arm means with sample standard deviations. Right: paired staged minus interleaved differences with 95\% $t$-intervals. The dashed line marks the start of staged reinforcement learning.}
+\label{fig:exp19}
+\end{figure}
+
+\begin{table}[h]
+\caption{Exp~19 staged minus interleaved GSM8K accuracy on the 256-item learning-curve subset. Intervals are paired 95\% $t$-intervals over six seeds. Holm $p$-values use the fixed order 25\%, 50\%, 75\%, 100\%.}
+\label{tab:exp19}
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Fraction & Mean & 95\% interval & Positive seeds & Sign-flip $p$ & Holm $p$ \\
+\midrule
+\input{exp19_rows}
+\end{tabular}
 \end{table}
 
 \end{document}

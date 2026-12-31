@@ -18,6 +18,8 @@ The gpu partition has a 100-task per-user limit. No submitted task should be dup
 
 At 21:23 UTC the [queue receipts](wave3/queue_12-30-2026.csv) showed all 100 slots occupied. Of 26 planned cells, 7 finished and 13 were pending (57105555_4–6, 57225917_3–5, 57324367_6, 57410840_10–11, 57510356_12 and 57510360_3–5). Granite B7–9 and C0–2 are still unsubmitted. There are no staged outcomes or complete comparisons. See the [full queue by part](results.md#queue-as-of-12-30-2026) and wall-time deviation.
 
+A Wave 4 harvest at 04:52 UTC on 12-31-2026 found the same seven `CELL_DONE` directories, the same 13 pending tasks, and gpu occupancy 100/100. Cluster `python3` 3.12.1 failed with a marshal error. Next harvest: list `$SCRATCH/ut_jr1/exp15/runs` and `squeue -u $USER -h -r -o "%i|%j|%T"` for `jr1-e15`. Do not duplicate pending tasks.
+
 ## Next steps
 [p 10/10] Harvest the staged runs and reconcile all 26 slots before drawing a cross-model conclusion. The [dispatcher](wave3/queue_exp15.py) can admit only untouched tasks under the cap.
 

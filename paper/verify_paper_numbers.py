@@ -294,4 +294,14 @@ for name, row in results18.items():
         raise ValueError("Exp 18 original cell mismatch: " + name)
     lo, hi = row["crossed99"]
     print(f"  {name:26s} {st.mean(ds):+.2f} p={vv.signflip_p(ds):g} [{lo:+.2f}, {hi:+.2f}]")
+folder19 = Path(ROOT) / "experiments/19_ordering_gap_trajectory_start_30Dec2026"
+subprocess.run([sys.executable, str(folder19 / "verify_numbers.py")],
+               check=True, capture_output=True)
+results19 = json.loads((folder19 / "analysis.json").read_text())
+print("== Exp 19: 256-item learning-curve staged minus interleaved ==")
+if results19["H19_joint"] != "SUPPORTED" or results19["sanity_0pct"] != "PASS":
+    raise ValueError("Exp 19 frozen verdict mismatch")
+for frac, row in results19["contrasts"].items():
+    print(f"  {frac} {row['mean']:+.2f} [{row['lo']:+.2f}, {row['hi']:+.2f}] "
+          f"pos={row['pos']}/6 p={row['p_signflip']:g}")
 print("OK: hashes matched; numbers recomputed from raw cells")

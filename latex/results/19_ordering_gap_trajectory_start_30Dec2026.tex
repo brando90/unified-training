@@ -1,0 +1,31 @@
+%% title: Exp 19 --- When the ordering gap appears
+%% result-date: 12-30-2026
+%% result-time: 20:53
+%% experiment: 19_ordering_gap_trajectory_start_30Dec2026
+%% headline: On the 256-item subset, neither 25 percent nor 50 percent meets the positive-advantage rule; 75 percent does.
+
+\subsection*{Experiment 19. When does the ordering gap appear?}
+\textbf{As of 12-30-2026.}
+A secondary analysis of stored H100 learning-curve scores asked whether staging beats interleaving only after the staged run enters reinforcement learning. The plan was frozen before extraction. All 60 summaries used the same 256 Grade School Math 8K questions.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Schedule fraction & Mean (points) & 95\% $t$ interval & Positive seeds & Sign-flip $p$ \\
+\midrule
+25\% (staged pretraining) & $-8.27$ & [$-10.80$, $-5.74$] & 0/6 & 0.03125 \\
+50\% (staged supervised fine-tuning) & $-1.56$ & [$-4.97$, $+1.85$] & 2/6 & 0.31250 \\
+75\% (staged reinforcement learning) & $+11.07$ & [$+8.01$, $+14.12$] & 6/6 & 0.03125 \\
+100\% (subset check) & $+12.70$ & [$+8.48$, $+16.91$] & 6/6 & 0.03125 \\
+\end{tabular}
+\end{center}
+
+\textbf{Design.}
+Seeds 1101--1106 reuse Experiments 04 and 08. Staging spends the first 68.6\% of the 1,279 microbatches on pretraining, supervised fine-tuning and preference optimization. Reinforcement learning then begins. The 0\% sanity check found identical base scores. Neither 25\% nor 50\% meets the prespecified positive-advantage rule; 75\% does. These checkpoints do not establish equivalence or pinpoint onset. Sign-flip $p$-values are descriptive because the six-seed minimum of 0.03125 cannot pass a Holm cutoff of 0.0125. Holm-adjusted values are 0.125, 0.3125, 0.125 and 0.125.
+
+\textbf{Limits.}
+These 256-item scores do not replace the full 1,319-item Experiment 08 contrast of $+10.12$ points. Experiment 04 already published three-seed means on this subset. Experiment 15 remains incomplete at 7/26 cells.
+
+\textbf{Provenance.}
+See \texttt{experiments/19\_ordering\_gap\_trajectory\_start\_30Dec2026/results.md}, plan \texttt{b7586e7}, summaries \texttt{d47ac91c} and analysis \texttt{be3d4682}.
