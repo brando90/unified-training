@@ -14,6 +14,8 @@
 
 The [Wave 5 offline receipt audit](experiments/20_exp15_offline_receipt_reconciliation_start_31Dec2026/README.md) checks whether the evidence is ready to test if the staged-versus-interleaved ordering effect transfers across model scale and family.
 
+[Experiment 21](experiments/21_gsm8k_item_consistency_start_01Jan2027/README.md) uses existing aggregate Grade School Math 8K results to test whether staging the same training microbatches consistently helps the same questions across seeds compared with interleaving.
+
 ## Ranked evidence
 
 Rank reflects relevance to the submission. Values are left minus right in percentage points unless marked. Brackets give 95% Student t intervals over paired seed differences or, for a single arm, seed scores. Experiment 18 uses 99% bootstrap intervals over seeds and questions. The p-values are exact two-sided sign flips, unadjusted. A cell is a model run or an evaluation as specified. Section numbers refer to the current manuscript.
