@@ -6,10 +6,10 @@
 - [Results and interpretation](results.md)
 - [Machine-readable results](analysis.json)
 
-From the repository root, reproduce the report with Python 3.11 and Git. The program reads the pinned Git blob locally, including in a sparse checkout. It prints only aggregate output.
+From the repository root, run the synthetic tests and compare regenerated output byte for byte using Python 3.11 and Git. The program reads the pinned Git blob locally, including in a sparse checkout. It prints only aggregate output.
 
 ```sh
-python3 -B experiments/21_gsm8k_item_consistency_start_01Jan2027/analyze.py
+python3 -B experiments/21_gsm8k_item_consistency_start_01Jan2027/analyze.py | cmp - experiments/21_gsm8k_item_consistency_start_01Jan2027/analysis.json
 python3 -B -m unittest discover -s experiments/21_gsm8k_item_consistency_start_01Jan2027 -p 'test_*.py' -v
 ```
 
